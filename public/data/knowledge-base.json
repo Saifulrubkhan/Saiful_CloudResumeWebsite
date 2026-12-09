@@ -4,7 +4,7 @@
   "profile": {
     "name": "Saiful Khan",
     "headline": "Senior DevOps / Site Reliability Engineer and AWS Solutions Architect",
-    "location": "Toronto, Canada",
+    "location": "Edmonton, Alberta, Canada",
     "availability": "Available for selected opportunities",
     "summary": "Saiful Khan focuses on AWS, platform engineering, automation, secure cloud architecture, event-driven systems, CI/CD, and infrastructure that can be operated in production.",
     "website": "https://khansaiful.com",
@@ -20,12 +20,20 @@
     "serverless": ["API Gateway", "Lambda", "DynamoDB", "S3", "EventBridge", "Step Functions"]
   },
   "certifications": [
-    "AWS Certified Solutions Architect - Associate",
+    "AWS Certified Cloud Practitioner (Nov 2026)",
     "AWS Certified AI Practitioner",
     "Kubernetes and Cloud Native Associate (KCNA)",
     "Cisco Certified Network Associate (CCNA)"
   ],
-  "currentlyStudying": ["Certified Kubernetes Administrator (CKA)"],
+  "currentlyStudying": [
+    "AWS Certified Solutions Architect - Associate",
+    "AWS Certified Solutions Architect - Professional",
+    "Certified Kubernetes Administrator (CKA)"
+  ],
+  "awards": [
+    "Employee of the Year, Wood Mackenzie: recognized for overall impact and leadership.",
+    "Applause Award, Wood Mackenzie: recognized for leading cost-saving projects worth about $2M per year."
+  ],
   "experience": [
     {
       "title": "Senior DevOps Engineer (Team Lead)",
