@@ -8,7 +8,7 @@
     "availability": "Available for selected opportunities",
     "summary": "Saiful Khan focuses on AWS, platform engineering, automation, secure cloud architecture, event-driven systems, CI/CD, and infrastructure that can be operated in production.",
     "website": "https://khansaiful.com",
-    "linkedin": "https://www.linkedin.com/in/saiful-khan-29810426b/",
+    "linkedin": "https://www.linkedin.com/in/saiful-rub-29810426b/",
     "github": "https://github.com/Saifulrubkhan"
   },
   "skills": {
@@ -39,7 +39,7 @@
       "title": "Senior DevOps Engineer (Team Lead)",
       "company": "Wood Mackenzie",
       "location": "Edmonton, Canada",
-      "period": "2023-05 to 2026-11",
+      "period": "2023-05 to 2026-12",
       "highlights": [
         "Moved 5,500 on-premises repositories (Bitbucket, GitHub and GitLab) into GitHub Cloud within a 7-month licensing deadline, cutting tooling cost by 70 percent and saving $700K per year.",
         "Consolidated Harbor and Nexus into JFrog Artifactory, cutting artifact management cost by 50 percent and saving $1.2M per year.",

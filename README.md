@@ -2,7 +2,7 @@
 
 A production-style AWS cloud project built to demonstrate real-world DevOps, cloud architecture, and serverless engineering skills.
 
-[Live Site](https://khansaiful.com) • [LinkedIn](https://www.linkedin.com/in/saiful-khan-29810426b/) • [Challenge](https://cloudresumechallenge.dev/docs/the-challenge/aws/)
+[Live Site](https://khansaiful.com) • [LinkedIn](https://www.linkedin.com/in/saiful-rub-29810426b/) • [Challenge](https://cloudresumechallenge.dev/docs/the-challenge/aws/)
 
 > This repository contains the source code, architecture notes, and deployment journey for my implementation of the AWS Cloud Resume Challenge.
 
@@ -234,5 +234,5 @@ Location: Toronto, Canada
 - CKA
 
 ### Connect
-- [LinkedIn](https://www.linkedin.com/in/saiful-khan-29810426b/)
+- [LinkedIn](https://www.linkedin.com/in/saiful-rub-29810426b/)
 - [Website](https://khansaiful.com)
