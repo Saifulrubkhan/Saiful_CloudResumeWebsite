@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "updated": "2026-09-08",
+  "updated": "2026-12-08",
   "profile": {
     "name": "Saiful Khan",
     "headline": "Senior DevOps / Site Reliability Engineer and AWS Solutions Architect",
@@ -28,37 +28,59 @@
   "currentlyStudying": ["Certified Kubernetes Administrator (CKA)"],
   "experience": [
     {
-      "title": "Senior DevOps Engineer",
+      "title": "Senior DevOps Engineer (Team Lead)",
       "company": "Wood Mackenzie",
       "location": "Edmonton, Canada",
-      "period": "2023-05 to 2026-07",
+      "period": "2023-05 to 2026-11",
       "highlights": [
-        "Built serverless credential management using Lambda, Secrets Manager, EventBridge, and CloudFormation StackSets.",
-        "Operated ECS Fargate and EKS platforms with ECR pipelines, EFS storage, ALB ingress, and autoscaling.",
-        "Created reusable GitHub Actions workflows adopted by more than 20 business-critical applications.",
-        "Implemented multi-cloud AI infrastructure using AWS Bedrock, Azure AI Foundry, and Google Cloud Vertex AI.",
-        "Improved observability and automation, contributing to a 40 percent MTTR improvement."
+        "Moved 5,500 on-premises repositories (Bitbucket, GitHub and GitLab) into GitHub Cloud within a 7-month licensing deadline, cutting tooling cost by 70 percent and saving $700K per year.",
+        "Consolidated Harbor and Nexus into JFrog Artifactory, cutting artifact management cost by 50 percent and saving $1.2M per year.",
+        "Migrated 20 on-premises servers and 5 databases to AWS using AWS MGN and DMS, with Transit Gateway connectivity and a disaster recovery plan built on defined RPO and RTO targets.",
+        "Modernized an EC2 monolith into microservices using Lambda, SNS, SQS and API Gateway, reducing server cost by 30 percent.",
+        "Optimized cloud cost by 50 percent using CloudWatch, Compute Optimizer and Trusted Advisor.",
+        "Designed a multi-account AWS foundation with Terraform and CloudFormation StackSets managing 50+ stacks.",
+        "Rebuilt Jenkins on ECS with Fargate dynamic agents, reducing CI queue wait by 90+ percent and compute cost by about 35 percent.",
+        "Designed zero-trust CI/CD using OIDC federation to AWS and JFrog Xray scanning, and standardized SonarCloud quality gates across 100+ microservices.",
+        "Led 12 engineers across North America and India."
       ]
     },
     {
-      "title": "DevOps Engineer",
+      "title": "IT Support Engineer",
       "company": "Amazon",
       "location": "Canada",
-      "period": "2022-03 to 2023-05",
+      "period": "2022-03 to 2023-03",
       "highlights": [
-        "Built serverless applications with API Gateway, Lambda, DynamoDB, S3, and Aurora.",
-        "Implemented event-driven deployment automation and container delivery pipelines.",
-        "Provisioned AWS networking, IAM, databases, messaging, and compute with CloudFormation and Terraform."
+        "Led IT engineering for a new robotic fulfillment center launch, delivering network readiness on time.",
+        "Configured Cisco switching, Mist wireless and Juniper firewalls, and built the Main Distribution Frame.",
+        "Supervised 5 IT technicians during go-live."
       ]
     },
     {
-      "title": "Infra Engineer",
-      "company": "GlobalLogic (Rogers)",
+      "title": "Infrastructure Engineer",
+      "company": "GlobalLogic (Client: Rogers)",
       "location": "Canada",
       "period": "2021-07 to 2021-10",
       "highlights": [
-        "Designed highly available AWS infrastructure and automated operations with Lambda and Python.",
-        "Managed ECS workloads, blue-green deployments, networking, IAM, monitoring, and alerting."
+        "Delivered zero-downtime blue/green deployments with fast rollback across DEV, QA, UAT and PROD.",
+        "Implemented CloudWatch and Splunk monitoring and alerting."
+      ]
+    },
+    {
+      "title": "Technical Support Engineer",
+      "company": "Ceragon Networks",
+      "location": "India",
+      "period": "2017 to 2019",
+      "highlights": [
+        "Led the pan-India wireless backhaul project for India's largest telecom operator with a 12-member team."
+      ]
+    },
+    {
+      "title": "Field Engineer",
+      "company": "IMS Infotech",
+      "location": "India",
+      "period": "2015 to 2017",
+      "highlights": [
+        "Installed, configured and maintained network and IT infrastructure at customer sites."
       ]
     }
   ],

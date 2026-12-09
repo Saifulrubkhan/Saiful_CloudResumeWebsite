@@ -11,68 +11,68 @@
 					<article class="post resume">
 						<section class="project">
 							<h5>Professional Experience</h5>
-							<h4><strong>Senior DevOps Engineer</strong></h4>
+							<h4><strong>Senior DevOps Engineer (Team Lead)</strong></h4>
 							<h6><strong>Wood Mackenzie</strong> &ndash; Edmonton, Canada<br>
-							05/2023 &ndash; 07/2026</h6>
+							05/2023 &ndash; 11/2026</h6>
+							<p><strong>Solution Architecture and Migration</strong></p>
 							<ul>
-								<li>Designed and implemented a serverless credential management platform using AWS Lambda, Secrets Manager, EventBridge scheduled rules and CloudFormation StackSets, automating token lifecycle management across a multi-account AWS environment and eliminating manual secret rotation.</li>
-								<li>Built event-driven integration patterns with SNS/SQS fan-out, dead-letter queues and EventBridge rule-based routing to decouple services and guarantee reliable, replayable message processing across production workloads.</li>
-								<li>Implemented AWS Step Functions state machines orchestrating Lambda functions for a large-scale repository backup and migration pipeline &mdash; 6,000+ repositories archived to S3 Glacier via parallel Python workers with zero data loss.</li>
-								<li>Architected and operated enterprise container platforms on Amazon ECS Fargate and EKS: ECR image build/publish pipelines, EFS-backed persistent storage, ALB ingress, autoscaling policies and multi-environment deployment patterns serving 10+ product teams.</li>
-								<li>Implemented Kinesis Data Streams/Firehose ingestion pipelines feeding S3 and OpenSearch to stream operational telemetry and application events for real-time analytics and alerting.</li>
-								<li>Implemented Amazon Cognito user pools with API Gateway authorizers to secure internal APIs and engineering dashboards with federated sign-in and fine-grained IAM access.</li>
-								<li>Defined infrastructure with AWS CDK and CloudFormation alongside Terraform, and built reusable GitHub Actions workflows adopted by 20+ business-critical applications, cutting deployment time 30%.</li>
-								<li>Automated database schema management for RDS/Aurora with Liquibase integrated into CI/CD pipelines, enabling versioned, repeatable schema releases across environments.</li>
-								<li>Implemented AWS Bedrock, Azure AI Foundry and GCP Vertex AI services, provisioning secure data pipelines and LLM Ops infrastructure for multi-cloud AI workloads.</li>
-								<li>Led cloud cost optimization across EC2, ECS, S3 and EBS &mdash; rightsizing, autoscaling and lifecycle policies &mdash; reducing infrastructure spend 25% with no performance impact.</li>
-								<li>Established observability architecture with CloudWatch, Prometheus, Grafana and ELK, improving incident detection and driving 40% MTTR improvement and 50% toil reduction through Python automation.</li>
-								<li>Mentored engineers on cloud-native architecture, serverless patterns, IaC and AWS Well-Architected Framework principles.</li>
+								<li>Owned the architecture and delivery of a source control consolidation after separation from the parent company, moving 5,500 on-premises repositories (Bitbucket, GitHub and GitLab) into GitHub Cloud within a 7-month licensing deadline, cutting tooling cost by 70% and saving $700K per year.</li>
+								<li>Designed a self-service migration wrapper around GitHub's migration tool so repository owners moved their own repositories, keeping delivery on schedule.</li>
+								<li>Consolidated Harbor and Nexus into JFrog Artifactory as a single artifact platform, cutting artifact management cost by 50% and saving $1.2M per year.</li>
+								<li>Authored architecture decision papers and the system design for running JFrog Artifactory on Amazon ECS with AWS Secrets Manager, and led a migration readiness assessment before cutover.</li>
+								<li>Planned and executed the migration of 20 on-premises servers and 5 databases to AWS using AWS MGN and DMS, with Transit Gateway connectivity and a formal disaster recovery plan built on defined RPO and RTO targets.</li>
+								<li>Modernized an on-premises monolith application running on EC2 into microservices using AWS Lambda, SNS, SQS and API Gateway, improving scalability and reducing server cost by 30%.</li>
+								<li>Optimized cloud cost by 50% on the current project using Amazon CloudWatch, AWS Compute Optimizer and Trusted Advisor.</li>
+								<li>Designed a multi-account AWS foundation using Terraform and CloudFormation StackSets, managing 50+ stacks with standard, reusable patterns across accounts.</li>
 							</ul>
-							<h4><strong>DevOps Engineer</strong></h4>
+							<p><strong>Platform Engineering and Reliability</strong></p>
+							<ul>
+								<li>Architected a multi-tenant container platform on AWS with standard onboarding, making new service onboarding 85% faster.</li>
+								<li>Rebuilt Jenkins on Amazon ECS with Fargate dynamic agents, reducing CI queue wait by 90%+ and compute cost by about 35%.</li>
+								<li>Codified Jenkins as infrastructure as code with a tested disaster recovery process, reducing recovery time from days to under 30 minutes.</li>
+								<li>Fixed a recurring artifact repository outage blocking 400 engineers and 100+ pipelines with ALB registry health checks and JVM heap tuning, so ECS replaced unhealthy tasks automatically.</li>
+							</ul>
+							<p><strong>Security, Delivery and Leadership</strong></p>
+							<ul>
+								<li>Designed zero-trust CI/CD using OIDC federation to AWS (no long-lived keys) and JFrog Xray scanning.</li>
+								<li>Standardized code quality gates with SonarCloud across 100+ microservices and separated CI from CD with Octopus Deploy, bringing 200+ projects onto one standard deployment process.</li>
+								<li>Led 12 engineers across North America and India and presented architecture trade-offs to leadership.</li>
+							</ul>
+							<h4><strong>IT Support Engineer</strong></h4>
 							<h6><strong>Amazon</strong> &ndash; Canada<br>
-							03/2022 &ndash; 05/2023</h6>
+							03/2022 &ndash; 03/2023</h6>
 							<ul>
-								<li>Built serverless applications on Amazon API Gateway, AWS Lambda, DynamoDB, S3 and Aurora supporting scalable event-driven architectures and data-processing workloads.</li>
-								<li>Implemented event-driven deployment automation using S3 event notifications, SNS/SQS messaging and Lambda, reducing manual effort and improving release reliability.</li>
-								<li>Developed a serverless credential rotation solution (Lambda, Secrets Manager, Systems Manager Parameter Store, EventBridge schedules) rotating service-account tokens monthly with zero manual intervention.</li>
-								<li>Containerized enterprise applications with Docker and deployed to Amazon ECS (Fargate) and Kubernetes with ECR image pipelines, rolling and blue/green deployment strategies and automated scaling.</li>
-								<li>Designed cloud-native AWS architectures per the Well-Architected Framework &mdash; scalability, high availability, disaster recovery, security and cost optimization.</li>
-								<li>Provisioned VPCs, subnets, NAT gateways, ALBs, security groups, IAM roles, RDS, S3, Route 53, SQS and SNS across environments with CloudFormation and Terraform.</li>
-								<li>Developed Python and Node.js automation for infrastructure management, deployment workflows and platform maintenance.</li>
-								<li>Implemented observability with CloudWatch, Prometheus, Grafana and ELK/EFK for centralized logging, monitoring and alerting.</li>
+								<li>Led IT engineering for a new robotic fulfillment center launch, delivering network readiness on time.</li>
+								<li>Configured Cisco switching, Mist wireless and Juniper firewalls, and built the Main Distribution Frame.</li>
+								<li>Supervised 5 IT technicians and coordinated with operations stakeholders during go-live.</li>
 							</ul>
-							<h4><strong>Infra Engineer</strong></h4>
-							<h6><strong>GlobalLogic (Rogers)</strong> &ndash; Canada<br>
+							<h4><strong>Infrastructure Engineer</strong></h4>
+							<h6><strong>GlobalLogic (Client: Rogers)</strong> &ndash; Canada<br>
 							07/2021 &ndash; 10/2021</h6>
 							<ul>
-								<li>Designed and implemented highly available AWS infrastructure spanning EC2, VPC, ECS, ALB, Auto Scaling, Route 53, CloudFront, API Gateway, RDS, ElastiCache, SNS, SQS, Lambda, IAM, CloudWatch and CloudTrail.</li>
-								<li>Implemented AWS Lambda functions and Python automation to eliminate repetitive operational processes; benchmarked serverless architectures (Lambda vs. Azure Functions) for scalability, concurrency, latency and cost to guide adoption decisions.</li>
-								<li>Managed containerized workloads on Amazon ECS with blue/green deployments, service discovery and load balancing for zero-downtime releases.</li>
-								<li>Provisioned secure networking (custom VPCs, subnets, NAT/Internet gateways, NACLs) and least-privilege IAM with Terraform and CloudFormation.</li>
-								<li>Built monitoring and alerting with CloudWatch, SNS, Prometheus and Grafana, reducing mean time to detect</li>
-							</ul>
-							<h4><strong>Support Associate</strong></h4>
-							<h6><strong>Amazon</strong> &ndash; Canada<br>
-							08/2020 &ndash; 03/2021</h6>
-							<ul>
-								<li>Deployed and maintained enterprise data-center compute, storage and network infrastructure; resolved Layer 1/2 network and server hardware issues within customer SLAs.</li>
+								<li>Gathered client requirements and proposed infrastructure and deployment approaches.</li>
+								<li>Delivered zero-downtime blue/green deployments with fast rollback across DEV, QA, UAT and PROD.</li>
+								<li>Advised on network and traffic layer infrastructure, resolving connectivity and performance issues.</li>
+								<li>Implemented CloudWatch and Splunk monitoring and alerting, and contributed to design reviews for availability.</li>
 							</ul>
 							<h4><strong>Technical Support Engineer</strong></h4>
 							<h6><strong>Ceragon Networks</strong> &ndash; India<br>
-							04/2017 &ndash; 12/2019</h6>
+							2017 &ndash; 2019</h6>
 							<ul>
-								<li>Managed Cisco routing/switching, DHCP/DNS, Linux/Windows systems and disaster-recovery procedures for carrier network infrastructure.</li>
+								<li>Led the pan-India wireless backhaul project for India's largest telecom operator.</li>
+								<li>Led a 12-member team delivering backhaul deployment for the 3G and 4G network rollouts.</li>
 							</ul>
 							<h4><strong>Field Engineer</strong></h4>
-							<h6><strong>IMS Infotech Pvt Ltd</strong> &ndash; India<br>
-							12/2015 &ndash; 04/2017</h6>
+							<h6><strong>IMS Infotech</strong> &ndash; India<br>
+							2015 &ndash; 2017</h6>
 							<ul>
-								<li>Configured and troubleshot Cisco network switches and Layer 2/3 technologies (VLANs, STP, OSPF, MPLS).</li>
+								<li>Installed, configured and maintained network and IT infrastructure at customer sites.</li>
+								<li>Resolved a critical blocker syncing 2G clock timing with 3G and 4G bands over the backhaul.</li>
 							</ul>
 							<h5>Education</h5>
 							<section class="education-entry">
 								<div class="education-text">
-									<h4><strong>BTech</strong></h4>
+									<h4><strong>Bachelor of Technology, Electronics and Communication Engineering</strong></h4>
 									<h6><strong>Sikkim Manipal Institute of Technology</strong> &ndash; India<br>
 									2014</h6>
 								</div>
