@@ -2,11 +2,11 @@
   "schemaVersion": "1.0",
   "updated": "2026-12-08",
   "profile": {
-    "name": "Saiful Khan",
+    "name": "Saiful Rub",
     "headline": "Senior DevOps / Site Reliability Engineer and AWS Solutions Architect",
     "location": "Edmonton, Alberta, Canada",
-    "availability": "Available for selected opportunities",
-    "summary": "Saiful Khan focuses on AWS, platform engineering, automation, secure cloud architecture, event-driven systems, CI/CD, and infrastructure that can be operated in production.",
+    "availability": "Open to work in DevOps and AWS architecture roles",
+    "summary": "Saiful Rub focuses on AWS, platform engineering, automation, secure cloud architecture, event-driven systems, CI/CD, and infrastructure that can be operated in production.",
     "website": "https://khansaiful.com",
     "linkedin": "https://www.linkedin.com/in/saiful-rub-29810426b/",
     "github": "https://github.com/Saifulrubkhan"
@@ -136,7 +136,7 @@
     },
     {
       "question": "Is Saiful available for work?",
-      "answer": "Saiful is available for selected opportunities. Visitors can use the contact form or LinkedIn profile on the website."
+      "answer": "Yes. Saiful is open to work in DevOps and AWS architecture roles. Visitors can use the contact form or LinkedIn profile on the website."
     },
     {
       "question": "Where can I find the source code?",
