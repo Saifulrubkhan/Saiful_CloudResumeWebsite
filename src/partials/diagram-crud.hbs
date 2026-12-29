@@ -1,0 +1,22 @@
+<svg class="diagram" data-flow="M66 34H354V118;M334 34V76H210V118;M66 202H354V155" viewBox="0 0 420 236" role="img" aria-labelledby="dg-crud-t dg-crud-d">
+	<title id="dg-crud-t">Serverless CRUD architecture</title>
+	<desc id="dg-crud-d">Users call API Gateway over HTTPS. Lambda runs the CRUD logic against DynamoDB and logs to CloudWatch. GitHub Actions runs Terraform, which provisions these AWS resources.</desc>
+	<defs>
+		<marker id="dg-crud-a" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="dg-head" d="M0 .5 7 4 0 7.5z"/></marker>
+		<marker id="dg-crud-x" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="9" markerHeight="9"><path class="dg-stop" d="M1.5 1.5l7 7m0-7-7 7"/></marker>
+	</defs>
+	<path class="dg-line" d="M270 202H354V155" marker-end="url(#dg-crud-a)"/>
+	<rect class="dg-group" x="140" y="2" width="278" height="150" rx="6"/>
+	<path class="dg-line" d="M126 202H147" marker-end="url(#dg-crud-a)"/>
+	<path class="dg-line" d="M334 60V76H210V89" marker-end="url(#dg-crud-a)"/>
+	<path class="dg-line" d="M354 60V89" marker-end="url(#dg-crud-a)"/>
+	<path class="dg-line" d="M270 34H291" marker-end="url(#dg-crud-a)"/>
+	<path class="dg-line" d="M126 34H147" marker-end="url(#dg-crud-a)"/>
+	<g class="dg-node dg-node--out"><rect x="6" y="8" width="120" height="52" rx="4"/><text class="dg-label" x="66" y="31">Users</text><text class="dg-sub" x="66" y="47">HTTPS requests</text></g>
+	<g class="dg-node"><rect x="150" y="8" width="120" height="52" rx="4"/><text class="dg-label" x="210" y="31">API Gateway</text><text class="dg-sub" x="210" y="47">REST endpoints</text></g>
+	<g class="dg-node dg-node--key"><rect x="294" y="8" width="120" height="52" rx="4"/><text class="dg-label" x="354" y="31">Lambda</text><text class="dg-sub" x="354" y="47">CRUD logic</text></g>
+	<g class="dg-node"><rect x="150" y="92" width="120" height="52" rx="4"/><text class="dg-label" x="210" y="115">CloudWatch</text><text class="dg-sub" x="210" y="131">logs</text></g>
+	<g class="dg-node"><rect x="294" y="92" width="120" height="52" rx="4"/><text class="dg-label" x="354" y="115">DynamoDB</text><text class="dg-sub" x="354" y="131">records</text></g>
+	<g class="dg-node dg-node--out"><rect x="6" y="176" width="120" height="52" rx="4"/><text class="dg-label" x="66" y="199">GitHub Actions</text><text class="dg-sub" x="66" y="215">git push</text></g>
+	<g class="dg-node dg-node--key"><rect x="150" y="176" width="120" height="52" rx="4"/><text class="dg-label" x="210" y="199">Terraform</text><text class="dg-sub" x="210" y="215">provisions all</text></g>
+</svg>

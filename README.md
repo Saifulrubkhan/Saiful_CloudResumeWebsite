@@ -108,6 +108,7 @@ This project is documented through a phased implementation, with each step refle
 ### Phase 9 — Serverless Contact Form
 - Dedicated API repo: [cloud-resume-api](https://github.com/Saifulrubkhan/cloud-resume-api)
 - API Gateway HTTP API + Lambda + DynamoDB (optional SES)
+- Visitor count in the header, footer and homepage through `src/js/visitor-counter.js`: one `?increment=1` request per tab session, then a read-only request every 30 seconds while the page is on screen
 - Footer form wired through `src/js/contact-form.js`
 
 ---
@@ -156,7 +157,7 @@ Pipeline steps:
 3. `aws s3 sync dist/ s3://YOUR_BUCKET --delete`
 4. CloudFront invalidation
 
-Shared header, nav, and footer live in `src/partials/`. Page content lives in `src/pages/`. Styles: prefer `src/styles/_custom.scss` / `_nav.scss` / `_northline.scss`; base template CSS is `src/styles/site.css`.
+Shared header, nav, and footer live in `src/partials/`. Page content lives in `src/pages/`. Styles live in `src/styles/`: colours and fonts in `_tokens.scss`, shared elements in `_base.scss`, header and footer in `_chrome.scss`, then one file each for the homepage, articles and resume. Architecture diagrams are SVG partials (`src/partials/diagram-*.hbs`) that follow light and dark mode. Motion lives in `src/js/motion.js` and `_motion.scss`: each diagram's `data-flow` attribute lists the routes its packets travel, a `.story` block pins one picture while its text scrolls past, content on every page rises into place as it is reached, and visitors who ask for reduced motion get the still page.
 
 ### Useful checks
 
@@ -222,15 +223,15 @@ It strengthens my background in DevOps and supports my transition into cloud eng
 ### Saiful Rub
 Senior Site Reliability Engineer | AWS | Generative AI | System Design
 
-Location: Toronto, Canada
+Location: Edmonton, Canada
 
 ### Certifications
-- AWS Certified Solutions Architect – Associate
 - AWS Certified AI Practitioner
 - KCNA
 - CCNA
 
 ### Currently studying
+- AWS Certified Solutions Architect – Associate
 - CKA
 
 ### Connect

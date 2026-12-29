@@ -1,38 +1,101 @@
+/**
+ * Live visit counter. Each browser tab session is counted once, then the
+ * number is re-read while the page is on screen, so new visits roll in.
+ * If the API gives no number, the counter stays hidden.
+ */
 import { API_URLS } from '../config.js';
 
 const CACHE_KEY = 'crc_visitor_views';
+const REFRESH_MS = 30_000;
+const MAX_REFRESHES = 40; // a tab left open for hours stops asking after 20 minutes
+
+const counters = document.querySelectorAll('[data-visitor-count]');
+const blocks = document.querySelectorAll('[data-visitor-block]');
+let shown = null;
+
+async function requestViews({ countVisit = false } = {}) {
+  const response = await fetch(`${API_URLS.visitor}${countVisit ? '?increment=1' : ''}`);
+  if (!response.ok) throw new Error(`Request failed with status ${response.status}`);
+  const views = Number((await response.json()).views);
+  if (!Number.isFinite(views) || views <= 0) throw new Error('Visitor API returned no count');
+  return views;
+}
+
+/** Each digit is a 0-9 strip (see .odometer in _chrome.scss) that rolls to its value. */
+function buildCounter(element, text) {
+  const spoken = document.createElement('span');
+  spoken.className = 'sr-only';
+  const odometer = document.createElement('span');
+  odometer.className = 'odometer';
+  odometer.setAttribute('aria-hidden', 'true');
+  for (const character of text) {
+    const part = document.createElement('span');
+    if (/\d/.test(character)) part.className = 'odometer__digit';
+    else part.textContent = character;
+    odometer.append(part);
+  }
+  element.replaceChildren(spoken, odometer);
+}
+
+function show(views, { roll = true } = {}) {
+  if (views === shown) return;
+  const text = views.toLocaleString('en-US');
+  const digits = text.replace(/\D/g, '');
+
+  counters.forEach((element) => {
+    if (element.querySelectorAll('.odometer__digit').length !== digits.length) {
+      buildCounter(element, text);
+      if (roll) element.getBoundingClientRect(); // start from zeros, so the number rolls in
+    }
+    element.querySelector('.sr-only').textContent = text;
+    element.querySelectorAll('.odometer__digit').forEach((digit, index) => {
+      digit.style.setProperty('--digit', digits[index]);
+    });
+  });
+  blocks.forEach((block) => {
+    block.hidden = false;
+    // Ping the dot when someone new arrives while the page is open.
+    if (shown !== null && views > shown) {
+      block.classList.remove('has-new-visit');
+      block.getBoundingClientRect();
+      block.classList.add('has-new-visit');
+    }
+  });
+  shown = views;
+  sessionStorage.setItem(CACHE_KEY, String(views));
+}
+
+function keepLive() {
+  let refreshes = 0;
+  let timer = null;
+
+  const refresh = async () => {
+    refreshes += 1;
+    try {
+      show(await requestViews());
+    } catch {
+      // Keep the last real number and try again next time.
+    }
+    schedule();
+  };
+  const schedule = () => {
+    clearTimeout(timer);
+    if (!document.hidden && refreshes < MAX_REFRESHES) timer = setTimeout(refresh, REFRESH_MS);
+  };
+  document.addEventListener('visibilitychange', schedule);
+  schedule();
+}
 
 async function initVisitorCounter() {
-  const cached = sessionStorage.getItem(CACHE_KEY);
-  if (cached !== null) {
-    updateCounterDisplay(Number(cached));
-    return;
-  }
-
+  if (!counters.length) return;
+  const cached = Number(sessionStorage.getItem(CACHE_KEY));
+  if (cached > 0) show(cached, { roll: false }); // already seen on an earlier page
   try {
-    // Count once per browser tab session; later page navigations reuse the cache.
-    const response = await fetch(`${API_URLS.visitor}?increment=1`, { method: 'GET' });
-    if (!response.ok) {
-      throw new Error(`Request failed with status ${response.status}`);
-    }
-    const data = await response.json();
-    const views = Number(data.views ?? 0);
-    sessionStorage.setItem(CACHE_KEY, String(views));
-    updateCounterDisplay(views);
+    show(await requestViews({ countVisit: !cached }));
   } catch (error) {
     console.error('Error updating visitor counter:', error);
-    updateCounterDisplay(0);
   }
+  keepLive();
 }
 
-function updateCounterDisplay(count) {
-  document.querySelectorAll('#visitor-count, [data-visitor-count]').forEach((el) => {
-    el.textContent = Number(count).toLocaleString();
-  });
-}
-
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initVisitorCounter);
-} else {
-  initVisitorCounter();
-}
+initVisitorCounter();

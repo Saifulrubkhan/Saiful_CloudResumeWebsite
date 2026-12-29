@@ -1,0 +1,25 @@
+<svg class="diagram" data-flow="M66 34H354;M66 34V118H354V202;M334 118V160H210V202H66" viewBox="0 0 420 236" role="img" aria-labelledby="dg-emp-t dg-emp-d">
+	<title id="dg-emp-t">Employee management architecture</title>
+	<desc id="dg-emp-d">The browser loads the app from S3 through CloudFront and signs in with Cognito. API Gateway routes requests to Lambda functions that read and write DynamoDB. CloudWatch alarms notify through SNS.</desc>
+	<defs>
+		<marker id="dg-emp-a" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="dg-head" d="M0 .5 7 4 0 7.5z"/></marker>
+		<marker id="dg-emp-x" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="9" markerHeight="9"><path class="dg-stop" d="M1.5 1.5l7 7m0-7-7 7"/></marker>
+	</defs>
+	<path class="dg-line" d="M334 144V160H210V173" marker-end="url(#dg-emp-a)"/>
+	<path class="dg-line" d="M150 202H129" marker-end="url(#dg-emp-a)"/>
+	<path class="dg-line" d="M354 144V173" marker-end="url(#dg-emp-a)"/>
+	<path class="dg-line" d="M270 118H291" marker-end="url(#dg-emp-a)"/>
+	<path class="dg-line" d="M126 118H147" marker-end="url(#dg-emp-a)"/>
+	<path class="dg-line" d="M66 60V89" marker-end="url(#dg-emp-a)"/>
+	<path class="dg-line" d="M270 34H291" marker-end="url(#dg-emp-a)"/>
+	<path class="dg-line" d="M126 34H147" marker-end="url(#dg-emp-a)"/>
+	<g class="dg-node dg-node--out"><rect x="6" y="8" width="120" height="52" rx="4"/><text class="dg-label" x="66" y="31">Browser</text><text class="dg-sub" x="66" y="47">employee app</text></g>
+	<g class="dg-node"><rect x="150" y="8" width="120" height="52" rx="4"/><text class="dg-label" x="210" y="31">CloudFront</text><text class="dg-sub" x="210" y="47">HTTPS</text></g>
+	<g class="dg-node"><rect x="294" y="8" width="120" height="52" rx="4"/><text class="dg-label" x="354" y="31">Amazon S3</text><text class="dg-sub" x="354" y="47">frontend</text></g>
+	<g class="dg-node dg-node--key"><rect x="6" y="92" width="120" height="52" rx="4"/><text class="dg-label" x="66" y="115">Cognito</text><text class="dg-sub" x="66" y="131">sign-in</text></g>
+	<g class="dg-node"><rect x="150" y="92" width="120" height="52" rx="4"/><text class="dg-label" x="210" y="115">API Gateway</text><text class="dg-sub" x="210" y="131">/employees</text></g>
+	<g class="dg-node dg-node--key"><rect x="294" y="92" width="120" height="52" rx="4"/><text class="dg-label" x="354" y="115">Lambda</text><text class="dg-sub" x="354" y="131">5 functions</text></g>
+	<g class="dg-node"><rect x="6" y="176" width="120" height="52" rx="4"/><text class="dg-label" x="66" y="199">SNS</text><text class="dg-sub" x="66" y="215">notifications</text></g>
+	<g class="dg-node"><rect x="150" y="176" width="120" height="52" rx="4"/><text class="dg-label" x="210" y="199">CloudWatch</text><text class="dg-sub" x="210" y="215">logs, alarms</text></g>
+	<g class="dg-node"><rect x="294" y="176" width="120" height="52" rx="4"/><text class="dg-label" x="354" y="199">DynamoDB</text><text class="dg-sub" x="354" y="215">Employees table</text></g>
+</svg>

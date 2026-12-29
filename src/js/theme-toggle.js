@@ -11,11 +11,6 @@
     const isDark = root.getAttribute('data-theme') === 'dark';
     const label = isDark ? 'Switch to light mode' : 'Switch to dark mode';
     toggle.setAttribute('aria-label', label);
-    toggle.setAttribute('title', label);
-    const icon = toggle.querySelector('.theme-icon');
-    if (icon) icon.style.filter = isDark ? 'invert(1)' : 'none';
-    const sr = toggle.querySelector('.sr-only');
-    if (sr) sr.textContent = label;
   }
 
   root.setAttribute('data-theme', theme);
@@ -23,8 +18,30 @@
 
   toggle.addEventListener('click', () => {
     const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
     localStorage.setItem('theme', next);
-    updateToggle();
+    const apply = () => {
+      root.setAttribute('data-theme', next);
+      updateToggle();
+    };
+
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (still || !document.startViewTransition) return apply();
+
+    // The new theme opens as a circle from the button.
+    const box = toggle.getBoundingClientRect();
+    const x = box.left + box.width / 2;
+    const y = box.top + box.height / 2;
+    const radius = Math.hypot(Math.max(x, window.innerWidth - x), window.innerHeight);
+    root.classList.add('is-switching-theme');
+    const transition = document.startViewTransition(apply);
+    transition.ready
+      .then(() => {
+        root.animate(
+          { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+          { duration: 550, easing: 'ease-in-out', pseudoElement: '::view-transition-new(root)' },
+        );
+      })
+      .catch(() => {}); // The theme still changes when the browser skips the effect.
+    transition.finished.finally(() => root.classList.remove('is-switching-theme'));
   });
 })();

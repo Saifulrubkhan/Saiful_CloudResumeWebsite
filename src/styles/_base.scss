@@ -1,0 +1,90 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--bar) + 1.5rem);
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.0625rem/1.65 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, pre { margin: 0; }
+ul, ol { padding: 0; }
+img, svg { display: block; max-width: 100%; height: auto; }
+
+h1, h2, h3, h4 { line-height: 1.15; text-wrap: balance; }
+h1, h2 { font-weight: 750; letter-spacing: -0.025em; }
+h3, h4 { font-weight: 700; letter-spacing: -0.01em; }
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+a:hover { color: var(--accent-hover); text-decoration-thickness: 2px; }
+
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+code { font-family: var(--mono); font-size: 0.875em; overflow-wrap: anywhere; }
+
+[hidden] { display: none !important; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.wrap {
+  width: 100%;
+  max-width: calc(var(--wide) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.6rem 1.35rem;
+  border: 1.5px solid var(--accent);
+  border-radius: 4px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: 650 1rem/1.2 var(--sans);
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: var(--on-accent); }
+.btn:disabled { opacity: 0.6; cursor: progress; }
+.btn--quiet { background: transparent; border-color: var(--control); color: var(--ink); }
+.btn--quiet:hover { background: var(--surface); border-color: var(--ink); color: var(--ink); }
+
+/* Architecture diagrams: inline SVG partials (src/partials/diagram-*.hbs) */
+.diagram { width: 100%; font-family: var(--sans); }
+.dg-node rect { fill: var(--paper); stroke: var(--control); stroke-width: 1.25; }
+.dg-node--out rect { stroke-dasharray: 4 3; }
+.dg-node--key rect { fill: var(--ink); stroke: var(--ink); }
+.dg-label { fill: var(--ink); font-size: 14.5px; font-weight: 700; text-anchor: middle; }
+.dg-sub { fill: var(--muted); font-size: 12.5px; text-anchor: middle; }
+.dg-node--key .dg-label, .dg-node--key .dg-sub { fill: var(--paper); }
+.dg-note { fill: var(--muted); font-size: 12.5px; }
+.dg-note--big { fill: var(--accent); font-size: 21px; font-weight: 800; }
+.dg-line { fill: none; stroke: var(--accent); stroke-width: 1.75; }
+.dg-line--no { stroke: var(--control); stroke-dasharray: 4 3; }
+.dg-head { fill: var(--accent); }
+.dg-stop { fill: none; stroke: var(--accent); stroke-width: 2; }
+.dg-group { fill: none; stroke: var(--line); stroke-width: 1.25; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}

@@ -1,0 +1,178 @@
+/* Load, scroll and page-change motion. Diagram, number and bar motion is in
+   src/js/motion.js. Everything here is skipped for reduced motion. */
+.dg-packet { fill: var(--accent); stroke: var(--paper); stroke-width: 1; }
+.dg-packet--no { fill: var(--control); }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The header stays put while the page underneath changes. */
+  @view-transition { navigation: auto; }
+  .site-bar { view-transition-name: site-bar; }
+
+  /* The new theme opens over the old one (theme-toggle.js). */
+  .is-switching-theme .site-bar { view-transition-name: none; }
+  .is-switching-theme::view-transition-old(root), .is-switching-theme::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+  /* A project's picture travels from the homepage to its own page. */
+  .prose figure > .diagram { view-transition-name: project-picture; }
+  ::view-transition-group(project-picture) { animation-duration: 0.5s; }
+
+  /* Page titles arrive first, then the rest of the page as it is reached. */
+  :is(.article__header, .resume-head) > * { animation: arrive 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+  :is(.article__header, .resume-head) > :nth-child(2) { animation-delay: 0.08s; }
+  :is(.article__header, .resume-head) > :nth-child(3) { animation-delay: 0.16s; }
+  .will-show { opacity: 0; transform: translateY(1.75rem); }
+  .will-show img { clip-path: inset(0 0 100% 0); }
+  .will-show.is-shown {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.5s var(--wait), transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--wait);
+    img { clip-path: inset(0); transition: clip-path 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--wait); }
+  }
+
+  /* Digits roll to the new count; the dot pings on load and for each new visit. */
+  .odometer__digit::before { transition: transform 1.1s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .live-dot::after { animation: ping 1.4s ease-out 3; }
+  .has-new-visit .live-dot::after { animation-name: ping-again; }
+
+  /* Controls answer the pointer. */
+  .btn { transition: background-color 0.15s, border-color 0.15s, transform 0.15s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: none; }
+  .is-open > .site-nav__menu, .site-nav.is-open { animation: drop 0.18s ease-out; }
+  .back-to-top { transform: translateY(1rem); opacity: 0; transition: transform 0.2s, opacity 0.2s, visibility 0.2s; }
+  .back-to-top.is-visible { transform: none; opacity: 1; }
+
+  /* The portrait rises from the results band as the name gains its weight. */
+  .hero__portrait { overflow: hidden; }
+  .hero__portrait img { animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+  .hero h1 { animation: gain-weight 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+
+  /* The build phases draw in order. */
+  .timeline.is-waiting > li, .timeline.is-drawing > li { border-color: transparent; }
+  .timeline.is-waiting > li::after, .timeline.is-drawing > li::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--control);
+    transform: scaleX(0);
+    transform-origin: 0 0;
+  }
+  .timeline > li::before { z-index: 1; }
+  .timeline.is-waiting > li::before { transform: scale(0); }
+  .timeline.is-drawing > li {
+    &::before { animation: grow-dot 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+    &::after { animation: draw-line 0.45s linear forwards; }
+    @for $phase from 1 through 4 {
+      &:nth-child(#{$phase})::before { animation-delay: #{($phase - 1) * 0.45}s; }
+      &:nth-child(#{$phase})::after { animation-delay: #{($phase - 1) * 0.45 + 0.1}s; }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (max-width: 56rem) {
+  .timeline.is-waiting > li::after, .timeline.is-drawing > li::after {
+    top: 0;
+    left: -2px;
+    width: 2px;
+    height: 100%;
+    transform: scaleY(0);
+  }
+}
+
+/* Scroll stories: one pinned picture that changes as the text scrolls past.
+   motion.js adds .is-live and marks the current scene. Very short windows,
+   reduced motion and print keep the plain layout from _home.scss. */
+@media screen and (prefers-reduced-motion: no-preference) and (min-height: 34rem) {
+  .story.is-live {
+    --stage: calc(100svh - var(--bar));
+    --backdrop: var(--paper);
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-rows: repeat(3, minmax(var(--stage), auto));
+    gap: 0 clamp(2.5rem, 6vw, 5.5rem);
+    margin-top: 0;
+
+    > article { display: contents; }
+    .story__visual {
+      position: sticky;
+      top: var(--bar);
+      grid-area: 1 / 1 / -1 / 2;
+      align-self: start;
+      height: var(--stage);
+      display: grid;
+      align-content: center;
+      max-width: none;
+      padding: 0;
+      border: 0;
+      background: none;
+      opacity: 0;
+      transform: translateY(4rem) scale(0.97);
+      transition: opacity 0.4s, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+      pointer-events: none;
+    }
+    .is-past .story__visual { transform: translateY(-4rem) scale(0.97); }
+    .is-active .story__visual { opacity: 1; transform: none; pointer-events: auto; }
+
+    .story__text { display: grid; grid-column: 2; align-content: center; padding-block: 2rem; }
+    @for $scene from 1 through 3 {
+      > :nth-child(#{$scene}) .story__text { grid-row: $scene; }
+    }
+    h3 { font-size: clamp(1.6rem, 3vw, 2.25rem); letter-spacing: -0.02em; }
+  }
+  .story.is-live .bars { gap: 2.75rem; }
+  .story.is-live .bar__fill { height: 2.4rem; }
+  .projects.is-live {
+    --backdrop: var(--surface);
+    .diagram { padding: clamp(0.75rem, 2vw, 1.75rem); border: 1px solid var(--line); border-radius: 6px; background: var(--paper); }
+    .story__text p { margin-top: 0.9rem; font-size: 1.125rem; }
+    .project-item__links { margin-top: 0.75rem; }
+  }
+}
+
+/* Phones and tablets: the picture stays under the header, text passes below. */
+@media screen and (prefers-reduced-motion: no-preference) and (min-height: 34rem) and (max-width: 56rem) {
+  .story.is-live {
+    --picture: min(20rem, 62vw + 1.5rem);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(3, auto);
+
+    /* Fades out text that has scrolled up behind the picture. */
+    &::before {
+      content: '';
+      position: sticky;
+      z-index: 1;
+      top: var(--bar);
+      grid-area: 1 / 1 / -1 / 2;
+      align-self: start;
+      height: calc(var(--picture) + 1.75rem);
+      background: linear-gradient(var(--backdrop) calc(100% - 1.5rem), transparent);
+      pointer-events: none;
+    }
+    .story__visual { z-index: 2; height: var(--picture); justify-items: center; transform: translateY(1rem); }
+    .is-past .story__visual { transform: translateY(-1rem); }
+    .story__visual > * { max-width: 27rem; }
+    .story__text { grid-column: 1; align-content: start; min-height: min(26rem, var(--stage) - var(--picture)); padding-top: 2rem; }
+    > :first-child .story__text { margin-top: var(--picture); }
+    .story__text a { scroll-margin-top: var(--picture); }
+  }
+  .story.is-live .bars { gap: 1rem; }
+  .story.is-live .bars > div { width: 100%; }
+  .story.is-live .bar__fill { height: 1.6rem; }
+}
+
+@keyframes arrive { from { opacity: 0; transform: translateY(1.5rem); } }
+@keyframes ping { from { opacity: 0.7; } to { opacity: 0; transform: scale(3.2); } }
+@keyframes ping-again { from { opacity: 0.7; } to { opacity: 0; transform: scale(3.2); } }
+@keyframes drop { from { opacity: 0; transform: translateY(-0.5rem); } }
+@keyframes rise { from { transform: translateY(100%); } }
+@keyframes gain-weight { from { font-weight: 400; } }
+@keyframes grow-dot { from { transform: scale(0); } to { transform: none; } }
+@keyframes draw-line { to { transform: none; } }
+
+@media print {
+  .will-show, .will-show img { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+  .timeline > li::before, .timeline > li::after { transform: none !important; animation: none !important; }
+}

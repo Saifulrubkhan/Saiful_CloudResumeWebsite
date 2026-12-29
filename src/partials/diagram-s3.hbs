@@ -1,0 +1,18 @@
+<svg class="diagram" data-flow="M66 202H354;!M66 34H280;!M66 118H280" viewBox="0 0 420 236" role="img" aria-labelledby="dg-s3-t dg-s3-d">
+	<title id="dg-s3-t">S3 security challenge result</title>
+	<desc id="dg-s3-d">Public URLs get 403 Forbidden and a CloudShell session gets AccessDenied. Only the Lambda execution role can read the bucket, over HTTPS. Objects are encrypted with SSE-KMS.</desc>
+	<defs>
+		<marker id="dg-s3-a" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="dg-head" d="M0 .5 7 4 0 7.5z"/></marker>
+		<marker id="dg-s3-x" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="9" markerHeight="9"><path class="dg-stop" d="M1.5 1.5l7 7m0-7-7 7"/></marker>
+	</defs>
+	<path class="dg-line" d="M126 202H291" marker-end="url(#dg-s3-a)"/>
+	<path class="dg-line dg-line--no" d="M126 118H280" marker-end="url(#dg-s3-x)"/>
+	<path class="dg-line dg-line--no" d="M126 34H280" marker-end="url(#dg-s3-x)"/>
+	<g class="dg-node dg-node--out"><rect x="6" y="8" width="120" height="52" rx="4"/><text class="dg-label" x="66" y="31">Public URL</text><text class="dg-sub" x="66" y="47">anonymous</text></g>
+	<g class="dg-node dg-node--out"><rect x="6" y="92" width="120" height="52" rx="4"/><text class="dg-label" x="66" y="115">CloudShell</text><text class="dg-sub" x="66" y="131">human session</text></g>
+	<g class="dg-node dg-node--key"><rect x="6" y="176" width="120" height="52" rx="4"/><text class="dg-label" x="66" y="199">Lambda role</text><text class="dg-sub" x="66" y="215">least privilege</text></g>
+	<g class="dg-node"><rect x="294" y="8" width="120" height="220" rx="4"/><text class="dg-label" x="354" y="115">S3 bucket</text><text class="dg-sub" x="354" y="131">SSE-KMS</text></g>
+	<text class="dg-note" x="204" y="26" text-anchor="middle">403 Forbidden</text>
+	<text class="dg-note" x="204" y="110" text-anchor="middle">AccessDenied</text>
+	<text class="dg-note" x="210" y="194" text-anchor="middle">HTTPS read only</text>
+</svg>

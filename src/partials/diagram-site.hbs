@@ -1,0 +1,23 @@
+<svg class="diagram" data-flow="M66 34H354V118;M66 118H354;M66 118V202H354" viewBox="0 0 420 236" role="img" aria-labelledby="dg-site-t dg-site-d">
+	<title id="dg-site-t">How this website runs on AWS</title>
+	<desc id="dg-site-d">A push to GitHub starts GitHub Actions, which deploys files to Amazon S3. Browsers reach the site through CloudFront with Route 53 and ACM. The visitor counter calls API Gateway, Lambda and DynamoDB.</desc>
+	<defs>
+		<marker id="dg-site-a" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="dg-head" d="M0 .5 7 4 0 7.5z"/></marker>
+		<marker id="dg-site-x" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="9" markerHeight="9"><path class="dg-stop" d="M1.5 1.5l7 7m0-7-7 7"/></marker>
+	</defs>
+	<path class="dg-line" d="M270 202H291" marker-end="url(#dg-site-a)"/>
+	<path class="dg-line" d="M126 202H147" marker-end="url(#dg-site-a)"/>
+	<path class="dg-line" d="M66 144V173" marker-end="url(#dg-site-a)"/>
+	<path class="dg-line" d="M270 34H354V89" marker-end="url(#dg-site-a)"/>
+	<path class="dg-line" d="M270 118H291" marker-end="url(#dg-site-a)"/>
+	<path class="dg-line" d="M126 118H147" marker-end="url(#dg-site-a)"/>
+	<path class="dg-line" d="M126 34H147" marker-end="url(#dg-site-a)"/>
+	<g class="dg-node dg-node--out"><rect x="6" y="8" width="120" height="52" rx="4"/><text class="dg-label" x="66" y="31">GitHub</text><text class="dg-sub" x="66" y="47">push to main</text></g>
+	<g class="dg-node"><rect x="150" y="8" width="120" height="52" rx="4"/><text class="dg-label" x="210" y="31">GitHub Actions</text><text class="dg-sub" x="210" y="47">build, OIDC role</text></g>
+	<g class="dg-node dg-node--out"><rect x="6" y="92" width="120" height="52" rx="4"/><text class="dg-label" x="66" y="115">Browser</text><text class="dg-sub" x="66" y="131">khansaiful.com</text></g>
+	<g class="dg-node dg-node--key"><rect x="150" y="92" width="120" height="52" rx="4"/><text class="dg-label" x="210" y="115">CloudFront</text><text class="dg-sub" x="210" y="131">Route 53, ACM</text></g>
+	<g class="dg-node"><rect x="294" y="92" width="120" height="52" rx="4"/><text class="dg-label" x="354" y="115">Amazon S3</text><text class="dg-sub" x="354" y="131">static files</text></g>
+	<g class="dg-node"><rect x="6" y="176" width="120" height="52" rx="4"/><text class="dg-label" x="66" y="199">API Gateway</text><text class="dg-sub" x="66" y="215">visitor API</text></g>
+	<g class="dg-node dg-node--key"><rect x="150" y="176" width="120" height="52" rx="4"/><text class="dg-label" x="210" y="199">Lambda</text><text class="dg-sub" x="210" y="215">Python</text></g>
+	<g class="dg-node"><rect x="294" y="176" width="120" height="52" rx="4"/><text class="dg-label" x="354" y="199">DynamoDB</text><text class="dg-sub" x="354" y="215">visit count</text></g>
+</svg>

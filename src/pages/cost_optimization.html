@@ -1,221 +1,63 @@
-<!DOCTYPE HTML>
+<!DOCTYPE html>
 <html lang="en">
 	<head>
 		{{> head title="AWS Cost Optimization - Saiful Khan" }}
 	</head>
-	<body class="challenge no-sidebar is-preload">
-		<div id="page-wrapper">
-			{{> header }}
-			<div id="wrapper">
-			<!-- Main -->
-			<div id="main">
-			<!-- Post -->
-				<article class="post">
-					<header>
-						<div class="title">
-							<h2>Tracking and Controlling AWS Costs</h2>
-							<p>Part 6 of the AWS Cloud Resume Challenge.</p>
-						</div>
-					</header>
-					<section class="project">
-						<!--<a href="Project.html" class="image featured"><img src="/images/project_HTML.png" width="840" height="341" alt="HTML code" /></a>-->
-						<p>Before building the backend portion of my project—specifically the Lambda functions and DynamoDB tables—I wanted to make sure I had proper cost monitoring in place.</p>
-						<p>AWS provides a powerful platform, but with that flexibility comes responsibility. A misconfigured service, an unexpected spike in traffic, or a forgotten resource can quickly lead to charges that exceed the Free Tier. To avoid surprises, I set up proactive cost controls with <strong>AWS Budgets</strong>. Budgets tracks account spend and emails me when thresholds are crossed, so I do not need CloudWatch billing alarms for this safety net.</p>
+	<body>
+		{{> header }}
+		<main id="main" class="wrap article">
+			<header class="article__header">
+				<h1>Tracking and Controlling AWS Costs</h1>
+				<p>Part 6 of the AWS Cloud Resume Challenge.</p>
+			</header>
+			<article class="prose">
+				<p>Before building the backend portion of my project—specifically the Lambda functions and DynamoDB tables—I wanted to make sure I had proper cost monitoring in place.</p>
+				<p>AWS provides a powerful platform, but with that flexibility comes responsibility. A misconfigured service, an unexpected spike in traffic, or a forgotten resource can quickly lead to charges that exceed the Free Tier. To avoid surprises, I set up proactive cost controls with <strong>AWS Budgets</strong>. Budgets tracks account spend and emails me when thresholds are crossed, so I do not need CloudWatch billing alarms for this safety net.</p>
 
-						<h3>Step 1: Creating a Monthly Cost Budget</h3>
-						<p>In Billing and Cost Management, I opened <strong>Budgets</strong> and created a cost budget for the whole account.</p>
-						<ul>
-							<li><strong>Budget type:</strong> Cost budget</li>
-							<li><strong>Period:</strong> Monthly</li>
-							<li><strong>Budget amount:</strong> $10.00</li>
-							<li><strong>Scope:</strong> Overall account spending</li>
-						</ul>
-						<p>A $10 monthly ceiling is enough headroom for this Cloud Resume project while still catching runaway usage early. Once the budget is active, AWS shows its health status in the Budgets console so I can confirm it is tracking correctly.</p>
-						<img src="/images/cost_optimization.png?v=2" width="960" height="540" alt="AWS Budgets details showing a healthy $10 monthly cost budget" />
-						<em>AWS Budgets details for my $10 monthly cost budget (Healthy).</em>
+				<h2>Step 1: Creating a Monthly Cost Budget</h2>
+				<p>In Billing and Cost Management, I opened <strong>Budgets</strong> and created a cost budget for the whole account.</p>
+				<ul>
+					<li><strong>Budget type:</strong> Cost budget</li>
+					<li><strong>Period:</strong> Monthly</li>
+					<li><strong>Budget amount:</strong> $10.00</li>
+					<li><strong>Scope:</strong> Overall account spending</li>
+				</ul>
+				<p>A $10 monthly ceiling is enough headroom for this Cloud Resume project while still catching runaway usage early. Once the budget is active, AWS shows its health status in the Budgets console so I can confirm it is tracking correctly.</p>
+				<figure>
+					<img src="/images/cost_optimization.webp" alt="AWS Budgets details showing a healthy $10 monthly cost budget" width="1920" height="315" loading="lazy" decoding="async" />
+					<figcaption>AWS Budgets details for my $10 monthly cost budget (Healthy).</figcaption>
+				</figure>
 
-						<h3>Step 2: Configuring Budget Alert Thresholds</h3>
-						<p>Budgets can notify me directly by email when actual or forecasted spend approaches the limit. I configured threshold alerts so I get warned before the full amount is used:</p>
-						<ul>
-							<li><strong>Early warning:</strong> notify when actual costs reach a percentage of the budget (for example 50% or 80%)</li>
-							<li><strong>Limit reached:</strong> notify when actual costs reach 100% of the $10 budget</li>
-							<li><strong>Optional forecast alert:</strong> notify if AWS forecasts that the month will exceed the budget</li>
-						</ul>
-						<p>These notifications are managed by AWS Budgets itself. I do not create CloudWatch alarms on <code>EstimatedCharges</code> or wire SNS topics just to get billing emails for this project.</p>
+				<h2>Step 2: Configuring Budget Alert Thresholds</h2>
+				<p>Budgets can notify me directly by email when actual or forecasted spend approaches the limit. I configured threshold alerts so I get warned before the full amount is used:</p>
+				<ul>
+					<li><strong>Early warning:</strong> notify when actual costs reach a percentage of the budget (for example 50% or 80%)</li>
+					<li><strong>Limit reached:</strong> notify when actual costs reach 100% of the $10 budget</li>
+					<li><strong>Optional forecast alert:</strong> notify if AWS forecasts that the month will exceed the budget</li>
+				</ul>
+				<p>These notifications are managed by AWS Budgets itself. I do not create CloudWatch alarms on <code>EstimatedCharges</code> or wire SNS topics just to get billing emails for this project.</p>
 
-						<h3>Step 3: Why Budgets Instead of CloudWatch Alerts</h3>
-						<p>CloudWatch billing alarms are a valid pattern, but for account-level spend control AWS Budgets is the clearer fit:</p>
-						<ul>
-							<li>Budgets are purpose-built for cost and usage thresholds</li>
-							<li>Alerting is configured on the budget, without a separate CloudWatch metric alarm</li>
-							<li>I can track actual and forecasted spend in one place</li>
-							<li>The console health view makes it obvious the control is active</li>
-						</ul>
-						<p>For this stage of the challenge, one monthly cost budget with email thresholds is enough. I can add service filters or tighter limits later if the architecture grows.</p>
+				<h2>Step 3: Why Budgets Instead of CloudWatch Alerts</h2>
+				<p>CloudWatch billing alarms are a valid pattern, but for account-level spend control AWS Budgets is the clearer fit:</p>
+				<ul>
+					<li>Budgets are purpose-built for cost and usage thresholds</li>
+					<li>Alerting is configured on the budget, without a separate CloudWatch metric alarm</li>
+					<li>I can track actual and forecasted spend in one place</li>
+					<li>The console health view makes it obvious the control is active</li>
+				</ul>
+				<p>For this stage of the challenge, one monthly cost budget with email thresholds is enough. I can add service filters or tighter limits later if the architecture grows.</p>
 
-						<h3>Why Proactive Monitoring Matters</h3>
-						<p>Setting up cost monitoring early is part of responsible cloud architecture. As I move into the backend phase, I will use Lambda, DynamoDB, and API Gateway. Those services scale easily—and so can the bill if something misbehaves (for example a loop or unexpected traffic).</p>
-						<p>With AWS Budgets watching a $10 monthly limit, I can experiment knowing unusual spend will trigger an email before it becomes a surprise invoice.</p>
+				<h2>Why Proactive Monitoring Matters</h2>
+				<p>Setting up cost monitoring early is part of responsible cloud architecture. As I move into the backend phase, I will use Lambda, DynamoDB, and API Gateway. Those services scale easily—and so can the bill if something misbehaves (for example a loop or unexpected traffic).</p>
+				<p>With AWS Budgets watching a $10 monthly limit, I can experiment knowing unusual spend will trigger an email before it becomes a surprise invoice.</p>
 
-						<h3>What's Next?</h3>
-						<p>With cost monitoring in place and the frontend infrastructure fully automated, it's time to begin building the dynamic backend components of the website.</p>
-						<p>In the next post, I'll walk through how I created a serverless visitor counter using AWS Lambda and DynamoDB. This feature tracks how many people visit the site and displays the count directly on the homepage.</p>
-						</br>
-						<strong>Next Up:</strong> <a href="visitor_counter.html">Building the Backend - Creating the Visitor Counter with Lambda and DynamoDB</a>
-					</section>
-				</article>
-			<!-- Post -->
-			</div>
-
-			<!-- Projects --><!-- Projects
-				<section id="projects">
-					<div class="container">
-						<section class="posts">
-							<article>
-								<header>
-									<span class="date">April 24, 2017</span>
-									<h2><a href="#">Sed magna<br />
-									ipsum faucibus</a></h2>
-								</header>
-								<a href="#" class="image fit"><img src="/images/pic02.jpg" alt="" /></a>
-								<p>Donec eget ex magna. Interdum et malesuada fames ac ante ipsum primis in faucibus. Pellentesque venenatis dolor imperdiet dolor mattis sagittis magna etiam.</p>
-								<ul class="actions special">
-									<li><a href="#" class="button">Full Story</a></li>
-								</ul>
-							</article>
-							<article>
-								<header>
-									<span class="date">April 22, 2017</span>
-									<h2><a href="#">Primis eget<br />
-									imperdiet lorem</a></h2>
-								</header>
-								<a href="#" class="image fit"><img src="/images/pic03.jpg" alt="" /></a>
-								<p>Donec eget ex magna. Interdum et malesuada fames ac ante ipsum primis in faucibus. Pellentesque venenatis dolor imperdiet dolor mattis sagittis magna etiam.</p>
-								<ul class="actions special">
-									<li><a href="#" class="button">Full Story</a></li>
-								</ul>
-							</article>
-							<article>
-								<header>
-									<span class="date">April 18, 2017</span>
-									<h2><a href="#">Ante mattis<br />
-									interdum dolor</a></h2>
-								</header>
-								<a href="#" class="image fit"><img src="/images/pic04.jpg" alt="" /></a>
-								<p>Donec eget ex magna. Interdum et malesuada fames ac ante ipsum primis in faucibus. Pellentesque venenatis dolor imperdiet dolor mattis sagittis magna etiam.</p>
-								<ul class="actions special">
-									<li><a href="#" class="button">Full Story</a></li>
-								</ul>
-							</article>
-							<article>
-								<header>
-									<span class="date">April 14, 2017</span>
-									<h2><a href="#">Tempus sed<br />
-									nulla imperdiet</a></h2>
-								</header>
-								<a href="#" class="image fit"><img src="/images/pic05.jpg" alt="" /></a>
-								<p>Donec eget ex magna. Interdum et malesuada fames ac ante ipsum primis in faucibus. Pellentesque venenatis dolor imperdiet dolor mattis sagittis magna etiam.</p>
-								<ul class="actions special">
-									<li><a href="#" class="button">Full Story</a></li>
-								</ul>
-							</article>
-						</section>
-					</div>
-				</section>-->
-			<!-- Sidebar -->
-					<section id="sidebar">
-						<!-- Mini Posts -->
-							<!-- Sidebar <section>
-								<div class="mini-posts">
-										<article class="mini-post">
-											<header>
-												<h3><a href="Project.html">Future Project #1</a></h3>
-											</header>
-											<a href="Project.html" class="image"><img src="/images/pic04.jpg" alt="" /></a>
-										</article>
-							</section>
-						 Mini Post -->
-						<!-- UL Posts List -->
-							<section>
-								<ul class="posts">
-									<li><center>AWS Cloud Resume Challenge Projects</center></li>
-									<li>
-										<article>
-											<header>
-												<h3><a href="vscode.html">VS Code Workflow</a></h3>
-											</header>
-											<a href="vscode.html" class="image"><img src="/images/VSCodeProject.png" alt="VS Code Logo"/></a>
-										</article>
-									</li>
-									<li>
-										<article>
-											<header>
-												<h3><a href="awss3Hosting.html">AWS S3 Hosting</a></h3>
-											</header>
-											<a href="awss3Hosting.html" class="image"><img src="/images/AWS_S3.png" alt="AWS S3 Logo"/></a>
-										</article>
-									</li>
-									<li>
-										<article>
-											<header>
-												<h3><a href="aws_route53.html">Route 53 Domain</a></h3>
-											</header>
-											<a href="aws_route53.html" class="image"><img src="/images/AWS_Route53.png" alt="AWS Route 53 Logo"/></a>
-										</article>
-									</li>
-									<li>
-										<article>
-											<header>
-												<h3><a href="aws-cloudfront.html">CloudFront HTTPS</a></h3>
-											</header>
-											<a href="aws-cloudfront.html" class="image"><img src="/images/AWS_Cloudfront.png" alt="Amazon CloudFront Logo"/></a>
-										</article>
-									</li>
-									<li>
-										<article>
-											<header>
-												<h3><a href="github.html">GitHub CI/CD</a></h3>
-											</header>
-											<a href="github.html" class="image"><img src="/images/GitHub-logo.png" alt="GitHub Logo"/></a>
-										</article>
-									</li>
-									<li>
-										<article>
-											<header>
-												<h3><a href="cost_optimization.html">Cost Optimization</a></h3>
-											</header>
-											<a href="cost_optimization.html" class="image"><img src="/images/AWS_ReducingCost.jpg" alt="Coin and Down Arrow" /></a>
-										</article>
-									</li>
-									<li>
-										<article>
-											<header>
-												<h3><a href="visitor_counter.html">Creating a Visitor Counter</a></h3>
-											</header>
-											<a href="visitor_counter.html" class="image"><img src="/images/visitor_counter.png" alt="Visitor Counter Logo" /></a>
-										</article>
-									</li>
-									<li>
-										<article>
-											<header>
-												<h3><a href="terraform.html">IaC with Terraform</a></h3>
-											</header>
-											<a href="terraform.html" class="image"><img src="/images/TerraformLogo.png" alt="Terraform Logo" /></a>
-										</article>
-									</li>
-									<li>
-										<article>
-											<header>
-												<h3><a href="contact_form.html">Serverless Contact Form</a></h3>
-											</header>
-											<a href="contact_form.html" class="image"><img src="/images/ServerlessContactForm.png" alt="Serverless Contact Form Logo" /></a>
-										</article>
-									</li>
-								</ul>
-							</section>
-						</section>
-					</div>
-			{{> footer }}
-		</div>
+				<h2>What's Next?</h2>
+				<p>With cost monitoring in place and the frontend infrastructure fully automated, it's time to begin building the dynamic backend components of the website.</p>
+				<p>In the next post, I'll walk through how I created a serverless visitor counter using AWS Lambda and DynamoDB. This feature tracks how many people visit the site and displays the count directly on the homepage.</p>
+				<p><strong>Next Up:</strong> <a href="visitor_counter.html">Building the Backend - Creating the Visitor Counter with Lambda and DynamoDB</a></p>
+			</article>
+			{{> build-steps }}
+		</main>
+		{{> footer }}
 	</body>
 </html>

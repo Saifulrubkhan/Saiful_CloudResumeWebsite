@@ -16,17 +16,27 @@ export async function initMermaidFlows() {
     });
   }
 
-  const theme =
-    document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default';
+  // Match diagrams to the site palette (light or dark) in _tokens.scss.
+  const css = getComputedStyle(document.documentElement);
+  const token = (name) => css.getPropertyValue(name).trim();
 
   window.mermaid.initialize({
     startOnLoad: false,
-    theme,
+    theme: 'base',
+    themeVariables: {
+      fontFamily: token('--sans'),
+      background: token('--paper'),
+      primaryColor: token('--surface'),
+      primaryTextColor: token('--ink'),
+      primaryBorderColor: token('--control'),
+      lineColor: token('--accent'),
+    },
     securityLevel: 'strict',
     flowchart: { curve: 'basis', htmlLabels: true },
   });
 
   await window.mermaid.run({ nodes: [...nodes] });
+  document.dispatchEvent(new Event('flowcharts:ready'));
 }
 
 if (document.readyState === 'loading') {

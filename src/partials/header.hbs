@@ -1,65 +1,34 @@
+<a class="skip-link" href="#main">Skip to main content</a>
 <header id="header" class="site-bar">
-	<a class="skip-link" href="#main">Skip to main content</a>
-	<div class="site-bar__brand">
-		<a class="brand" href="index.html">
-			<span class="brand__mark" aria-hidden="true">SK</span>
-			<span class="brand__text">Saiful <span>Khan</span></span>
-		</a>
-	</div>
-	<nav id="nav" aria-label="Primary">
-		<ul>
-			<li>
-				<a class="nav-link" href="index.html">
-					<svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.2 3.5 10.2a1 1 0 0 0-.3.7V20a1 1 0 0 0 1 1h5.2v-5.5h5.2V21H19.8a1 1 0 0 0 1-1v-9.1a1 1 0 0 0-.3-.7L12 3.2z"/></svg>
-					<span>Home</span>
-				</a>
-			</li>
-			<li class="has-dropdown">
-				<a class="nav-link" href="Project.html" aria-haspopup="true" aria-expanded="false">
-					<svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 6.5A2.5 2.5 0 0 1 6.5 4h4l2 2h7A2.5 2.5 0 0 1 22 8.5v9A2.5 2.5 0 0 1 19.5 20h-15A2.5 2.5 0 0 1 2 17.5v-11A2.5 2.5 0 0 1 4 6.5zm0 2V17.5c0 .28.22.5.5.5h15c.28 0 .5-.22.5-.5v-9a.5.5 0 0 0-.5-.5h-7.83l-2-2H6.5a.5.5 0 0 0-.5.5z"/></svg>
-					<span>Projects</span>
-					<svg class="nav-caret" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.4 9.6 12 14.2l4.6-4.6 1.4 1.4-6 6-6-6 1.4-1.4z"/></svg>
-				</a>
-				<ul class="dropdown">
-					<li><a href="Project.html">Cloud Resume Challenge</a></li>
-					<li><a href="aws_serverless_crud.html">AWS Serverless CRUD</a></li>
-					<li><a href="s3_security_challenge.html">S3 Security Challenge</a></li>
-					<li><a href="aws_employee_management.html">Employee Management App</a></li>
-				</ul>
-			</li>
-			<li>
-				<a class="nav-link" href="journey.html">
-					<svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a3 3 0 0 1 1 5.83V10h4a3 3 0 1 1 0 2h-4v2.17A3 3 0 1 1 11 19.83V16H7a3 3 0 1 1 0-2h4v-2.17A3 3 0 0 1 12 2z"/></svg>
-					<span>Journey</span>
-				</a>
-			</li>
-			<li>
-				<a class="nav-link" href="resume.html">
-					<svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 2h7l5 5v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V8h4.5L14 3.5zM8 11h8v1.5H8V11zm0 3.5h8V16H8v-1.5zm0 3.5h5V19H8v-1z"/></svg>
-					<span>Resume</span>
-				</a>
-			</li>
-			<li>
-				<a class="nav-link" href="resume.html#skills">
-					<svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m9.1 3.5 1.2 2.5 2.7.4-2 1.9.5 2.7-2.4-1.3-2.4 1.3.5-2.7-2-1.9 2.7-.4 1.2-2.5zm8.2 4.2 1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3 1-2zm-7.4 5.6 1.3 2.7 3 .4-2.2 2.1.5 3-2.6-1.4-2.6 1.4.5-3-2.2-2.1 3-.4 1.3-2.7z"/></svg>
-					<span>Skills</span>
-				</a>
-			</li>
-			<li>
-				<a class="nav-link nav-contact" href="#footer">
-					<svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm0 2.3V17h16V7.3l-8 5-8-5zm1.5-1.1L12 11l6.5-4.8H5.5z"/></svg>
-					<span>Contact</span>
-				</a>
-			</li>
-		</ul>
-	</nav>
-	<div class="site-bar__actions">
-		<p class="site-bar__status" aria-label="Site visitors">
-			<span class="status-visitors"><span data-visitor-count>0</span> visitors</span>
-		</p>
-		<button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
-			<img class="theme-icon" src="/images/darkmode.png" alt="" aria-hidden="true" />
-			<span class="sr-only">Switch to dark mode</span>
+	<div class="wrap site-bar__inner">
+		<a class="brand" href="index.html">Saiful Khan</a>
+		<a class="visits" href="visitor_counter.html" title="Live count. See how it works" data-visitor-block hidden><span class="live-dot"></span><span><span data-visitor-count></span> visits</span></a>
+		<nav id="nav" class="site-nav" aria-label="Primary">
+			<ul>
+				<li class="has-menu">
+					<button class="site-nav__trigger" type="button" aria-expanded="false" aria-controls="projects-menu">
+						Projects
+						<svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1.5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+					</button>
+					<ul id="projects-menu" class="site-nav__menu">
+						<li><a href="Project.html"{{{current "Project.html"}}}>Cloud Resume Challenge</a></li>
+						<li><a href="aws_serverless_crud.html"{{{current "aws_serverless_crud.html"}}}>AWS Serverless CRUD</a></li>
+						<li><a href="s3_security_challenge.html"{{{current "s3_security_challenge.html"}}}>S3 Security Challenge</a></li>
+						<li><a href="aws_employee_management.html"{{{current "aws_employee_management.html"}}}>Employee Management App</a></li>
+					</ul>
+				</li>
+				<li><a href="journey.html"{{{current "journey.html"}}}>Journey</a></li>
+				<li><a href="resume.html"{{{current "resume.html"}}}>Resume</a></li>
+				<li><a href="#footer">Contact</a></li>
+			</ul>
+		</nav>
+		<button id="theme-toggle" class="icon-button theme-toggle" type="button" aria-label="Switch to dark mode">
+			<svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.6 14.6A8.6 8.6 0 0 1 9.4 3.4a8.8 8.8 0 1 0 11.2 11.2z"/></svg>
+			<svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1.5v3m0 15v3M1.5 12h3m15 0h3M4.6 4.6l2.1 2.1m10.6 10.6 2.1 2.1m0-14.8-2.1 2.1M6.7 17.3l-2.1 2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+		</button>
+		<button class="icon-button menu-toggle" type="button" aria-label="Open menu" aria-controls="nav" aria-expanded="false">
+			<svg class="icon-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2"/></svg>
+			<svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19" stroke="currentColor" stroke-width="2"/></svg>
 		</button>
 	</div>
 </header>
