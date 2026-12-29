@@ -40,7 +40,7 @@
 .case dl { display: grid; gap: 0.9rem; margin-top: 1.1rem; }
 .case dt { font-weight: 700; }
 .case dd { color: var(--muted); }
-.case__result dd { color: var(--accent); font-size: 1.2rem; font-weight: 700; line-height: 1.4; }
+.case__result dd { color: var(--accent); text-wrap: balance; font-size: 1.2rem; font-weight: 700; line-height: 1.4; }
 
 .bars { display: grid; gap: 1.5rem; }
 .bars h4 { margin-bottom: 0.5rem; font-size: 1rem; }

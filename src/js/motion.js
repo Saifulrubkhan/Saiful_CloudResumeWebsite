@@ -178,11 +178,6 @@ function initStory(story) {
   const visuals = scenes.map((scene) => scene.querySelector('.story__visual'));
   const onScreen = scenes.map(() => false);
 
-  const rail = document.createElement('div');
-  rail.className = 'story__rail';
-  rail.setAttribute('aria-hidden', 'true');
-  rail.append(...scenes.map(() => document.createElement('span')));
-  story.append(rail);
   story.classList.add('is-live');
 
   const update = () => {
@@ -196,10 +191,8 @@ function initStory(story) {
     const current = Math.max(passed - 1, 0);
 
     scenes.forEach((scene, index) => {
-      for (const element of [scene, rail.children[index]]) {
-        element.classList.toggle('is-active', index === current);
-        element.classList.toggle('is-past', index < current);
-      }
+      scene.classList.toggle('is-active', index === current);
+      scene.classList.toggle('is-past', index < current);
       const box = visuals[index].getBoundingClientRect();
       const position = (box.top + box.height / 2) / window.innerHeight;
       const showing = (!pinned || index === current) && position > 0.12 && position < 0.88;
