@@ -9,6 +9,26 @@
 }
 .skip-link:focus { top: 0.5rem; color: var(--paper); }
 
+/* First thing on every page. It scrolls away; the header below it stays. */
+.open-to-work { background: #146c43; }
+.open-to-work a {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem 0.75rem;
+  min-height: 2.75rem;
+  color: #fff;
+  font-size: 1rem;
+  text-decoration: none;
+}
+.open-to-work strong { font-weight: 800; }
+.open-to-work__dot { flex: none; width: 0.65rem; height: 0.65rem; border-radius: 50%; background: #fff; }
+.open-to-work__action { margin-left: auto; font-weight: 700; text-decoration: underline; text-underline-offset: 0.25em; }
+.open-to-work a:hover .open-to-work__action { text-decoration-thickness: 2px; }
+.open-to-work a:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+@media (max-width: 30rem) {
+  .open-to-work__roles { display: none; }
+}
+
 .site-bar {
   position: sticky;
   top: 0;
