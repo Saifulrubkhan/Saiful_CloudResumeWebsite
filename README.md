@@ -223,15 +223,15 @@ It strengthens my background in DevOps and supports my transition into cloud eng
 ### Saiful Rub
 Senior Site Reliability Engineer | AWS | Generative AI | System Design
 
-Location: Toronto, Canada
+Location: Edmonton, Canada
 
 ### Certifications
-- AWS Certified Solutions Architect – Associate
 - AWS Certified AI Practitioner
 - KCNA
 - CCNA
 
 ### Currently studying
+- AWS Certified Solutions Architect – Associate
 - CKA
 
 ### Connect
