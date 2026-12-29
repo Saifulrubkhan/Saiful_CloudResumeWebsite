@@ -1,0 +1,50 @@
+/* Palette comes from the portrait: navy suit, white shirt, burgundy tie. */
+@font-face {
+  font-family: 'Schibsted Grotesk';
+  src: url('/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2') format('woff2');
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --paper: #ffffff;
+  --surface: #f3f6fa;
+  --line: #d5dde7;
+  --control: #76879c;
+  --muted: #4a5b71;
+  --ink: #0b1f3a;
+  --accent: #8c1d3f;
+  --accent-hover: #6d1230;
+  --on-accent: #ffffff;
+  --band: #0b1f3a;
+  --band-text: #ffffff;
+  --band-muted: #b9c6d6;
+  --band-line: #2c4263;
+  --band-control: #7488a3;
+  --band-field: #132b4b;
+
+  --sans: 'Schibsted Grotesk', system-ui, sans-serif;
+  --mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --wide: 74rem;
+  --measure: 43rem;
+  --section: clamp(3.5rem, 8vw, 6.5rem);
+  --bar: 4.25rem;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #0a1628;
+  --surface: #12233b;
+  --line: #2a3d59;
+  --control: #7187a3;
+  --muted: #a9b8ca;
+  --ink: #edf2f8;
+  --accent: #f29ab3;
+  --accent-hover: #ffc0d1;
+  --on-accent: #2a0713;
+  --band: #12233b;
+  --band-line: #2f4464;
+  --band-field: #0a1628;
+}

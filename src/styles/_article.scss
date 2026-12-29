@@ -1,0 +1,28 @@
+.article { max-width: calc(58rem + 2 * var(--gutter)); padding-block: clamp(2.5rem, 6vw, 4.5rem) var(--section); }
+.article__header { max-width: 52rem; margin-bottom: 2.25rem; }
+.article__header h1 { font-size: clamp(2.1rem, 5.5vw, 3.6rem); }
+.article__header h1 a { color: inherit; text-decoration: none; }
+.article__header p { margin-top: 0.9rem; color: var(--muted); font-size: 1.2rem; line-height: 1.45; }
+.article__header time { display: block; margin-top: 0.6rem; color: var(--muted); }
+
+.prose { max-width: var(--measure); overflow-wrap: break-word; }
+.prose p, .prose ul, .prose ol, .prose pre { margin-block: 1rem; }
+.prose h2 { margin: 2.75rem 0 0.75rem; font-size: 1.65rem; letter-spacing: -0.02em; }
+.prose h3 { margin: 2rem 0 0.6rem; font-size: 1.25rem; }
+.prose ul, .prose ol { padding-left: 1.4rem; }
+.prose li { margin-block: 0.5rem; padding-left: 0.25rem; }
+.prose li::marker { color: var(--accent); font-weight: 700; }
+.prose strong { font-weight: 700; }
+.prose code { padding: 0.12em 0.35em; border-radius: 3px; background: var(--surface); }
+.prose pre { padding: 1.1rem 1.25rem; overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); line-height: 1.55; }
+.prose pre code { padding: 0; background: none; overflow-wrap: normal; }
+.prose pre.mermaid { background: var(--paper); text-align: center; }
+.prose figure, .prose > img { margin-block: 1.75rem; }
+.prose img { border: 1px solid var(--line); border-radius: 6px; }
+.prose figure > .diagram { max-width: 36rem; padding: 1.25rem; border: 1px solid var(--line); border-radius: 6px; }
+.prose figcaption { margin-top: 0.6rem; color: var(--muted); font-size: 0.95rem; }
+
+@media (min-width: 72rem) {
+  .prose figure:has(> img) { width: 58rem; }
+  .prose figure:has(> img.is-tall) { width: auto; }
+}

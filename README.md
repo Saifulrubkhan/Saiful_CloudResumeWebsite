@@ -156,7 +156,7 @@ Pipeline steps:
 3. `aws s3 sync dist/ s3://YOUR_BUCKET --delete`
 4. CloudFront invalidation
 
-Shared header, nav, and footer live in `src/partials/`. Page content lives in `src/pages/`. Styles: prefer `src/styles/_custom.scss` / `_nav.scss` / `_northline.scss`; base template CSS is `src/styles/site.css`.
+Shared header, nav, and footer live in `src/partials/`. Page content lives in `src/pages/`. Styles live in `src/styles/`: colours and fonts in `_tokens.scss`, shared elements in `_base.scss`, header and footer in `_chrome.scss`, then one file each for the homepage, articles and resume. Architecture diagrams are SVG partials (`src/partials/diagram-*.hbs`) that follow light and dark mode.
 
 ### Useful checks
 

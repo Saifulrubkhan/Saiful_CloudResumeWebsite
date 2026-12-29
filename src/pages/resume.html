@@ -1,20 +1,28 @@
-<!DOCTYPE HTML>
+<!DOCTYPE html>
 <html lang="en">
 	<head>
 		{{> head title="Resume - Saiful Khan" }}
 	</head>
-	<body class="no-sidebar is-preload">
-		<div id="page-wrapper">
-			{{> header }}
-			<div id="wrapper" class="resume-layout">
-				<div id="main">
-					<article class="post resume">
-						<section class="project">
-							<h5>Professional Experience</h5>
-							<h4><strong>Senior DevOps Engineer (Team Lead)</strong></h4>
-							<h6><strong>Wood Mackenzie</strong> &ndash; Edmonton, Canada<br>
-							05/2023 &ndash; 12/2026</h6>
-							<p><strong>Solution Architecture and Migration</strong></p>
+	<body>
+		{{> header }}
+		<main id="main" class="wrap">
+			<header class="resume-head">
+				<div>
+					<h1>Resume</h1>
+					<p>Saiful Khan, DevOps Engineer and AWS Solutions Architect</p>
+				</div>
+				<a class="btn" href="/assets/documents/Saiful_Khan_Resume_AWS_Solutions_Architect.pdf" download>Download resume</a>
+			</header>
+			<div class="resume-grid">
+				<div>
+					<section aria-labelledby="experience-heading">
+					<h2 id="experience-heading">Professional Experience</h2>
+					<article class="job">
+						<p class="job__dates">05/2023 – 12/2026</p>
+						<div>
+							<h3>Senior DevOps Engineer (Team Lead)</h3>
+							<p class="job__org"><strong>Wood Mackenzie</strong>, Edmonton, Canada</p>
+							<h4>Solution Architecture and Migration</h4>
 							<ul>
 								<li>Owned the architecture and delivery of a source control consolidation after separation from the parent company, moving 5,500 on-premises repositories (Bitbucket, GitHub and GitLab) into GitHub Cloud within a 7-month licensing deadline, cutting tooling cost by 70% and saving $700K per year.</li>
 								<li>Designed a self-service migration wrapper around GitHub's migration tool so repository owners moved their own repositories, keeping delivery on schedule.</li>
@@ -25,471 +33,228 @@
 								<li>Optimized cloud cost by 50% on the current project using Amazon CloudWatch, AWS Compute Optimizer and Trusted Advisor.</li>
 								<li>Designed a multi-account AWS foundation using Terraform and CloudFormation StackSets, managing 50+ stacks with standard, reusable patterns across accounts.</li>
 							</ul>
-							<p><strong>Platform Engineering and Reliability</strong></p>
+							<h4>Platform Engineering and Reliability</h4>
 							<ul>
 								<li>Architected a multi-tenant container platform on AWS with standard onboarding, making new service onboarding 85% faster.</li>
 								<li>Rebuilt Jenkins on Amazon ECS with Fargate dynamic agents, reducing CI queue wait by 90%+ and compute cost by about 35%.</li>
 								<li>Codified Jenkins as infrastructure as code with a tested disaster recovery process, reducing recovery time from days to under 30 minutes.</li>
 								<li>Fixed a recurring artifact repository outage blocking 400 engineers and 100+ pipelines with ALB registry health checks and JVM heap tuning, so ECS replaced unhealthy tasks automatically.</li>
 							</ul>
-							<p><strong>Security, Delivery and Leadership</strong></p>
+							<h4>Security, Delivery and Leadership</h4>
 							<ul>
 								<li>Designed zero-trust CI/CD using OIDC federation to AWS (no long-lived keys) and JFrog Xray scanning.</li>
 								<li>Standardized code quality gates with SonarCloud across 100+ microservices and separated CI from CD with Octopus Deploy, bringing 200+ projects onto one standard deployment process.</li>
 								<li>Led 12 engineers across North America and India and presented architecture trade-offs to leadership.</li>
 							</ul>
-							<h4><strong>IT Support Engineer</strong></h4>
-							<h6><strong>Amazon</strong> &ndash; Canada<br>
-							03/2022 &ndash; 03/2023</h6>
+						</div>
+					</article>
+					<article class="job">
+						<p class="job__dates">03/2022 – 03/2023</p>
+						<div>
+							<h3>IT Support Engineer</h3>
+							<p class="job__org"><strong>Amazon</strong>, Canada</p>
 							<ul>
 								<li>Led IT engineering for a new robotic fulfillment center launch, delivering network readiness on time.</li>
 								<li>Configured Cisco switching, Mist wireless and Juniper firewalls, and built the Main Distribution Frame.</li>
 								<li>Supervised 5 IT technicians and coordinated with operations stakeholders during go-live.</li>
 							</ul>
-							<h4><strong>Infrastructure Engineer</strong></h4>
-							<h6><strong>GlobalLogic (Client: Rogers)</strong> &ndash; Canada<br>
-							07/2021 &ndash; 10/2021</h6>
+						</div>
+					</article>
+					<article class="job">
+						<p class="job__dates">07/2021 – 10/2021</p>
+						<div>
+							<h3>Infrastructure Engineer</h3>
+							<p class="job__org"><strong>GlobalLogic (Client: Rogers)</strong>, Canada</p>
 							<ul>
 								<li>Gathered client requirements and proposed infrastructure and deployment approaches.</li>
 								<li>Delivered zero-downtime blue/green deployments with fast rollback across DEV, QA, UAT and PROD.</li>
 								<li>Advised on network and traffic layer infrastructure, resolving connectivity and performance issues.</li>
 								<li>Implemented CloudWatch and Splunk monitoring and alerting, and contributed to design reviews for availability.</li>
 							</ul>
-							<h4><strong>Technical Support Engineer</strong></h4>
-							<h6><strong>Ceragon Networks</strong> &ndash; India<br>
-							2017 &ndash; 2019</h6>
+						</div>
+					</article>
+					<article class="job">
+						<p class="job__dates">2017 – 2019</p>
+						<div>
+							<h3>Technical Support Engineer</h3>
+							<p class="job__org"><strong>Ceragon Networks</strong>, India</p>
 							<ul>
 								<li>Led the pan-India wireless backhaul project for India's largest telecom operator.</li>
 								<li>Led a 12-member team delivering backhaul deployment for the 3G and 4G network rollouts.</li>
 							</ul>
-							<h4><strong>Field Engineer</strong></h4>
-							<h6><strong>IMS Infotech</strong> &ndash; India<br>
-							2015 &ndash; 2017</h6>
+						</div>
+					</article>
+					<article class="job">
+						<p class="job__dates">2015 – 2017</p>
+						<div>
+							<h3>Field Engineer</h3>
+							<p class="job__org"><strong>IMS Infotech</strong>, India</p>
 							<ul>
 								<li>Installed, configured and maintained network and IT infrastructure at customer sites.</li>
 								<li>Resolved a critical blocker syncing 2G clock timing with 3G and 4G bands over the backhaul.</li>
 							</ul>
-							<h5>Education</h5>
-							<section class="education-entry">
-								<div class="education-text">
-									<h4><strong>Bachelor of Technology, Electronics and Communication Engineering</strong></h4>
-									<h6><strong>Sikkim Manipal Institute of Technology</strong> &ndash; India<br>
-									2014</h6>
-								</div>
-							</section>
-						</section>
+						</div>
 					</article>
+					</section>
+					<section aria-labelledby="education-heading">
+					<h2 id="education-heading">Education</h2>
+					<article class="job">
+						<p class="job__dates">2014</p>
+						<div>
+							<h3>Bachelor of Technology, Electronics and Communication Engineering</h3>
+							<p class="job__org"><strong>Sikkim Manipal Institute of Technology</strong>, India</p>
+						</div>
+					</article>
+					</section>
 				</div>
-				<section id="sidebar">
-					<ul class="actions">
-						<li><a href="/assets/documents/Saiful_Khan_Resume_AWS_Solutions_Architect.pdf" class="button large" download>Resume Download</a></li>
-					</ul>
-				</section>
-				<section class="skills" id="skills" aria-labelledby="skills-heading">
-					<h2 class="skills__title" id="skills-heading">Skills</h2>
-					<div class="skills__grid">
-						<div class="skills__col">
-							<h3 class="skills__cat">
-								<span class="skills__cat-icon" aria-hidden="true">
-									<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg>
-								</span>
-								Cloud &amp; Infrastructure
-							</h3>
-							<ul class="skills__list">
-								<li>
-									<img src="/images/skills/aws.svg" alt="" width="22" height="22" />
-									<span>AWS</span>
-								</li>
-								<li>
-									<img src="/images/skills/azure.svg" alt="" width="22" height="22" />
-									<span>Microsoft Azure</span>
-								</li>
-								<li>
-									<img src="https://cdn.simpleicons.org/googlecloud/4285F4" alt="" width="22" height="22" />
-									<span>Google Cloud</span>
-								</li>
-							</ul>
-						</div>
-
-						<div class="skills__col">
-							<h3 class="skills__cat">
-								<span class="skills__cat-icon" aria-hidden="true">
-									<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 15.5A3.5 3.5 0 0 1 8.5 12 3.5 3.5 0 0 1 12 8.5a3.5 3.5 0 0 1 3.5 3.5 3.5 3.5 0 0 1-3.5 3.5m7.43-2.53c.04-.32.07-.64.07-.97s-.03-.66-.07-1l2.11-1.63c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.31-.61-.22l-2.49 1c-.52-.39-1.06-.73-1.69-.98l-.37-2.65A.506.506 0 0 0 14 2h-4c-.25 0-.46.18-.5.42l-.37 2.65c-.63.25-1.17.59-1.69.98l-2.49-1c-.22-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64L4.57 11c-.04.34-.07.67-.07 1s.03.65.07.97l-2.11 1.66c-.19.15-.25.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1.01c.52.4 1.06.74 1.69.99l.37 2.65c.04.24.25.42.5.42h4c.25 0 .46-.18.5-.42l.37-2.65c.63-.26 1.17-.59 1.69-.99l2.49 1.01c.22.08.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.66Z"/></svg>
-								</span>
-								CI/CD &amp; DevOps
-							</h3>
-							<ul class="skills__list">
-								<li>
-									<img src="https://cdn.simpleicons.org/githubactions/2088FF" alt="" width="22" height="22" />
-									<span>GitHub Actions</span>
-								</li>
-								<li>
-									<img src="https://cdn.simpleicons.org/gitlab/FC6D26" alt="" width="22" height="22" />
-									<span>GitLab CI</span>
-								</li>
-								<li>
-									<img src="https://cdn.simpleicons.org/jenkins/D24939" alt="" width="22" height="22" />
-									<span>Jenkins</span>
-								</li>
-								<li>
-									<img src="/images/skills/aws.svg" alt="" width="22" height="22" />
-									<span>AWS CodePipeline</span>
-								</li>
-								<li>
-									<img src="/images/skills/sonar.svg" alt="" width="22" height="22" />
-									<span>SonarQube</span>
-								</li>
-							</ul>
-						</div>
-
-						<div class="skills__col">
-							<h3 class="skills__cat">
-								<span class="skills__cat-icon" aria-hidden="true">
-									<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M2 20h20v-4H2v4zm0-6h20v-4H2v4zm0-6h20V4H2v4z"/></svg>
-								</span>
-								Containers &amp; Orchestration
-							</h3>
-							<ul class="skills__list">
-								<li>
-									<img src="https://cdn.simpleicons.org/docker/2496ED" alt="" width="22" height="22" />
-									<span>Docker</span>
-								</li>
-								<li>
-									<img src="https://cdn.simpleicons.org/kubernetes/326CE5" alt="" width="22" height="22" />
-									<span>Kubernetes</span>
-								</li>
-								<li>
-									<img src="/images/skills/aws-orange.svg" alt="" width="22" height="22" />
-									<span>Amazon ECS</span>
-								</li>
-								<li>
-									<img src="/images/skills/aws-orange.svg" alt="" width="22" height="22" />
-									<span>Amazon EKS</span>
-								</li>
-								<li>
-									<img src="https://cdn.simpleicons.org/helm/0F1689" alt="" width="22" height="22" />
-									<span>Helm</span>
-								</li>
-								<li>
-									<img src="https://cdn.simpleicons.org/redhat/EE0000" alt="" width="22" height="22" />
-									<span>OpenShift</span>
-								</li>
-							</ul>
-						</div>
-
-						<div class="skills__col">
-							<h3 class="skills__cat">
-								<span class="skills__cat-icon" aria-hidden="true">
-									<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M8.5 6.5 4 12l4.5 5.5L10 16l-3-4 3-4-1.5-1.5zm7 0L14 8l3 4-3 4 1.5 1.5L20 12l-4.5-5.5z"/></svg>
-								</span>
-								Infrastructure as Code &amp; Configuration Management
-							</h3>
-							<ul class="skills__list">
-								<li>
-									<img src="https://cdn.simpleicons.org/terraform/7B42BC" alt="" width="22" height="22" />
-									<span>Terraform</span>
-								</li>
-								<li>
-									<img src="/images/skills/aws.svg" alt="" width="22" height="22" />
-									<span>AWS CloudFormation</span>
-								</li>
-								<li>
-									<img src="/images/skills/aws-orange.svg" alt="" width="22" height="22" />
-									<span>AWS CDK</span>
-								</li>
-								<li>
-									<img src="https://cdn.simpleicons.org/ansible/EE0000" alt="" width="22" height="22" />
-									<span>Ansible</span>
-								</li>
-							</ul>
-						</div>
-
-						<div class="skills__col">
-							<h3 class="skills__cat">
-								<span class="skills__cat-icon" aria-hidden="true">
-									<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M3.5 18.5 12 5l8.5 13.5H3.5zm9.5-2.2a1.1 1.1 0 1 0 0-2.2 1.1 1.1 0 0 0 0 2.2zM11 9.5h2v4h-2v-4z"/></svg>
-								</span>
-								Monitoring &amp; Logging
-							</h3>
-							<ul class="skills__list">
-								<li>
-									<img src="https://cdn.simpleicons.org/prometheus/E6522C" alt="" width="22" height="22" />
-									<span>Prometheus</span>
-								</li>
-								<li>
-									<img src="https://cdn.simpleicons.org/grafana/F46800" alt="" width="22" height="22" />
-									<span>Grafana</span>
-								</li>
-								<li>
-									<img src="https://cdn.simpleicons.org/elasticsearch/005571" alt="" width="22" height="22" />
-									<span>ELK Stack</span>
-								</li>
-								<li>
-									<img src="/images/skills/cloudwatch.svg" alt="" width="22" height="22" />
-									<span>CloudWatch</span>
-								</li>
-							</ul>
-						</div>
-
-						<div class="skills__col">
-							<h3 class="skills__cat">
-								<span class="skills__cat-icon" aria-hidden="true">
-									<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v4.5c0 1.7 3.6 3 8 3s8-1.3 8-3V5c0 1.7-3.6 3-8 3S4 6.7 4 5zm0 6v4.5c0 1.7 3.6 3 8 3s8-1.3 8-3V11c0 1.7-3.6 3-8 3s-8-1.3-8-3zm0 6V21c0 1.7 3.6 3 8 3s8-1.3 8-3v-4c0 1.7-3.6 3-8 3s-8-1.3-8-3z"/></svg>
-								</span>
-								Databases &amp; Servers
-							</h3>
-							<ul class="skills__list">
-								<li>
-									<img src="https://cdn.simpleicons.org/postgresql/4169E1" alt="" width="22" height="22" />
-									<span>PostgreSQL</span>
-								</li>
-								<li>
-									<img src="https://cdn.simpleicons.org/mysql/4479A1" alt="" width="22" height="22" />
-									<span>MySQL</span>
-								</li>
-								<li>
-									<img src="/images/skills/oracle.svg" alt="" width="22" height="22" />
-									<span>Oracle SQL</span>
-								</li>
-								<li>
-									<img src="https://cdn.simpleicons.org/mongodb/47A248" alt="" width="22" height="22" />
-									<span>MongoDB</span>
-								</li>
-							</ul>
-						</div>
-
-						<div class="skills__col">
-							<h3 class="skills__cat">
-								<span class="skills__cat-icon" aria-hidden="true">
-									<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M9 3v6H3V3h6zm2 0h10v2H11V3zm0 4h7v2h-7V7zM3 11h6v10H3V11zm8 2h10v2H11v-2zm0 4h7v2h-7v-2z"/></svg>
-								</span>
-								Version Control &amp; Collaboration
-							</h3>
-							<ul class="skills__list">
-								<li>
-									<img src="https://cdn.simpleicons.org/git/F05032" alt="" width="22" height="22" />
-									<span>Git</span>
-								</li>
-								<li>
-									<img src="https://cdn.simpleicons.org/github/181717" alt="" width="22" height="22" />
-									<span>GitHub</span>
-								</li>
-								<li>
-									<img src="https://cdn.simpleicons.org/gitlab/FC6D26" alt="" width="22" height="22" />
-									<span>GitLab</span>
-								</li>
-								<li>
-									<img src="https://cdn.simpleicons.org/jira/0052CC" alt="" width="22" height="22" />
-									<span>Jira</span>
-								</li>
-							</ul>
-						</div>
-
-						<div class="skills__col">
-							<h3 class="skills__cat">
-								<span class="skills__cat-icon" aria-hidden="true">
-									<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M4 4h16v3H4V4zm0 5h16v3H4V9zm0 5h16v3H4v-3zm0 5h16v3H4v-3z"/></svg>
-								</span>
-								Linux Distributions
-							</h3>
-							<ul class="skills__list">
-								<li>
-									<img src="https://cdn.simpleicons.org/ubuntu/E95420" alt="" width="22" height="22" />
-									<span>Ubuntu</span>
-								</li>
-								<li>
-									<img src="https://cdn.simpleicons.org/centos/262577" alt="" width="22" height="22" />
-									<span>CentOS</span>
-								</li>
-								<li>
-									<img src="https://cdn.simpleicons.org/redhat/EE0000" alt="" width="22" height="22" />
-									<span>RHEL</span>
-								</li>
-								<li>
-									<img src="/images/skills/aws-orange.svg" alt="" width="22" height="22" />
-									<span>Amazon Linux</span>
-								</li>
-							</ul>
-						</div>
-
-						<div class="skills__col">
-							<h3 class="skills__cat">
-								<span class="skills__cat-icon" aria-hidden="true">
-									<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2 4 6v6c0 5 3.4 9.4 8 10.7C16.6 21.4 20 17 20 12V6l-8-4zm0 3.1 5.5 2.7v4.2c0 3.6-2.3 6.8-5.5 7.9-3.2-1.1-5.5-4.3-5.5-7.9V7.8L12 5.1z"/></svg>
-								</span>
-								Networking &amp; Service Mesh
-							</h3>
-							<ul class="skills__list">
-								<li>
-									<img src="https://cdn.simpleicons.org/istio/466BB0" alt="" width="22" height="22" />
-									<span>Istio</span>
-								</li>
-								<li>
-									<img src="https://cdn.simpleicons.org/cilium/F8C517" alt="" width="22" height="22" />
-									<span>Cilium</span>
-								</li>
-								<li>
-									<img src="https://cdn.simpleicons.org/traefikproxy/24A1C1" alt="" width="22" height="22" />
-									<span>Traefik</span>
-								</li>
-								<li>
-									<img src="https://cdn.simpleicons.org/kubernetes/326CE5" alt="" width="22" height="22" />
-									<span>Ingress</span>
-								</li>
-								<li>
-									<img src="/images/skills/dns.svg" alt="" width="22" height="22" />
-									<span>DNS</span>
-								</li>
-								<li>
-									<img src="https://cdn.simpleicons.org/nginx/009639" alt="" width="22" height="22" />
-									<span>Load Balancing</span>
-								</li>
-							</ul>
-						</div>
-
-						<div class="skills__col">
-							<h3 class="skills__cat">
-								<span class="skills__cat-icon" aria-hidden="true">
-									<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2 4 5v6.1c0 5.1 3.4 9.8 8 11 4.6-1.2 8-5.9 8-11V5l-8-3zm0 3.1 5.2 2v4c0 3.5-2.2 6.7-5.2 7.8-3-1.1-5.2-4.3-5.2-7.8v-4L12 5.1z"/></svg>
-								</span>
-								Security
-							</h3>
-							<ul class="skills__list">
-								<li>
-									<img src="https://cdn.simpleicons.org/vault/FFEC6E" alt="" width="22" height="22" />
-									<span>HashiCorp Vault</span>
-								</li>
-							</ul>
-						</div>
-
-						<div class="skills__col">
-							<h3 class="skills__cat">
-								<span class="skills__cat-icon" aria-hidden="true">
-									<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm3.5 5.5L6 12l2.5 3.5L10 14l-1.8-2L10 10 8.5 8.5zm7 0L14 10l1.8 2L14 14l1.5 1.5L18 12l-2.5-3.5z"/></svg>
-								</span>
-								Languages &amp; Scripting
-							</h3>
-							<ul class="skills__list">
-								<li>
-									<img src="https://cdn.simpleicons.org/python/3776AB" alt="" width="22" height="22" />
-									<span>Python</span>
-								</li>
-								<li>
-									<img src="https://cdn.simpleicons.org/gnubash/4EAA25" alt="" width="22" height="22" />
-									<span>Bash</span>
-								</li>
-								<li>
-									<img src="/images/skills/powershell.svg" alt="" width="22" height="22" />
-									<span>PowerShell</span>
-								</li>
-								<li>
-									<img src="https://cdn.simpleicons.org/apachegroovy/4298B8" alt="" width="22" height="22" />
-									<span>Groovy</span>
-								</li>
-								<li>
-									<img src="https://cdn.simpleicons.org/yaml/CB171E" alt="" width="22" height="22" />
-									<span>YAML</span>
-								</li>
-							</ul>
-						</div>
-
-						<div class="skills__col">
-							<h3 class="skills__cat">
-								<span class="skills__cat-icon" aria-hidden="true">
-									<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M4 4h16v11H8l-4 4V4zm2 3v2h12V7H6zm0 4v2h8v-2H6z"/></svg>
-								</span>
-								Virtualization &amp; Platforms
-							</h3>
-							<ul class="skills__list">
-								<li>
-									<img src="https://cdn.simpleicons.org/vmware/607078" alt="" width="22" height="22" />
-									<span>VMware</span>
-								</li>
-								<li>
-									<img src="https://cdn.simpleicons.org/virtualbox/183A61" alt="" width="22" height="22" />
-									<span>VirtualBox</span>
-								</li>
-							</ul>
-						</div>
-					</div>
-				</section>
-
-				<section class="certifications" id="certifications" aria-labelledby="certifications-heading">
-					<h2 class="skills__title" id="certifications-heading">Certifications</h2>
-					<div class="cert-grid">
-						<div class="cert-card">
-							<span class="cert-icon" aria-hidden="true">
-								<img src="/images/certs/aws.svg" alt="" width="40" height="40" />
-							</span>
-							<div class="cert-card__body">
-								<h4>AWS Certified Cloud Practitioner</h4>
-								<p>Amazon Web Services &middot; Nov 2026</p>
+				<div>
+					<section id="certifications" aria-labelledby="certifications-heading">
+						<h2 id="certifications-heading">Certifications</h2>
+						<ul class="credentials">
+						<li>
+							<img src="/images/certs/aws.svg" alt="" width="40" height="40" />
+							<div>
+								<h3>AWS Certified Cloud Practitioner</h3>
+								<p>Amazon Web Services · Nov 2026</p>
 							</div>
-						</div>
-						<div class="cert-card">
-							<span class="cert-icon" aria-hidden="true">
-								<img src="/images/certs/aws.svg" alt="" width="40" height="40" />
-							</span>
-							<div class="cert-card__body">
-								<h4>AWS Certified AI Practitioner</h4>
+						</li>
+						<li>
+							<img src="/images/certs/aws.svg" alt="" width="40" height="40" />
+							<div>
+								<h3>AWS Certified AI Practitioner</h3>
 								<p>Amazon Web Services</p>
 							</div>
-						</div>
-						<div class="cert-card">
-							<span class="cert-icon" aria-hidden="true">
-								<img src="/images/certs/cncf.svg" alt="" width="40" height="40" />
-							</span>
-							<div class="cert-card__body">
-								<h4>Kubernetes and Cloud Native Associate (KCNA)</h4>
+						</li>
+						<li>
+							<img src="/images/certs/cncf.svg" alt="" width="40" height="40" />
+							<div>
+								<h3>Kubernetes and Cloud Native Associate (KCNA)</h3>
 								<p>Cloud Native Computing Foundation</p>
 							</div>
-						</div>
-						<div class="cert-card">
-							<span class="cert-icon" aria-hidden="true">
-								<img src="/images/certs/cisco.svg" alt="" width="40" height="40" />
-							</span>
-							<div class="cert-card__body">
-								<h4>Cisco Certified Network Associate (CCNA)</h4>
+						</li>
+						<li>
+							<img src="/images/certs/cisco.svg" alt="" width="40" height="40" />
+							<div>
+								<h3>Cisco Certified Network Associate (CCNA)</h3>
 								<p>Cisco</p>
 							</div>
-						</div>
-						<div class="cert-card">
-							<span class="cert-icon" aria-hidden="true">
-								<img src="/images/certs/aws.svg" alt="" width="40" height="40" />
-							</span>
-							<div class="cert-card__body">
-								<h4>AWS Certified Solutions Architect &ndash; Associate and Professional</h4>
-								<p>Amazon Web Services &middot; In progress</p>
+						</li>
+						<li>
+							<img src="/images/certs/aws.svg" alt="" width="40" height="40" />
+							<div>
+								<h3>AWS Certified Solutions Architect – Associate and Professional</h3>
+								<p>Amazon Web Services · In progress</p>
 							</div>
-						</div>
-					</div>
-				</section>
-
-				<section class="certifications" id="awards" aria-labelledby="awards-heading">
-					<h2 class="skills__title" id="awards-heading">Awards &amp; Recognition</h2>
-					<div class="cert-grid">
-						<div class="cert-card">
-							<span class="cert-icon" aria-hidden="true">
-								<svg viewBox="0 0 24 24" width="28" height="28" fill="#C9A227"><path d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.35A5 5 0 0 1 13 14.9V17h3v2H8v-2h3v-2.1A5 5 0 0 1 8.35 12H8a4 4 0 0 1-4-4V5h3V3zm0 4H6v1a2 2 0 0 0 1 1.73V7zm10 0v2.73A2 2 0 0 0 18 8V7h-1zM6 20h12v1H6v-1z"/></svg>
-							</span>
-							<div class="cert-card__body">
-								<h4>Employee of the Year</h4>
-								<p>Wood Mackenzie &middot; Recognized for overall impact and leadership.</p>
+						</li>
+						</ul>
+					</section>
+					<section id="awards" aria-labelledby="awards-heading">
+						<h2 id="awards-heading">Awards &amp; Recognition</h2>
+						<ul class="credentials credentials--plain">
+						<li>
+							<div>
+								<h3>Employee of the Year</h3>
+								<p>Wood Mackenzie · Recognized for overall impact and leadership.</p>
 							</div>
-						</div>
-						<div class="cert-card">
-							<span class="cert-icon" aria-hidden="true">
-								<svg viewBox="0 0 24 24" width="28" height="28" fill="#C9A227"><path d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.35A5 5 0 0 1 13 14.9V17h3v2H8v-2h3v-2.1A5 5 0 0 1 8.35 12H8a4 4 0 0 1-4-4V5h3V3zm0 4H6v1a2 2 0 0 0 1 1.73V7zm10 0v2.73A2 2 0 0 0 18 8V7h-1zM6 20h12v1H6v-1z"/></svg>
-							</span>
-							<div class="cert-card__body">
-								<h4>Applause Award</h4>
-								<p>Wood Mackenzie &middot; Recognized for leading cost-saving projects worth about $2M per year.</p>
+						</li>
+						<li>
+							<div>
+								<h3>Applause Award</h3>
+								<p>Wood Mackenzie · Recognized for leading cost-saving projects worth about $2M per year.</p>
 							</div>
-						</div>
-					</div>
-				</section>
+						</li>
+						</ul>
+					</section>
+					<section id="skills" class="skill-groups" aria-labelledby="skills-heading">
+						<h2 id="skills-heading">Skills</h2>
+						<h3>Cloud &amp; Infrastructure</h3>
+						<ul>
+							<li>AWS</li>
+							<li>Microsoft Azure</li>
+							<li>Google Cloud</li>
+						</ul>
+						<h3>CI/CD &amp; DevOps</h3>
+						<ul>
+							<li>GitHub Actions</li>
+							<li>GitLab CI</li>
+							<li>Jenkins</li>
+							<li>AWS CodePipeline</li>
+							<li>SonarQube</li>
+						</ul>
+						<h3>Containers &amp; Orchestration</h3>
+						<ul>
+							<li>Docker</li>
+							<li>Kubernetes</li>
+							<li>Amazon ECS</li>
+							<li>Amazon EKS</li>
+							<li>Helm</li>
+							<li>OpenShift</li>
+						</ul>
+						<h3>Infrastructure as Code &amp; Configuration Management</h3>
+						<ul>
+							<li>Terraform</li>
+							<li>AWS CloudFormation</li>
+							<li>AWS CDK</li>
+							<li>Ansible</li>
+						</ul>
+						<h3>Monitoring &amp; Logging</h3>
+						<ul>
+							<li>Prometheus</li>
+							<li>Grafana</li>
+							<li>ELK Stack</li>
+							<li>CloudWatch</li>
+						</ul>
+						<h3>Databases &amp; Servers</h3>
+						<ul>
+							<li>PostgreSQL</li>
+							<li>MySQL</li>
+							<li>Oracle SQL</li>
+							<li>MongoDB</li>
+						</ul>
+						<h3>Version Control &amp; Collaboration</h3>
+						<ul>
+							<li>Git</li>
+							<li>GitHub</li>
+							<li>GitLab</li>
+							<li>Jira</li>
+						</ul>
+						<h3>Linux Distributions</h3>
+						<ul>
+							<li>Ubuntu</li>
+							<li>CentOS</li>
+							<li>RHEL</li>
+							<li>Amazon Linux</li>
+						</ul>
+						<h3>Networking &amp; Service Mesh</h3>
+						<ul>
+							<li>Istio</li>
+							<li>Cilium</li>
+							<li>Traefik</li>
+							<li>Ingress</li>
+							<li>DNS</li>
+							<li>Load Balancing</li>
+						</ul>
+						<h3>Security</h3>
+						<ul>
+							<li>HashiCorp Vault</li>
+						</ul>
+						<h3>Languages &amp; Scripting</h3>
+						<ul>
+							<li>Python</li>
+							<li>Bash</li>
+							<li>PowerShell</li>
+							<li>Groovy</li>
+							<li>YAML</li>
+						</ul>
+						<h3>Virtualization &amp; Platforms</h3>
+						<ul>
+							<li>VMware</li>
+							<li>VirtualBox</li>
+						</ul>
+					</section>
+				</div>
 			</div>
-			{{> footer }}
-		</div>
+		</main>
+		{{> footer }}
 	</body>
 </html>

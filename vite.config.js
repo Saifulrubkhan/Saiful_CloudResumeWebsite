@@ -73,6 +73,12 @@ export default defineConfig({
   plugins: [
     handlebars({
       partialDirectory: resolve(root, 'src/partials'),
+      helpers: {
+        /** Marks the link to the page being rendered: <a href="x.html"{{{current "x.html"}}}> */
+        current(file) {
+          return this.pageFile === file ? ' aria-current="page"' : '';
+        },
+      },
       context(pagePath) {
         const file = basename(pagePath);
         const isHome = file === 'index.html';
@@ -81,8 +87,6 @@ export default defineConfig({
           pageFile: file,
           canonicalPath: isHome ? '/' : `/${file}`,
           description: pageDescriptions[file],
-          showContactNav: true,
-          loadQuotes: isHome,
         };
       },
     }),

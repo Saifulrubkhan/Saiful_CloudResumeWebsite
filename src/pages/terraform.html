@@ -1,84 +1,66 @@
-<!DOCTYPE HTML>
+<!DOCTYPE html>
 <html lang="en">
 	<head>
 		{{> head title="Terraform Infrastructure - Saiful Khan" }}
 	</head>
-	<body class="challenge no-sidebar is-preload">
-		<div id="page-wrapper">
-			{{> header }}
-			<div id="wrapper">
-			<!-- Main -->
-			<div id="main">
-			<!-- Post -->
-				<article class="post">
-					<header>
-						<div class="title">
-							<h2>Infrastructure as Code with Terraform</h2>
-							<p>Part 8 of the AWS Cloud Resume Challenge — <strong>in progress</strong>.</p>
-						</div>
-					</header>
-					<section class="project">
-						<p><strong>Status:</strong> Terraform for this project is actively in progress. The live site and APIs already run in AWS; they were built with the console, CLI deploy helpers, and GitHub Actions. The next change is to bring that infrastructure under Terraform so future updates are versioned, reviewable, and reproducible.</p>
-
-						<p>After completing the frontend and backend portions of my Cloud Resume Challenge using the AWS console, I reached an important realization. While manually configuring infrastructure is useful for learning, it is not how production cloud environments are managed long term.</p>
-
-						<p>Modern cloud infrastructure is built using Infrastructure as Code (IaC). Instead of only clicking through the AWS console, engineers define infrastructure in code so it can be version controlled, replicated, and deployed automatically.</p>
-
-						<p>This page is the roadmap and working notes for migrating the existing stack into HashiCorp Terraform — without destroying or recreating production. When the <code>.tf</code> modules are ready, they will live in a dedicated IaC repo and manage resources such as DynamoDB, Lambda, API Gateway, and (later) hosting components.</p>
-
-						<pre class="mermaid">
+	<body>
+		{{> header }}
+		<main id="main" class="wrap article">
+			<header class="article__header">
+				<h1>Infrastructure as Code with Terraform</h1>
+				<p>Part 8 of the AWS Cloud Resume Challenge — <strong>in progress</strong>.</p>
+			</header>
+			<article class="prose">
+				<p><strong>Status:</strong> Terraform for this project is actively in progress. The live site and APIs already run in AWS; they were built with the console, CLI deploy helpers, and GitHub Actions. The next change is to bring that infrastructure under Terraform so future updates are versioned, reviewable, and reproducible.</p>
+				<p>After completing the frontend and backend portions of my Cloud Resume Challenge using the AWS console, I reached an important realization. While manually configuring infrastructure is useful for learning, it is not how production cloud environments are managed long term.</p>
+				<p>Modern cloud infrastructure is built using Infrastructure as Code (IaC). Instead of only clicking through the AWS console, engineers define infrastructure in code so it can be version controlled, replicated, and deployed automatically.</p>
+				<p>This page is the roadmap and working notes for migrating the existing stack into HashiCorp Terraform — without destroying or recreating production. When the <code>.tf</code> modules are ready, they will live in a dedicated IaC repo and manage resources such as DynamoDB, Lambda, API Gateway, and (later) hosting components.</p>
+				<pre class="mermaid">
 flowchart TD
   today[Today: Console + CLI scripts + GitHub Actions] --> next[Next: Terraform modules in git]
   next --> import[Import or redefine live AWS resources]
   import --> plan["terraform plan until clean"]
   plan --> apply[Manage future changes as code]
-						</pre>
+				</pre>
+				<p>This migration is planned in two main phases:</p>
+				<ul>
+					<li>Importing or mapping existing AWS resources into Terraform</li>
+					<li>Automating ongoing infrastructure changes with Terraform configuration in git</li>
+				</ul>
 
-						This migration is planned in two main phases:
-						<ul>
-							<li>Importing or mapping existing AWS resources into Terraform</li>
-							<li>Automating ongoing infrastructure changes with Terraform configuration in git</li>
-						</ul>
+				<h2>Infrastructure today (before Terraform owns it)</h2>
+				<p>The website is already fully operational. Current management is still a mix of AWS console history, PowerShell/AWS CLI deploy scripts, and GitHub Actions — not checked-in <code>.tf</code> files yet.</p>
+				<p>The backend architecture included:</p>
+				<ul>
+					<li><strong>Amazon S3</strong> - Static website hosting</li>
+					<li><strong>Amazon CloudFront</strong> - Global CDN and HTTPS</li>
+					<li><strong>Amazon Route 53</strong> - DNS configuration</li>
+					<li><strong>AWS Lambda</strong> - Serverless compute for the visitor counter</li>
+					<li><strong>Amazon DynamoDB</strong> - Database storing visitor count</li>
+					<li><strong>Amazon API Gateway</strong> - Public API endpoint used by the website</li>
+				</ul>
+				<p>Because the site is already live, deleting and recreating these resources would cause unnecessary downtime. The plan is to use Terraform Import (or carefully authored config aligned to live IDs) so existing resources move under Terraform management safely.</p>
 
-						<h3>Infrastructure today (before Terraform owns it)</h3>
-						<p>The website is already fully operational. Current management is still a mix of AWS console history, PowerShell/AWS CLI deploy scripts, and GitHub Actions — not checked-in <code>.tf</code> files yet.</p>
-						The backend architecture included:
-						<ul>
-							<li><strong>Amazon S3</strong> - Static website hosting</li>
-							<li><strong>Amazon CloudFront</strong> - Global CDN and HTTPS</li>
-							<li><strong>Amazon Route 53</strong> - DNS configuration</li>
-							<li><strong>AWS Lambda</strong> - Serverless compute for the visitor counter</li>
-							<li><strong>Amazon DynamoDB</strong> - Database storing visitor count</li>
-							<li><strong>Amazon API Gateway</strong> - Public API endpoint used by the website</li>
-						</ul>
+				<h2>Preparing the Terraform Environment</h2>
+				<p>Before beginning the migration, I configured my local development environment with the tools required to manage infrastructure through Terraform.</p>
+				<p>Tools used:</p>
+				<ul>
+					<li>Visual Studio Code</li>
+					<li>Terraform CLI</li>
+					<li>AWS CLI</li>
+				</ul>
+				<p>The AWS CLI was configured with credentials from an IAM user that has permission to manage the resources used in the project. This allows Terraform to authenticate with AWS and interact with infrastructure programmatically.</p>
 
-						Because the site is already live, deleting and recreating these resources would cause unnecessary downtime. The plan is to use Terraform Import (or carefully authored config aligned to live IDs) so existing resources move under Terraform management safely.
+				<h2>Phase 1 - Importing Existing Infrastructure (planned / in progress)</h2>
+				<p>The first phase imports existing AWS infrastructure into Terraform. Instead of recreating resources, Terraform can link configuration files to infrastructure that already exists.</p>
 
-						<!-- IMAGE 1 - Project Structure -->
-						<!-- Missing screenshot (add later): /images/P8_Img1_ProjectStructure.png
-						<img src="/images/P8_Img1_ProjectStructure.png" style="width: 300px;" width="300" height="341" alt="Terraform project structure used to manage the backend infrastructure."  />
-						<em>Terraform project structure used to manage the backend infrastructure.</em> -->
-
-						<h3>Preparing the Terraform Environment</h3>
-						<p>Before beginning the migration, I configured my local development environment with the tools required to manage infrastructure through Terraform.</p>
-						Tools used:
-						<ul>
-							<li>Visual Studio Code</li>
-							<li>Terraform CLI</li>
-							<li>AWS CLI</li>
-						</ul>
-						The AWS CLI was configured with credentials from an IAM user that has permission to manage the resources used in the project. This allows Terraform to authenticate with AWS and interact with infrastructure programmatically.
-
-						<h3>Phase 1 - Importing Existing Infrastructure (planned / in progress)</h3>
-						<p>The first phase imports existing AWS infrastructure into Terraform. Instead of recreating resources, Terraform can link configuration files to infrastructure that already exists.</p>
-
-						<h4>Step 1.1 - Initializing the Terraform Project</h4>
-						I created a Terraform project directory and defined the AWS provider configuration.
-						<pre><code>terraform {
+				<h3>Step 1.1 - Initializing the Terraform Project</h3>
+				<p>I created a Terraform project directory and defined the AWS provider configuration.</p>
+				<pre tabindex="0"><code>terraform {
 required_providers {
     aws = {
 source  = "hashicorp/aws"
-version = "~> 5.0"
+version = "~&gt; 5.0"
     }
   }
 }
@@ -87,20 +69,15 @@ version = "~> 5.0"
 provider "aws" {
 region = "us-east-1"
 }</code></pre>
-						This tells Terraform which provider to use and which AWS region the resources exist in.<br>
-						After creating these files, I initialized the project using:
-						<pre><code>terraform init</code></pre>
-						This downloads the necessary Terraform providers and prepares the project for use.
+				<p>This tells Terraform which provider to use and which AWS region the resources exist in.</p>
+				<p>After creating these files, I initialized the project using:</p>
+				<pre tabindex="0"><code>terraform init</code></pre>
+				<p>This downloads the necessary Terraform providers and prepares the project for use.</p>
 
-						<!-- IMAGE 2 - Terraform Initialization -->
-						<!-- Missing screenshot (add later): /images/P8_Img2_TerraformInit.png
-						<img src="/images/P8_Img2_TerraformInit.png" width="640" height="341" alt="Initializing the Terraform working directory and downloading required providers."  />
-						<em>Initializing the Terraform working directory and downloading required providers.</em> -->
-
-						<h4>Step 1.2 - Creating Resource Skeletons</h4>
-						<p>Terraform requires a resource block to exist before infrastructure can be imported. To prepare for importing the resources, I created minimal placeholder definitions for the existing infrastructure.</p>
-						Example DynamoDB definition:
-						<pre><code>resource "aws_dynamodb_table" "visitor_counter" {
+				<h3>Step 1.2 - Creating Resource Skeletons</h3>
+				<p>Terraform requires a resource block to exist before infrastructure can be imported. To prepare for importing the resources, I created minimal placeholder definitions for the existing infrastructure.</p>
+				<p>Example DynamoDB definition:</p>
+				<pre tabindex="0"><code>resource "aws_dynamodb_table" "visitor_counter" {
 name         = "MyResumeViewCount"
 billing_mode = "PAY_PER_REQUEST"
 hash_key     = "id"
@@ -110,282 +87,91 @@ name = "id"
 type = "S"
   }
 }</code></pre>
-						These resource definitions act as placeholders so Terraform can map them to the real AWS resources.
+				<p>These resource definitions act as placeholders so Terraform can map them to the real AWS resources.</p>
 
-						<!-- IMAGE 3 - Terraform Resource Definitions -->
-						<!-- Missing screenshot (add later): /images/P8_Img3_ResourceDef.png
-						<img src="/images/P8_Img3_ResourceDef.png" width="640" height="341" alt="Defining Terraform resource blocks before importing existing AWS infrastructure."  />
-						<em>Defining Terraform resource blocks before importing existing AWS infrastructure.</em> -->
-
-						<h4>Step 1.3 - Importing Existing Resources</h4>
-						<p>With the Terraform resource blocks defined, I used the Terraform CLI to import the existing AWS resources.</p>
-						Example import commands:
-						<pre><code>terraform import aws_dynamodb_table.visitor_counter MyResumeViewCount
+				<h3>Step 1.3 - Importing Existing Resources</h3>
+				<p>With the Terraform resource blocks defined, I used the Terraform CLI to import the existing AWS resources.</p>
+				<p>Example import commands:</p>
+				<pre tabindex="0"><code>terraform import aws_dynamodb_table.visitor_counter MyResumeViewCount
 terraform import aws_lambda_function.visitor_counter MyResumeViewCount
 terraform import aws_apigatewayv2_api.visitor_counter_api pzazgc34z6</code></pre>
-						Each command connects Terraform configuration to an existing AWS resource using its unique identifier. After importing, Terraform now recognizes these resources as part of its managed infrastructure.
+				<p>Each command connects Terraform configuration to an existing AWS resource using its unique identifier. After importing, Terraform now recognizes these resources as part of its managed infrastructure.</p>
 
-						<!-- IMAGE 4 - Terraform Import Command -->
-						<!--<img src="/images/P8_Img4_ImportCommand.png" width="640" height="341" alt="Terraform state confirming the imported AWS infrastructure." />
-						<em>Terraform state confirming the imported AWS infrastructure.</em>-->
-
-						<h4>Step 1.4 - Verifying Terraform State</h4>
-						<p>After importing the resources, Terraform stores their information in the state file. To verify the resources were successfully imported, I ran:</p>
-						<pre><code>terraform state list</code></pre>
-						Example output:
-						<pre><code>aws_apigatewayv2_api.visitor_counter_api
+				<h3>Step 1.4 - Verifying Terraform State</h3>
+				<p>After importing the resources, Terraform stores their information in the state file. To verify the resources were successfully imported, I ran:</p>
+				<pre tabindex="0"><code>terraform state list</code></pre>
+				<p>Example output:</p>
+				<pre tabindex="0"><code>aws_apigatewayv2_api.visitor_counter_api
 aws_dynamodb_table.visitor_counter
 aws_lambda_function.visitor_counter</code></pre>
-						This confirmed that Terraform was now aware of the existing infrastructure.
+				<p>This confirmed that Terraform was now aware of the existing infrastructure.</p>
 
-						<!-- IMAGE 5 - Terraform State List -->
-						<!-- Missing screenshot (add later): /images/P8_Img5_StateList.png
-						<img src="/images/P8_Img5_StateList.png" width="640" height="341" alt="Terraform state showing the imported AWS infrastructure."  />
-						<em>Terraform state showing the imported AWS infrastructure.</em> -->
+				<h3>Step 1.5 - Reconciling Terraform Configuration</h3>
+				<p>Once resources are imported, Terraform may detect differences between the configuration files and the real infrastructure. To reconcile these differences, I repeatedly ran:</p>
+				<pre tabindex="0"><code>terraform plan</code></pre>
+				<p>Terraform compares the configuration files with the live infrastructure and displays any discrepancies. The goal was to update the Terraform configuration until Terraform reported:</p>
+				<pre tabindex="0"><code>No changes. Your infrastructure matches the configuration.</code></pre>
+				<p>At that point, Terraform was fully aligned with the real AWS environment.</p>
 
-						<h4>Step 1.5 - Reconciling Terraform Configuration</h4>
-						<p>Once resources are imported, Terraform may detect differences between the configuration files and the real infrastructure. To reconcile these differences, I repeatedly ran:</p>
-						<pre><code>terraform plan</code></pre>
-						Terraform compares the configuration files with the live infrastructure and displays any discrepancies. The goal was to update the Terraform configuration until Terraform reported:
-						<pre><code>No changes. Your infrastructure matches the configuration.</code></pre>
-						At that point, Terraform was fully aligned with the real AWS environment.
-
-						<!-- IMAGE 6 - Terraform Plan (No Changes) -->
-						<!-- Missing screenshot (add later): /images/P8_Img6_TerraformPlan.png
-						<img src="/images/P8_Img6_TerraformPlan.png" width="640" height="341" alt="Terraform successfully aligned with the existing AWS infrastructure."  />
-						<em>Terraform successfully aligned with the existing AWS infrastructure.</em> -->
-
-						<h3>Phase 2 - Automating Lambda Packaging</h3>
-						<p>Once Terraform was managing the infrastructure, I improved the Lambda deployment process. Previously, the Lambda function had been uploaded manually as a ZIP file. Using Terraform, I automated this process using the archive provider.</p>
-						Example configuration:
-						<pre><code>data "archive_file" "visitor_counter_zip" {
+				<h2>Phase 2 - Automating Lambda Packaging</h2>
+				<p>Once Terraform was managing the infrastructure, I improved the Lambda deployment process. Previously, the Lambda function had been uploaded manually as a ZIP file. Using Terraform, I automated this process using the archive provider.</p>
+				<p>Example configuration:</p>
+				<pre tabindex="0"><code>data "archive_file" "visitor_counter_zip" {
   type        = "zip"
   source_file = "../lambda/lambda_function.py"
   output_path = "${path.module}/build/visitor_counter.zip"
 }</code></pre>
-						Terraform now automatically packages the Lambda code during deployment.
+				<p>Terraform now automatically packages the Lambda code during deployment.</p>
 
-						<!-- IMAGE 7 - Lambda Packaging with Terraform -->
-						<!-- Missing screenshot (add later): /images/P8_Img7_LambdaPackaging.png
-						<img src="/images/P8_Img7_LambdaPackaging.png" width="640" height="341" alt="Terraform automatically packaging the Lambda function before deployment."  />
-						<em>Terraform automatically packaging the Lambda function before deployment.</em> -->
-
-						<h3>Protecting the Live Infrastructure</h3>
-						<p>Because the visitor counter Lambda function was already running in production, I added safeguards to prevent Terraform from redeploying the function during the migration.</p>
-						Example lifecycle rule:
-						<pre><code>lifecycle {
+				<h2>Protecting the Live Infrastructure</h2>
+				<p>Because the visitor counter Lambda function was already running in production, I added safeguards to prevent Terraform from redeploying the function during the migration.</p>
+				<p>Example lifecycle rule:</p>
+				<pre tabindex="0"><code>lifecycle {
   ignore_changes = [
     filename,
     source_code_hash
   ]
 }</code></pre>
-						This allowed Terraform to manage the infrastructure safely without disrupting the live website.
+				<p>This allowed Terraform to manage the infrastructure safely without disrupting the live website.</p>
 
-						<!-- IMAGE 8 - Terraform Lifecycle Protection -->
-						<!-- Missing screenshot (add later): /images/P8_Img8_Lifecycle.png
-						<img src="/images/P8_Img8_Lifecycle.png" width="640" height="341" alt="Using lifecycle rules to prevent Terraform from redeploying production code during migration."  />
-						<em>Using lifecycle rules to prevent Terraform from redeploying production code during migration.</em> -->
+				<h2>Terraform Best Practices Implemented</h2>
+				<p>While migrating the infrastructure, I implemented several Terraform best practices.</p>
 
-						<h3>Terraform Best Practices Implemented</h3>
-						<p>While migrating the infrastructure, I implemented several Terraform best practices.</p>
-
-						<h4>Git Ignore Rules</h4>
-						To prevent sensitive information from being committed to GitHub, I added Terraform state files to <code>.gitignore</code>.
-						Example entries:
-						<pre><code>terraform.tfstate
+				<h3>Git Ignore Rules</h3>
+				<p>To prevent sensitive information from being committed to GitHub, I added Terraform state files to <code>.gitignore</code>. Example entries:</p>
+				<pre tabindex="0"><code>terraform.tfstate
 terraform.tfstate.*
 *.tfvars
 build/</code></pre>
 
-						<!-- IMAGE 9 - Git Ignore Configuration -->
-						<!-- Missing screenshot (add later): /images/P8_Img9_GitIgnore.png
-						<img src="/images/P8_Img9_GitIgnore.png" width="640" height="341" alt="Preventing Terraform state files and sensitive data from being committed to version control."  />
-						<em>Preventing Terraform state files and sensitive data from being committed to version control.</em> -->
+				<h2>Target architecture under Terraform</h2>
+				<p>When this migration is complete, the same live backend and hosting components will be managed through Terraform modules in git — not recreated from scratch on day one.</p>
+				<p>The target set includes:</p>
+				<ul>
+					<li><strong>S3</strong> - Static website hosting</li>
+					<li><strong>CloudFront</strong> - Global CDN and HTTPS</li>
+					<li><strong>Route 53</strong> - DNS management</li>
+					<li><strong>Lambda</strong> - Serverless compute</li>
+					<li><strong>DynamoDB</strong> - Visitor counter / contact storage</li>
+					<li><strong>API Gateway</strong> - Backend API endpoints</li>
+				</ul>
+				<p>Until then, deploy scripts and GitHub Actions remain the operational path. Terraform is the next change, not a finished claim.</p>
 
-						<h3>Target architecture under Terraform</h3>
-						<p>When this migration is complete, the same live backend and hosting components will be managed through Terraform modules in git — not recreated from scratch on day one.</p>
-						The target set includes:
-						<ul>
-							<li><strong>S3</strong> - Static website hosting</li>
-							<li><strong>CloudFront</strong> - Global CDN and HTTPS</li>
-							<li><strong>Route 53</strong> - DNS management</li>
-							<li><strong>Lambda</strong> - Serverless compute</li>
-							<li><strong>DynamoDB</strong> - Visitor counter / contact storage</li>
-							<li><strong>API Gateway</strong> - Backend API endpoints</li>
-						</ul>
-						<p>Until then, deploy scripts and GitHub Actions remain the operational path. Terraform is the next change, not a finished claim.</p>
+				<h2>What I’m optimizing for</h2>
+				<p>Moving this project to Terraform is about production habits, not checkbox completion:</p>
+				<ul>
+					<li><strong>Reproducible infrastructure</strong> — define once, recreate consistently</li>
+					<li><strong>Safe adoption of existing systems</strong> — import/align live resources instead of tearing them down</li>
+					<li><strong>State and secrets hygiene</strong> — keep <code>tfstate</code> and sensitive values out of git</li>
+					<li><strong>Plan before apply</strong> — use <code>terraform plan</code> to avoid accidental production drift</li>
+				</ul>
 
-						<!-- IMAGE 10 - Terraform Repository -->
-						<!-- Missing screenshot (add later): /images/P8_Img10_TerraformRepo.png
-						<img src="/images/P8_Img10_TerraformRepo.png" width="640" height="341" alt="Terraform infrastructure configuration stored in GitHub."  />
-						<em>Terraform infrastructure configuration stored in GitHub.</em> -->
-
-						<h3>What I’m optimizing for</h3>
-						<p>Moving this project to Terraform is about production habits, not checkbox completion:</p>
-						<ul>
-							<li><strong>Reproducible infrastructure</strong> — define once, recreate consistently</li>
-							<li><strong>Safe adoption of existing systems</strong> — import/align live resources instead of tearing them down</li>
-							<li><strong>State and secrets hygiene</strong> — keep <code>tfstate</code> and sensitive values out of git</li>
-							<li><strong>Plan before apply</strong> — use <code>terraform plan</code> to avoid accidental production drift</li>
-						</ul>
-
-						<h3>What's Next</h3>
-						<p>CI/CD already ships the website. The immediate Terraform steps are publishing starter <code>.tf</code> modules, importing the visitor and contact APIs, then expanding to edge/DNS resources.</p>
-						<p>Follow this page for updates as the Terraform repo and state backend come online.</p>
-					</section>
-				</article>
-			<!-- Post -->
-			</div>
-
-			<!-- Projects --><!-- Projects
-				<section id="projects">
-					<div class="container">
-						<section class="posts">
-							<article>
-								<header>
-									<span class="date">April 24, 2017</span>
-									<h2><a href="#">Sed magna<br />
-									ipsum faucibus</a></h2>
-								</header>
-								<a href="#" class="image fit"><img src="/images/pic02.jpg" alt="" /></a>
-								<p>Donec eget ex magna. Interdum et malesuada fames ac ante ipsum primis in faucibus. Pellentesque venenatis dolor imperdiet dolor mattis sagittis magna etiam.</p>
-								<ul class="actions special">
-									<li><a href="#" class="button">Full Story</a></li>
-								</ul>
-							</article>
-							<article>
-								<header>
-									<span class="date">April 22, 2017</span>
-									<h2><a href="#">Primis eget<br />
-									imperdiet lorem</a></h2>
-								</header>
-								<a href="#" class="image fit"><img src="/images/pic03.jpg" alt="" /></a>
-								<p>Donec eget ex magna. Interdum et malesuada fames ac ante ipsum primis in faucibus. Pellentesque venenatis dolor imperdiet dolor mattis sagittis magna etiam.</p>
-								<ul class="actions special">
-									<li><a href="#" class="button">Full Story</a></li>
-								</ul>
-							</article>
-							<article>
-								<header>
-									<span class="date">April 18, 2017</span>
-									<h2><a href="#">Ante mattis<br />
-									interdum dolor</a></h2>
-								</header>
-								<a href="#" class="image fit"><img src="/images/pic04.jpg" alt="" /></a>
-								<p>Donec eget ex magna. Interdum et malesuada fames ac ante ipsum primis in faucibus. Pellentesque venenatis dolor imperdiet dolor mattis sagittis magna etiam.</p>
-								<ul class="actions special">
-									<li><a href="#" class="button">Full Story</a></li>
-								</ul>
-							</article>
-							<article>
-								<header>
-									<span class="date">April 14, 2017</span>
-									<h2><a href="#">Tempus sed<br />
-									nulla imperdiet</a></h2>
-								</header>
-								<a href="#" class="image fit"><img src="/images/pic05.jpg" alt="" /></a>
-								<p>Donec eget ex magna. Interdum et malesuada fames ac ante ipsum primis in faucibus. Pellentesque venenatis dolor imperdiet dolor mattis sagittis magna etiam.</p>
-								<ul class="actions special">
-									<li><a href="#" class="button">Full Story</a></li>
-								</ul>
-							</article>
-						</section>
-					</div>
-				</section>-->
-			<!-- Sidebar -->
-					<section id="sidebar">
-						<!-- Mini Posts -->
-							<!-- Sidebar <section>
-								<div class="mini-posts">
-										<article class="mini-post">
-											<header>
-												<h3><a href="Project.html">Future Project #1</a></h3>
-											</header>
-											<a href="Project.html" class="image"><img src="/images/pic04.jpg" alt="" /></a>
-										</article>
-							</section>
-						 Mini Post -->
-						<!-- UL Posts List -->
-							<section>
-								<ul class="posts">
-									<li><center>AWS Cloud Resume Challenge Projects</center></li>
-									<li>
-										<article>
-											<header>
-												<h3><a href="vscode.html">VS Code Workflow</a></h3>
-											</header>
-											<a href="vscode.html" class="image"><img src="/images/VSCodeProject.png" alt="VS Code Logo"/></a>
-										</article>
-									</li>
-									<li>
-										<article>
-											<header>
-												<h3><a href="awss3Hosting.html">AWS S3 Hosting</a></h3>
-											</header>
-											<a href="awss3Hosting.html" class="image"><img src="/images/AWS_S3.png" alt="Modified AWS S3 Logo"/></a>
-										</article>
-									</li>
-									<li>
-										<article>
-											<header>
-												<h3><a href="aws_route53.html">Route 53 Domain</a></h3>
-											</header>
-											<a href="aws_route53.html" class="image"><img src="/images/AWS_Route53.png" alt="AWS Route 53 Logo"/></a>
-										</article>
-									</li>
-									<li>
-										<article>
-											<header>
-												<h3><a href="aws-cloudfront.html">CloudFront HTTPS</a></h3>
-											</header>
-											<a href="aws-cloudfront.html" class="image"><img src="/images/AWS_Cloudfront.png" alt="Amazon CloudFront Logo"/></a>
-										</article>
-									</li>
-									<li>
-										<article>
-											<header>
-												<h3><a href="github.html">GitHub CI/CD</a></h3>
-											</header>
-											<a href="github.html" class="image"><img src="/images/GitHub-logo.png" alt="GitHub Logo"/></a>
-										</article>
-									</li>
-									<li>
-										<article>
-											<header>
-												<h3><a href="cost_optimization.html">Cost Optimization</a></h3>
-											</header>
-											<a href="cost_optimization.html" class="image"><img src="/images/AWS_ReducingCost.jpg" alt="Coin and Down Arrow" /></a>
-										</article>
-									</li>
-									<li>
-										<article>
-											<header>
-												<h3><a href="visitor_counter.html">Creating a Visitor Counter</a></h3>
-											</header>
-											<a href="visitor_counter.html" class="image"><img src="/images/visitor_counter.png" alt="Visitor Counter Logo" /></a>
-										</article>
-									</li>
-									<li>
-										<article>
-											<header>
-												<h3><a href="terraform.html">IaC with Terraform</a></h3>
-											</header>
-											<a href="terraform.html" class="image"><img src="/images/TerraformLogo.png" alt="Terraform Logo" /></a>
-										</article>
-									</li>
-									<li>
-										<article>
-											<header>
-												<h3><a href="contact_form.html">Serverless Contact Form</a></h3>
-											</header>
-											<a href="contact_form.html" class="image"><img src="/images/ServerlessContactForm.png" alt="Serverless Contact Form Logo" /></a>
-										</article>
-									</li>
-								</ul>
-							</section>
-						</section>
-					</div>
-			{{> footer }}
-		</div>
+				<h2>What's Next</h2>
+				<p>CI/CD already ships the website. The immediate Terraform steps are publishing starter <code>.tf</code> modules, importing the visitor and contact APIs, then expanding to edge/DNS resources.</p>
+				<p>Follow this page for updates as the Terraform repo and state backend come online.</p>
+			</article>
+			{{> build-steps }}
+		</main>
+		{{> footer }}
 	</body>
 </html>

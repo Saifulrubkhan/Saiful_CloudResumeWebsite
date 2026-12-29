@@ -16,18 +16,24 @@ async function initVisitorCounter() {
       throw new Error(`Request failed with status ${response.status}`);
     }
     const data = await response.json();
-    const views = Number(data.views ?? 0);
+    const views = Number(data.views);
+    if (!Number.isFinite(views) || views <= 0) {
+      throw new Error('Visitor API returned no count');
+    }
     sessionStorage.setItem(CACHE_KEY, String(views));
     updateCounterDisplay(views);
   } catch (error) {
+    // Leave the counter hidden rather than showing a wrong number.
     console.error('Error updating visitor counter:', error);
-    updateCounterDisplay(0);
   }
 }
 
 function updateCounterDisplay(count) {
-  document.querySelectorAll('#visitor-count, [data-visitor-count]').forEach((el) => {
-    el.textContent = Number(count).toLocaleString();
+  document.querySelectorAll('[data-visitor-count]').forEach((el) => {
+    el.textContent = count.toLocaleString();
+  });
+  document.querySelectorAll('[data-visitor-block]').forEach((el) => {
+    el.hidden = false;
   });
 }
 

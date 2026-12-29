@@ -11,11 +11,6 @@
     const isDark = root.getAttribute('data-theme') === 'dark';
     const label = isDark ? 'Switch to light mode' : 'Switch to dark mode';
     toggle.setAttribute('aria-label', label);
-    toggle.setAttribute('title', label);
-    const icon = toggle.querySelector('.theme-icon');
-    if (icon) icon.style.filter = isDark ? 'invert(1)' : 'none';
-    const sr = toggle.querySelector('.sr-only');
-    if (sr) sr.textContent = label;
   }
 
   root.setAttribute('data-theme', theme);
