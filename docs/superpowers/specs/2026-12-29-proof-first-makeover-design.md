@@ -7,7 +7,7 @@ Status: approved by Saiful on 2026-12-29 ("Build proof-first design").
 Hiring managers and recruiters should see the strongest evidence of senior
 work within a few seconds of landing: real results, real architecture, real
 screenshots. The previous homepage led with "10+ challenge builds" while the
-$700K and $1.2M yearly savings were only on the Resume page.
+large cost reductions were only on the Resume page.
 
 ## Goals
 
