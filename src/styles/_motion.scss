@@ -1,0 +1,58 @@
+/* Load, scroll and page-change motion. Diagram, number and bar motion is in
+   src/js/motion.js. Everything here is skipped for reduced motion. */
+.dg-packet { fill: var(--accent); stroke: var(--paper); stroke-width: 1; }
+.dg-packet--no { fill: var(--control); }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The header stays put while the page underneath changes. */
+  @view-transition { navigation: auto; }
+  .site-bar { view-transition-name: site-bar; }
+
+  /* The portrait rises from the results band as the name gains its weight. */
+  .hero__portrait { overflow: hidden; }
+  .hero__portrait img { animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+  .hero h1 { animation: gain-weight 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+
+  /* The build phases draw in order. */
+  .timeline.is-waiting > li, .timeline.is-drawing > li { border-color: transparent; }
+  .timeline.is-waiting > li::after, .timeline.is-drawing > li::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--control);
+    transform: scaleX(0);
+    transform-origin: 0 0;
+  }
+  .timeline > li::before { z-index: 1; }
+  .timeline.is-waiting > li::before { transform: scale(0); }
+  .timeline.is-drawing > li {
+    &::before { animation: grow-dot 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+    &::after { animation: draw-line 0.45s linear forwards; }
+    @for $phase from 1 through 4 {
+      &:nth-child(#{$phase})::before { animation-delay: #{($phase - 1) * 0.45}s; }
+      &:nth-child(#{$phase})::after { animation-delay: #{($phase - 1) * 0.45 + 0.1}s; }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (max-width: 56rem) {
+  .timeline.is-waiting > li::after, .timeline.is-drawing > li::after {
+    top: 0;
+    left: -2px;
+    width: 2px;
+    height: 100%;
+    transform: scaleY(0);
+  }
+}
+
+@keyframes rise { from { transform: translateY(100%); } }
+@keyframes gain-weight { from { font-weight: 400; } }
+@keyframes grow-dot { from { transform: scale(0); } to { transform: none; } }
+@keyframes draw-line { to { transform: none; } }
+
+@media print {
+  .timeline > li::before, .timeline > li::after { transform: none !important; animation: none !important; }
+}
