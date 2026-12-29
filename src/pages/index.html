@@ -47,110 +47,118 @@
 				<h2 class="section__title" id="work-title">What I changed at Wood Mackenzie</h2>
 				<p class="section__lead">Three projects from my time as Senior DevOps Engineer and team lead, from May 2023 to December 2026.</p>
 
-				<article class="case">
-					<div class="case__visual">{{> diagram-repos }}</div>
-					<div>
-						<h3>5,500 repositories moved inside a 7-month deadline</h3>
-						<dl>
-							<div>
-								<dt>Problem</dt>
-								<dd>After separation from the parent company, source control was spread across on-premises Bitbucket, GitHub and GitLab, with a 7-month licensing deadline.</dd>
-							</div>
-							<div>
-								<dt>What I did</dt>
-								<dd>I owned the architecture and delivery, and designed a self-service wrapper around GitHub’s migration tool so repository owners could move their own repositories.</dd>
-							</div>
-							<div class="case__result">
-								<dt>Result</dt>
-								<dd>Tooling cost cut by 70%</dd>
-							</div>
-						</dl>
-					</div>
-				</article>
-
-				<article class="case">
-					<div class="case__visual">{{> diagram-artifacts }}</div>
-					<div>
-						<h3>Two artifact platforms became one</h3>
-						<dl>
-							<div>
-								<dt>Problem</dt>
-								<dd>Build artifacts were split between Harbor and Nexus, so there were two platforms to run and pay for.</dd>
-							</div>
-							<div>
-								<dt>What I did</dt>
-								<dd>I wrote the architecture decision papers and system design for JFrog Artifactory on Amazon ECS with AWS Secrets Manager, and led the migration readiness assessment before cutover.</dd>
-							</div>
-							<div class="case__result">
-								<dt>Result</dt>
-								<dd>Artifact management cost cut by 50%</dd>
-							</div>
-						</dl>
-					</div>
-				</article>
-
-				<article class="case">
-					<div class="case__visual bars">
-						<div>
-							<h4>CI queue wait</h4>
-							<div class="bar"><span>Before</span><span class="bar__track"><span class="bar__fill" style="width: 70%"></span></span></div>
-							<div class="bar bar--after"><span>After</span><span class="bar__track"><span class="bar__fill" style="width: 7%"></span>90%+ less</span></div>
+				<div class="story">
+					<article class="case">
+						<div class="story__visual case__visual">{{> diagram-repos }}</div>
+						<div class="story__text">
+							<h3>5,500 repositories moved inside a 7-month deadline</h3>
+							<dl>
+								<div>
+									<dt>Problem</dt>
+									<dd>After separation from the parent company, source control was spread across on-premises Bitbucket, GitHub and GitLab, with a 7-month licensing deadline.</dd>
+								</div>
+								<div>
+									<dt>What I did</dt>
+									<dd>I owned the architecture and delivery, and designed a self-service wrapper around GitHub’s migration tool so repository owners could move their own repositories.</dd>
+								</div>
+								<div class="case__result">
+									<dt>Result</dt>
+									<dd>Tooling cost cut by 70%</dd>
+								</div>
+							</dl>
 						</div>
-						<div>
-							<h4>Compute cost</h4>
-							<div class="bar"><span>Before</span><span class="bar__track"><span class="bar__fill" style="width: 70%"></span></span></div>
-							<div class="bar bar--after"><span>After</span><span class="bar__track"><span class="bar__fill" style="width: 45.5%"></span>about 35% less</span></div>
+					</article>
+
+					<article class="case">
+						<div class="story__visual case__visual">{{> diagram-artifacts }}</div>
+						<div class="story__text">
+							<h3>Two artifact platforms became one</h3>
+							<dl>
+								<div>
+									<dt>Problem</dt>
+									<dd>Build artifacts were split between Harbor and Nexus, so there were two platforms to run and pay for.</dd>
+								</div>
+								<div>
+									<dt>What I did</dt>
+									<dd>I wrote the architecture decision papers and system design for JFrog Artifactory on Amazon ECS with AWS Secrets Manager, and led the migration readiness assessment before cutover.</dd>
+								</div>
+								<div class="case__result">
+									<dt>Result</dt>
+									<dd>Artifact management cost cut by 50%</dd>
+								</div>
+							</dl>
 						</div>
-					</div>
-					<div>
-						<h3>Jenkins rebuilt so it recovers in minutes, not days</h3>
-						<dl>
+					</article>
+
+					<article class="case">
+						<div class="story__visual case__visual bars">
 							<div>
-								<dt>Problem</dt>
-								<dd>Builds waited in a queue, and recovering Jenkins after a disaster took days.</dd>
+								<h4>CI queue wait</h4>
+								<div class="bar"><span>Before</span><span class="bar__track"><span class="bar__fill" style="width: 70%"></span></span></div>
+								<div class="bar bar--after"><span>After</span><span class="bar__track"><span class="bar__fill" style="width: 7%"></span>90%+ less</span></div>
 							</div>
 							<div>
-								<dt>What I did</dt>
-								<dd>I rebuilt Jenkins on Amazon ECS with Fargate dynamic agents, then codified it as infrastructure as code with a tested disaster recovery process.</dd>
+								<h4>Compute cost</h4>
+								<div class="bar"><span>Before</span><span class="bar__track"><span class="bar__fill" style="width: 70%"></span></span></div>
+								<div class="bar bar--after"><span>After</span><span class="bar__track"><span class="bar__fill" style="width: 45.5%"></span>about 35% less</span></div>
 							</div>
-							<div class="case__result">
-								<dt>Result</dt>
-								<dd>Recovery time down from days to under 30 minutes</dd>
-							</div>
-						</dl>
-					</div>
-				</article>
+						</div>
+						<div class="story__text">
+							<h3>Jenkins rebuilt so it recovers in minutes, not days</h3>
+							<dl>
+								<div>
+									<dt>Problem</dt>
+									<dd>Builds waited in a queue, and recovering Jenkins after a disaster took days.</dd>
+								</div>
+								<div>
+									<dt>What I did</dt>
+									<dd>I rebuilt Jenkins on Amazon ECS with Fargate dynamic agents, then codified it as infrastructure as code with a tested disaster recovery process.</dd>
+								</div>
+								<div class="case__result">
+									<dt>Result</dt>
+									<dd>Recovery time down from days to under 30 minutes</dd>
+								</div>
+							</dl>
+						</div>
+					</article>
+				</div>
 			</section>
 
 			<section class="section section--tint" aria-labelledby="projects-title">
 				<div class="wrap">
 					<h2 class="section__title" id="projects-title">Projects you can inspect</h2>
 					<p class="section__lead">A few practical projects I’ve built and deployed, each focused on cloud architecture, automation, or production-ready platform engineering.</p>
-					<div class="projects">
+					<div class="story projects">
 						<article class="project-item">
-							<div class="project-item__visual">{{> diagram-employee }}</div>
-							<h3>AWS Employee Management</h3>
-							<p>An authenticated serverless CRUD application using Cognito, API Gateway, Lambda, DynamoDB, CloudFront, and operational monitoring.</p>
-							<div class="project-item__links">
-								<a href="aws_employee_management.html" aria-label="Project details: AWS Employee Management">Project details</a>
-								<a href="https://github.com/Saifulrubkhan/aws_employee_management_project" target="_blank" rel="noopener noreferrer" aria-label="GitHub repo: AWS Employee Management">GitHub repo</a>
+							<div class="story__visual project-item__visual">{{> diagram-employee }}</div>
+							<div class="story__text">
+								<h3>AWS Employee Management</h3>
+								<p>An authenticated serverless CRUD application using Cognito, API Gateway, Lambda, DynamoDB, CloudFront, and operational monitoring.</p>
+								<div class="project-item__links">
+									<a href="aws_employee_management.html" aria-label="Project details: AWS Employee Management">Project details</a>
+									<a href="https://github.com/Saifulrubkhan/aws_employee_management_project" target="_blank" rel="noopener noreferrer" aria-label="GitHub repo: AWS Employee Management">GitHub repo</a>
+								</div>
 							</div>
 						</article>
 						<article class="project-item">
-							<div class="project-item__visual">{{> diagram-crud }}</div>
-							<h3>AWS Serverless CRUD with Terraform</h3>
-							<p>This project implements a serverless CRUD application on AWS using Lambda, API Gateway, and DynamoDB, with Terraform used to provision and manage the infrastructure in a repeatable way.</p>
-							<div class="project-item__links">
-								<a href="aws_serverless_crud.html" aria-label="Project details: AWS Serverless CRUD with Terraform">Project details</a>
-								<a href="https://github.com/Saifulrubkhan/aws-serverless-crud-terraform-tuned" target="_blank" rel="noopener noreferrer" aria-label="GitHub repo: AWS Serverless CRUD with Terraform">GitHub repo</a>
+							<div class="story__visual project-item__visual">{{> diagram-crud }}</div>
+							<div class="story__text">
+								<h3>AWS Serverless CRUD with Terraform</h3>
+								<p>This project implements a serverless CRUD application on AWS using Lambda, API Gateway, and DynamoDB, with Terraform used to provision and manage the infrastructure in a repeatable way.</p>
+								<div class="project-item__links">
+									<a href="aws_serverless_crud.html" aria-label="Project details: AWS Serverless CRUD with Terraform">Project details</a>
+									<a href="https://github.com/Saifulrubkhan/aws-serverless-crud-terraform-tuned" target="_blank" rel="noopener noreferrer" aria-label="GitHub repo: AWS Serverless CRUD with Terraform">GitHub repo</a>
+								</div>
 							</div>
 						</article>
 						<article class="project-item">
-							<div class="project-item__visual">{{> diagram-s3 }}</div>
-							<h3>S3 Security Challenge</h3>
-							<p>A hands-on security exercise that hardens a deliberately vulnerable S3 bucket with public access blocking, least-privilege policies, IAM roles, HTTPS enforcement, and encryption at rest.</p>
-							<div class="project-item__links">
-								<a href="s3_security_challenge.html" aria-label="Project details: S3 Security Challenge">Project details</a>
+							<div class="story__visual project-item__visual">{{> diagram-s3 }}</div>
+							<div class="story__text">
+								<h3>S3 Security Challenge</h3>
+								<p>A hands-on security exercise that hardens a deliberately vulnerable S3 bucket with public access blocking, least-privilege policies, IAM roles, HTTPS enforcement, and encryption at rest.</p>
+								<div class="project-item__links">
+									<a href="s3_security_challenge.html" aria-label="Project details: S3 Security Challenge">Project details</a>
+								</div>
 							</div>
 						</article>
 					</div>

@@ -48,6 +48,91 @@
   }
 }
 
+/* Scroll stories: one pinned picture that changes as the text scrolls past.
+   motion.js adds .is-live and marks the current scene. Very short windows,
+   reduced motion and print keep the plain layout from _home.scss. */
+.story__rail { display: none; }
+
+@media screen and (prefers-reduced-motion: no-preference) and (min-height: 34rem) {
+  .story.is-live {
+    --stage: calc(100svh - var(--bar));
+    --backdrop: var(--paper);
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-rows: repeat(3, minmax(var(--stage), auto));
+    gap: 0 clamp(2.5rem, 6vw, 5.5rem);
+    margin-top: 0;
+
+    > article { display: contents; }
+    .story__visual, .story__rail {
+      position: sticky;
+      top: var(--bar);
+      grid-area: 1 / 1 / -1 / 2;
+      align-self: start;
+      height: var(--stage);
+    }
+    .story__visual {
+      display: grid;
+      align-content: center;
+      max-width: none;
+      padding: 0;
+      border: 0;
+      background: none;
+      opacity: 0;
+      transform: translateY(4rem) scale(0.97);
+      transition: opacity 0.4s, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+      pointer-events: none;
+    }
+    .is-past .story__visual { transform: translateY(-4rem) scale(0.97); }
+    .is-active .story__visual { opacity: 1; transform: none; pointer-events: auto; }
+
+    .story__text { display: grid; grid-column: 2; align-content: center; padding-block: 2rem; }
+    @for $scene from 1 through 3 {
+      > :nth-child(#{$scene}) .story__text { grid-row: $scene; }
+    }
+    h3 { font-size: clamp(1.6rem, 3vw, 2.25rem); letter-spacing: -0.02em; }
+
+    .story__rail { display: flex; gap: 0.5rem; align-items: end; padding-bottom: 2rem; pointer-events: none; }
+    .story__rail span {
+      flex: 0 1 4rem;
+      height: 4px;
+      border-radius: 2px;
+      background: linear-gradient(var(--accent) 0 0) 0 / 0% 100% no-repeat var(--line);
+      transition: background-size 0.5s;
+    }
+    .story__rail .is-active, .story__rail .is-past { background-size: 100% 100%; }
+  }
+  .story.is-live .bars { gap: 2.75rem; }
+  .story.is-live .bar__fill { height: 2.4rem; }
+  .projects.is-live {
+    --backdrop: var(--surface);
+    .diagram { padding: clamp(0.75rem, 2vw, 1.75rem); border: 1px solid var(--line); border-radius: 6px; background: var(--paper); }
+    .story__text p { margin-top: 0.9rem; font-size: 1.125rem; }
+    .project-item__links { margin-top: 0.75rem; }
+  }
+}
+
+/* Phones and tablets: the picture stays under the header, text passes below. */
+@media screen and (prefers-reduced-motion: no-preference) and (min-height: 34rem) and (max-width: 56rem) {
+  .story.is-live {
+    --picture: min(20rem, 62vw + 1.5rem);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(3, auto);
+
+    .story__visual, .story__rail { z-index: 1; height: var(--picture); }
+    .story__visual { z-index: 2; justify-items: center; transform: translateY(1rem); }
+    .is-past .story__visual { transform: translateY(-1rem); }
+    .story__visual > * { max-width: 27rem; }
+    .story__text { grid-column: 1; align-content: start; min-height: min(26rem, var(--stage) - var(--picture)); padding-top: 2rem; }
+    > :first-child .story__text { margin-top: var(--picture); }
+    .story__text a { scroll-margin-top: var(--picture); }
+    .story__rail { height: calc(var(--picture) + 0.75rem); padding-bottom: 0.75rem; background: var(--backdrop); }
+  }
+  .story.is-live .bars { gap: 1rem; }
+  .story.is-live .bars > div { width: 100%; }
+  .story.is-live .bar__fill { height: 1.6rem; }
+}
+
 @keyframes rise { from { transform: translateY(100%); } }
 @keyframes gain-weight { from { font-weight: 400; } }
 @keyframes grow-dot { from { transform: scale(0); } to { transform: none; } }

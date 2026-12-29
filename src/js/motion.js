@@ -1,6 +1,7 @@
 /**
  * Motion that shows how things work: numbers count up, packets travel through
- * the architecture diagrams, and "after" bars shrink from their "before" size.
+ * the architecture diagrams, "after" bars shrink from their "before" size, and
+ * projects take turns on a pinned stage as the page scrolls.
  *
  * Pages are complete without this file. Nothing runs when the visitor asks for
  * reduced motion, and every sequence ends within five seconds.
@@ -22,6 +23,16 @@ function whenVisible(element, onEnter, { threshold = 0.5, once = false } = {}) {
     { threshold },
   );
   observer.observe(element);
+}
+
+/**
+ * Runs onShow whenever the element comes on screen. Inside a scroll story that
+ * is when its scene takes the stage (see initStory).
+ */
+function whenShown(element, onShow, { once = false, ...options } = {}) {
+  const scene = element.closest('.story > article');
+  if (scene) scene.addEventListener('scene:enter', onShow, { once });
+  else whenVisible(element, onShow, { once, ...options });
 }
 
 /** Returns a function that counts the element's own number up from zero. */
@@ -132,7 +143,7 @@ function initDiagram(svg) {
     });
   };
 
-  whenVisible(svg, play);
+  whenShown(svg, play);
   (svg.closest('.project-item, .case') ?? svg).addEventListener('pointerenter', play);
 }
 
@@ -152,8 +163,63 @@ function initBars(bars) {
     ];
   });
   animations.forEach((animation) => animation.pause());
-  whenVisible(bars, () => animations.forEach((animation) => animation.play()), { once: true });
+  whenShown(bars, () => animations.forEach((animation) => animation.play()), { once: true });
   window.addEventListener('beforeprint', () => animations.forEach((animation) => animation.finish()));
+}
+
+/**
+ * A story pins one picture on screen while the text scrolls past, and changes
+ * the picture with the text. The layout is in _motion.scss; the text always
+ * stays in the page, so links, search and screen readers work as usual.
+ */
+function initStory(story) {
+  const scenes = [...story.children];
+  const texts = scenes.map((scene) => scene.querySelector('.story__text'));
+  const visuals = scenes.map((scene) => scene.querySelector('.story__visual'));
+  const onScreen = scenes.map(() => false);
+
+  const rail = document.createElement('div');
+  rail.className = 'story__rail';
+  rail.setAttribute('aria-hidden', 'true');
+  rail.append(...scenes.map(() => document.createElement('span')));
+  story.append(rail);
+  story.classList.add('is-live');
+
+  const update = () => {
+    const { position: layout, top } = getComputedStyle(visuals[0]);
+    const pinned = layout === 'sticky';
+    // On phones the picture sits above the text, so only the space below counts.
+    const stacked = pinned && texts[0].offsetLeft === visuals[0].offsetLeft;
+    const covered = stacked ? parseFloat(top) + visuals[0].offsetHeight : 0;
+    const middle = (covered + window.innerHeight) / 2;
+    const passed = texts.filter((text) => text.getBoundingClientRect().top <= middle).length;
+    const current = Math.max(passed - 1, 0);
+
+    scenes.forEach((scene, index) => {
+      for (const element of [scene, rail.children[index]]) {
+        element.classList.toggle('is-active', index === current);
+        element.classList.toggle('is-past', index < current);
+      }
+      const box = visuals[index].getBoundingClientRect();
+      const position = (box.top + box.height / 2) / window.innerHeight;
+      const showing = (!pinned || index === current) && position > 0.12 && position < 0.88;
+      if (showing && !onScreen[index]) scene.dispatchEvent(new Event('scene:enter'));
+      onScreen[index] = showing;
+    });
+  };
+
+  let queued = false;
+  const queue = () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => {
+      queued = false;
+      update();
+    });
+  };
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  update();
 }
 
 export function initMotion() {
@@ -165,6 +231,7 @@ export function initMotion() {
   });
   document.querySelectorAll('.diagram[data-flow]').forEach(initDiagram);
   document.querySelectorAll('.bars').forEach(initBars);
+  document.querySelectorAll('.story').forEach(initStory);
   document.querySelectorAll('.timeline').forEach((timeline) => {
     timeline.classList.add('is-waiting');
     whenVisible(timeline, () => timeline.classList.replace('is-waiting', 'is-drawing'), {

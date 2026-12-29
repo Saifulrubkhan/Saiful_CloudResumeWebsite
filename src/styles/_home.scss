@@ -53,6 +53,7 @@
 .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 2.5rem 2rem; margin-top: 2.5rem; }
 .project-item { display: flex; flex-direction: column; }
 .project-item__visual { padding: 0.75rem; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); }
+.project-item .story__text { display: flex; flex: 1; flex-direction: column; }
 .project-item h3 { margin-top: 1.25rem; font-size: 1.3rem; }
 .project-item p { margin-top: 0.5rem; color: var(--muted); }
 .project-item__links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: auto; padding-top: 0.6rem; }

@@ -8,6 +8,7 @@
 .job { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 0 1.75rem; margin-top: 2rem; }
 .job + .job { padding-top: 2rem; border-top: 1px solid var(--line); }
 .job__dates { color: var(--muted); font-size: 0.98rem; font-variant-numeric: tabular-nums; line-height: 1.6; }
+.job__dates { position: sticky; top: calc(var(--bar) + 1.5rem); align-self: start; }
 .job h3 { font-size: 1.3rem; }
 .job__org { margin-top: 0.25rem; color: var(--muted); }
 .job__org strong { color: var(--ink); font-weight: 700; }
@@ -33,6 +34,7 @@
 }
 @media (max-width: 40rem) {
   .job { grid-template-columns: minmax(0, 1fr); gap: 0.35rem; }
+  .job__dates { position: static; }
 }
 
 @media print {
