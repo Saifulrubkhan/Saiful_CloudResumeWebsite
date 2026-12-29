@@ -108,6 +108,7 @@ This project is documented through a phased implementation, with each step refle
 ### Phase 9 — Serverless Contact Form
 - Dedicated API repo: [cloud-resume-api](https://github.com/Saifulrubkhan/cloud-resume-api)
 - API Gateway HTTP API + Lambda + DynamoDB (optional SES)
+- Visitor count in the header, footer and homepage through `src/js/visitor-counter.js`: one `?increment=1` request per tab session, then a read-only request every 30 seconds while the page is on screen
 - Footer form wired through `src/js/contact-form.js`
 
 ---

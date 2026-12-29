@@ -261,24 +261,36 @@ const REVEALED = [
  * arrive together follow one another.
  */
 function initReveals() {
-  const waiting = [...document.querySelectorAll(REVEALED)].filter(
-    (element) => element.getBoundingClientRect().top >= window.innerHeight,
+  const waiting = new Set(
+    [...document.querySelectorAll(REVEALED)].filter(
+      (element) => element.getBoundingClientRect().top >= window.innerHeight,
+    ),
   );
   const settle = (element) => {
     element.classList.remove('will-show', 'is-shown');
     element.style.removeProperty('--wait');
+  };
+  const release = (element) => {
+    observer.unobserve(element);
+    waiting.delete(element);
   };
   const observer = new IntersectionObserver(
     (entries) => {
       entries
         .filter((entry) => entry.isIntersecting)
         .forEach(({ target }, index) => {
-          observer.unobserve(target);
+          release(target);
           const wait = Math.min(index, 6) * 70;
           target.style.setProperty('--wait', `${wait}ms`);
           target.classList.add('is-shown');
           setTimeout(settle, wait + 900, target);
         });
+      // A fast scroll can skip past items without showing them: have them ready.
+      waiting.forEach((element) => {
+        if (element.getBoundingClientRect().bottom > 0) return;
+        release(element);
+        settle(element);
+      });
     },
     { rootMargin: '0px 0px -40px' },
   );
