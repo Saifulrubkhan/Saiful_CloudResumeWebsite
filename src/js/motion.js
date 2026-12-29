@@ -1,7 +1,8 @@
 /**
  * Motion that shows how things work: numbers count up, packets travel through
  * the architecture diagrams, "after" bars shrink from their "before" size, and
- * projects take turns on a pinned stage as the page scrolls.
+ * projects take turns on a pinned stage as the page scrolls. On every page,
+ * content rises into place as it is reached.
  *
  * Pages are complete without this file. Nothing runs when the visitor asks for
  * reduced motion, and every sequence ends within five seconds.
@@ -95,6 +96,24 @@ function parseRoute(route) {
   };
 }
 
+/** Moves one packet along the keyframes, then removes it. */
+function sendPacket(layer, keyframes, { duration, delay, refused = false }, onDone) {
+  const packet = document.createElementNS(SVG_NS, 'rect');
+  packet.setAttribute('class', refused ? 'dg-packet dg-packet--no' : 'dg-packet');
+  for (const [name, value] of Object.entries({ x: -4, y: -4, width: 8, height: 8, rx: 1.5 })) {
+    packet.setAttribute(name, value);
+  }
+  layer.append(packet);
+  const done = () => {
+    packet.remove();
+    onDone();
+  };
+  packet.animate(keyframes, { duration, delay, fill: 'both' }).onfinish = () => {
+    if (!refused) return done();
+    packet.animate({ opacity: [1, 0] }, { duration: 300, fill: 'forwards' }).onfinish = done;
+  };
+}
+
 /**
  * data-flow lists routes separated by ";". Packets are drawn behind the boxes,
  * so they appear to pass through each service. A route that starts with "!" is
@@ -119,32 +138,47 @@ function initDiagram(svg) {
     count = null;
     routes.forEach(({ length, keyframes, refused }, index) => {
       for (let delay = (index * gap) / routes.length; delay < PACKET_WINDOW; delay += gap) {
-        const packet = document.createElementNS(SVG_NS, 'rect');
-        packet.setAttribute('class', refused ? 'dg-packet dg-packet--no' : 'dg-packet');
-        for (const [name, value] of Object.entries({ x: -4, y: -4, width: 8, height: 8, rx: 1.5 })) {
-          packet.setAttribute(name, value);
-        }
-        layer.append(packet);
         running += 1;
-        const travel = packet.animate(keyframes, {
-          duration: length / PACKET_SPEED,
-          delay,
-          fill: 'both',
-        });
-        const done = () => {
-          packet.remove();
+        sendPacket(layer, keyframes, { duration: length / PACKET_SPEED, delay, refused }, () => {
           running -= 1;
-        };
-        travel.onfinish = () => {
-          if (!refused) return done();
-          packet.animate({ opacity: [1, 0] }, { duration: 300, fill: 'forwards' }).onfinish = done;
-        };
+        });
       }
     });
   };
 
   whenShown(svg, play);
   (svg.closest('.project-item, .case') ?? svg).addEventListener('pointerenter', play);
+}
+
+/** Sends packets down a Mermaid flowchart's own arrows, from its start to its end. */
+function initFlowchart(svg) {
+  const edges = [...svg.querySelectorAll('.edgePaths path')].map((path) => {
+    const length = path.getTotalLength();
+    const points = Array.from({ length: 13 }, (_, i) => path.getPointAtLength((length * i) / 12));
+    return {
+      layer: path.parentNode,
+      start: points[0].x + points[0].y,
+      keyframes: points.map(({ x, y }) => ({ transform: `translate(${x}px, ${y}px)` })),
+    };
+  });
+  if (!edges.length) return;
+  edges.sort((a, b) => a.start - b.start);
+
+  const step = Math.min(260, 2600 / edges.length);
+  let running = 0;
+  const play = () => {
+    if (running) return;
+    for (const wave of [0, 900]) {
+      edges.forEach(({ layer, keyframes }, index) => {
+        running += 1;
+        sendPacket(layer, keyframes, { duration: 750, delay: wave + index * step }, () => {
+          running -= 1;
+        });
+      });
+    }
+  };
+  whenVisible(svg, play, { threshold: 0.3 });
+  svg.addEventListener('pointerenter', play);
 }
 
 /** Grows both bars to the "before" length, then cuts the "after" bar down. */
@@ -215,6 +249,66 @@ function initStory(story) {
   update();
 }
 
+const REVEALED = [
+  '.section__title, .section__lead, .system > *, .build-steps > h2',
+  '.prose > :not(ul, ol, :has(> .diagram)), .prose > :is(ul, ol) > li',
+  '.resume-grid h2, .job__dates, .job h3, .job__org, .job h4, .job li',
+  '.credentials > li, .skill-groups > *, .contact > *',
+].join();
+
+/**
+ * Content below the first screen rises into place as it is reached. Items that
+ * arrive together follow one another.
+ */
+function initReveals() {
+  const waiting = [...document.querySelectorAll(REVEALED)].filter(
+    (element) => element.getBoundingClientRect().top >= window.innerHeight,
+  );
+  const settle = (element) => {
+    element.classList.remove('will-show', 'is-shown');
+    element.style.removeProperty('--wait');
+  };
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries
+        .filter((entry) => entry.isIntersecting)
+        .forEach(({ target }, index) => {
+          observer.unobserve(target);
+          const wait = Math.min(index, 6) * 70;
+          target.style.setProperty('--wait', `${wait}ms`);
+          target.classList.add('is-shown');
+          setTimeout(settle, wait + 900, target);
+        });
+    },
+    { rootMargin: '0px 0px -40px' },
+  );
+  waiting.forEach((element) => {
+    element.classList.add('will-show');
+    observer.observe(element);
+  });
+  window.addEventListener('beforeprint', () => waiting.forEach(settle));
+}
+
+/**
+ * Opening a project carries its picture over to the project page, where
+ * _motion.scss gives the diagram the same view-transition name.
+ */
+function initPictureHandover() {
+  const pictures = [...document.querySelectorAll('.projects > article, .system')].map((area) => ({
+    area,
+    picture: area.querySelector('.diagram'),
+  }));
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('a[href]');
+    if (!link || !pictures.length) return;
+    const page = link.getAttribute('href');
+    const chosen = pictures.find(({ area }) => area.contains(link) && !/^(https?:|#)/.test(page));
+    pictures.forEach(({ picture }) => {
+      picture.style.viewTransitionName = picture === chosen?.picture ? 'project-picture' : '';
+    });
+  });
+}
+
 export function initMotion() {
   if (!window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
 
@@ -224,7 +318,12 @@ export function initMotion() {
   });
   document.querySelectorAll('.diagram[data-flow]').forEach(initDiagram);
   document.querySelectorAll('.bars').forEach(initBars);
+  document.addEventListener('flowcharts:ready', () => {
+    document.querySelectorAll('pre.mermaid svg').forEach(initFlowchart);
+  });
   document.querySelectorAll('.story').forEach(initStory);
+  initReveals();
+  initPictureHandover();
   document.querySelectorAll('.timeline').forEach((timeline) => {
     timeline.classList.add('is-waiting');
     whenVisible(timeline, () => timeline.classList.replace('is-waiting', 'is-drawing'), {

@@ -36,6 +36,7 @@ export async function initMermaidFlows() {
   });
 
   await window.mermaid.run({ nodes: [...nodes] });
+  document.dispatchEvent(new Event('flowcharts:ready'));
 }
 
 if (document.readyState === 'loading') {

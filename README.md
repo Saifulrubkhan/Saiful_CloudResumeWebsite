@@ -156,7 +156,7 @@ Pipeline steps:
 3. `aws s3 sync dist/ s3://YOUR_BUCKET --delete`
 4. CloudFront invalidation
 
-Shared header, nav, and footer live in `src/partials/`. Page content lives in `src/pages/`. Styles live in `src/styles/`: colours and fonts in `_tokens.scss`, shared elements in `_base.scss`, header and footer in `_chrome.scss`, then one file each for the homepage, articles and resume. Architecture diagrams are SVG partials (`src/partials/diagram-*.hbs`) that follow light and dark mode. Motion lives in `src/js/motion.js` and `_motion.scss`: each diagram's `data-flow` attribute lists the routes its packets travel, a `.story` block pins one picture while its text scrolls past, and visitors who ask for reduced motion get the still page.
+Shared header, nav, and footer live in `src/partials/`. Page content lives in `src/pages/`. Styles live in `src/styles/`: colours and fonts in `_tokens.scss`, shared elements in `_base.scss`, header and footer in `_chrome.scss`, then one file each for the homepage, articles and resume. Architecture diagrams are SVG partials (`src/partials/diagram-*.hbs`) that follow light and dark mode. Motion lives in `src/js/motion.js` and `_motion.scss`: each diagram's `data-flow` attribute lists the routes its packets travel, a `.story` block pins one picture while its text scrolls past, content on every page rises into place as it is reached, and visitors who ask for reduced motion get the still page.
 
 ### Useful checks
 
