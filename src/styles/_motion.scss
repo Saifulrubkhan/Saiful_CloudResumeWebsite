@@ -118,7 +118,7 @@
     .is-active .story__visual { opacity: 1; transform: none; pointer-events: auto; }
 
     .story__text { display: grid; grid-column: 2; align-content: center; padding-block: 2rem; }
-    @for $scene from 1 through 3 {
+    @for $scene from 1 through 4 {
       > :nth-child(#{$scene}) .story__text { grid-row: $scene; }
     }
     h3 { font-size: clamp(1.6rem, 3vw, 2.25rem); letter-spacing: -0.02em; }
@@ -127,6 +127,7 @@
   .story.is-live .bar__fill { height: 2.4rem; }
   .projects.is-live {
     --backdrop: var(--surface);
+    grid-template-rows: repeat(4, minmax(var(--stage), auto));
     .diagram { padding: clamp(0.75rem, 2vw, 1.75rem); border: 1px solid var(--line); border-radius: 6px; background: var(--paper); }
     .story__text p { margin-top: 0.9rem; font-size: 1.125rem; }
     .project-item__links { margin-top: 0.75rem; }
@@ -159,6 +160,7 @@
     > :first-child .story__text { margin-top: var(--picture); }
     .story__text a { scroll-margin-top: var(--picture); }
   }
+  .projects.is-live { grid-template-rows: repeat(4, auto); }
   .story.is-live .bars { gap: 1rem; }
   .story.is-live .bars > div { width: 100%; }
   .story.is-live .bar__fill { height: 1.6rem; }
