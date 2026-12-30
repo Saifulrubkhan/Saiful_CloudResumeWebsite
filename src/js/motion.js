@@ -309,7 +309,7 @@ function initPictureHandover() {
   const pictures = [...document.querySelectorAll('.projects > article, .system')].map((area) => ({
     area,
     picture: area.querySelector('.diagram'),
-  }));
+  })).filter(({ picture }) => picture);
   document.addEventListener('click', (event) => {
     const link = event.target.closest('a[href]');
     if (!link || !pictures.length) return;

@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/xlsx@0.18.5/ https://cdn.jsdelivr.net/npm/mp4-muxer@5.2.1/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Year Card: your LinkedIn analytics on one card</title>
+<meta name="description" content="Turn your LinkedIn analytics export into clear charts and a picture or video you can post. Free, no sign-in. Your file stays on your device.">
+<meta property="og:title" content="Your LinkedIn year on one card">
+<meta property="og:description" content="Drop in your LinkedIn analytics file. Get charts, a picture and a short video, ready to post.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://khansaiful.com/year-card.html">
+<meta property="og:image" content="https://khansaiful.com/year-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://khansaiful.com/year-card.html">
+<link rel="icon" href="/year-card.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;800&family=Red+Hat+Text:wght@400;600&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#dff1f7);--soft:light-dark(#c3e3ee,#0e3748);--field:light-dark(#fff,#0a2d3b);--hot:#ff2e7e;--hotink:light-dark(#b8064d,#ff7bad);--line:light-dark(#6d94a3,#4f7c8e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;font-weight:800;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.6vw,52px)}h2{font-size:clamp(26px,3vw,36px)}h3{font-size:19px}
+p{margin:0;max-width:65ch}a{color:inherit;text-underline-offset:3px}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+button,.btn{font:600 16px/1.2 "Red Hat Text",system-ui,sans-serif;min-height:44px;padding:10px 18px;border:2px solid var(--ink);border-radius:6px;background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+button.main{background:var(--ink);color:var(--bg)}
+input,textarea,select{font:16px/1.45 "Red Hat Text",system-ui,sans-serif;width:100%;min-height:44px;padding:9px 12px;border:1.5px solid var(--line);border-radius:6px;background:var(--field);color:var(--ink)}
+input[type=file]{padding:6px 8px;font-size:14px}input::file-selector-button{font:600 14px "Red Hat Text",system-ui,sans-serif;border:0;border-radius:4px;padding:7px 10px;margin-right:10px;background:var(--soft);color:var(--ink)}
+::placeholder{color:var(--ink);opacity:.62}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+label,.lab{display:block;font-weight:600;font-size:15px;margin-bottom:5px}
+.note{font-size:14px;line-height:1.45}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="empty">
+<style>
+.make{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"intro card" "set card";grid-template-rows:auto 1fr;gap:28px clamp(22px,4vw,64px)}
+.intro{grid-area:intro;display:grid;gap:18px;align-content:start}.card{grid-area:card}.set{grid-area:set;display:grid;gap:20px;align-content:start}
+.stick{position:sticky;top:16px;display:grid;gap:14px;justify-items:start}
+.stick img,#film{display:block;width:100%;height:auto;max-height:54vh;object-fit:contain;object-position:left top}
+#drop{display:block;border:2.5px dashed var(--ink);border-radius:10px;padding:20px;background:var(--soft);cursor:pointer;margin:0;font-weight:400}
+#drop b{display:block;font:800 21px/1.2 "Red Hat Display",system-ui,sans-serif;margin-bottom:4px}
+#drop.over{background:var(--hot);color:#06222e}
+#drop:focus-within{outline:3px solid var(--hot);outline-offset:2px}
+#file{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}
+#msg{font-weight:600}#msg.bad{color:var(--hotink)}
+.row{display:flex;flex-wrap:wrap;gap:10px}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.chips button{border-width:1.5px;border-color:var(--line);font-size:15px;padding:8px 13px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips button:disabled{opacity:.45;cursor:not-allowed}
+.sw{width:26px;height:26px;border-radius:50%;margin-right:8px;border:1.5px solid var(--line)}
+.empty .set,.empty .card .row,.empty .card .stick>div,.empty #get,.empty #results{display:none}
+.empty .make{grid-template-areas:"intro card"}
+.intro ol{margin:14px 0 0;padding:0;list-style:none;counter-reset:s;display:grid;gap:16px}.intro h2{font-size:24px;margin-top:10px}
+.intro li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr)}.intro li::before{content:counter(s);font:800 34px/1 "Red Hat Display",system-ui,sans-serif;color:var(--hotink);grid-row:span 2}
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 8px}.pick input{padding:4px;height:46px;cursor:pointer}
+@media(max-width:640px){.empty .make{grid-template-areas:"intro" "card"}.make{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "card" "set"}.stick{position:static}.stick img,#film{max-height:none}}
+</style>
+<main>
+<section class="band"><div class="in make">
+  <div class="intro">
+    <h1>Your LinkedIn year on one card</h1>
+    <p>Drop in the analytics file LinkedIn gives you. You get a picture of your year, ready to post.</p>
+    <label id="drop" for="file"><input type="file" id="file" accept=".xlsx,.xls"><b>Choose your LinkedIn file</b>or drop the .xlsx here. It is read on this device and never uploaded.</label>
+    <p id="msg" role="status"></p>
+  </div>
+  <div class="card"><div class="stick">
+    <img id="pic" alt="Preview of your year card" width="1080" height="1350">
+    <canvas id="film" width="1080" height="1350" role="img" aria-label="Video preview of your year" hidden></canvas>
+    <div class="row"><button class="main" id="save">Save picture</button><button id="play">Play video</button><button id="savevid">Save video</button></div>
+    <div><span class="lab" id="lv">Video style</span><div class="row chips" id="videos" role="group" aria-labelledby="lv"></div></div>
+    <div><span class="lab" id="ln">Analytics to add to the video</span><div class="row chips" id="snips" role="group" aria-labelledby="ln"></div><p class="note" id="vlen" style="margin-top:8px"></p></div>
+    <p class="note" id="savemsg" role="status"></p>
+  </div></div>
+  <div class="set">
+    <div><span class="lab" id="lp">Dates</span><div class="row chips" id="periods" role="group" aria-labelledby="lp"></div></div>
+    <div class="two">
+      <div><label for="title">Card title</label><input id="title" maxlength="60"></div>
+      <div><label for="name">Your name</label><input id="name" maxlength="60" placeholder="Name to show on the card" autocomplete="name"></div>
+    </div>
+    <div class="two">
+      <div><label for="photo">Your photo (optional)</label><input type="file" id="photo" accept="image/*"></div>
+      <div><label for="shot">Picture of your top post (optional)</label><input type="file" id="shot" accept="image/*"></div>
+    </div>
+    <div><span class="lab" id="lk">Card style</span><div class="row chips" id="styles" role="group" aria-labelledby="lk"></div></div>
+    <div><span class="lab" id="ls">Numbers on the card (up to four, turn one off to swap)</span><div class="row chips" id="stats" role="group" aria-labelledby="ls"></div></div>
+    <div><span class="lab" id="lc">Colour</span><div class="row chips" id="schemes" role="group" aria-labelledby="lc"></div>
+      <div id="minebox" hidden><div class="pick"><div><label for="mine0">Background</label><input type="color" id="mine0"></div><div><label for="mine1">Text</label><input type="color" id="mine1"></div><div><label for="mine2">Highlight</label><input type="color" id="mine2"></div></div><p class="note" id="minenote" role="status"></p></div></div>
+    <div><span class="lab" id="lh">Shape</span><div class="row chips" id="shapes" role="group" aria-labelledby="lh"></div></div>
+    <div class="two">
+      <div><label for="topic">What was your top post about?</label><input id="topic" maxlength="40" placeholder="A few words, shown with the post"></div>
+      <div id="viewbox" hidden><label for="views">Views on your top post</label><input id="views" type="number" min="1" step="1" inputmode="numeric" placeholder="Your file did not include it"></div>
+      <div id="adbox" hidden><label for="rate">Ad price per 1,000 views ($)</label><input id="rate" type="number" min="1" max="500" step="1" inputmode="decimal"></div>
+    </div>
+    <p class="note" id="adnote" hidden>Ad value shows on the picture only, not in videos. It is a rough estimate: impressions ÷ 1,000 × this price. It is not money earned.</p>
+    <div><label for="post">Post text</label><textarea id="post" rows="11"></textarea></div>
+    <div class="row"><button id="copy">Copy post text</button><button id="reset" hidden>Undo my edits</button><a class="btn" href="https://www.linkedin.com/feed/" target="_blank" rel="noopener">Open LinkedIn</a></div>
+    <p class="note" id="copymsg" role="status"></p>
+  </div>
+</div></section>
+
+<style>
+.get{background:#06222e;color:#dff1f7}.get ol{margin:26px 0 0;padding:0;list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:26px}
+.get li{counter-increment:s;display:grid;gap:6px;align-content:start}.get li::before{content:counter(s);font:800 44px/1 "Red Hat Display",system-ui,sans-serif;color:#ff2e7e}
+:root[data-theme=dark] .get{background:#0e3748}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .get{background:#0e3748}}
+</style>
+<section class="band get" id="get"><div class="in" id="gethome"><div id="steps">
+  <h2>Get your file from LinkedIn</h2>
+  <ol>
+    <li><h3>Open your analytics</h3><p>On a computer, open <a href="https://www.linkedin.com/analytics/creator/content/" target="_blank" rel="noopener">your content analytics</a>, or click “Post impressions” on your LinkedIn home page.</p></li>
+    <li><h3>Choose 365 days</h3><p>Set the date menu to the past 365 days, then show the results.</p></li>
+    <li><h3>Press Export</h3><p>LinkedIn saves an .xlsx file to your computer. Then choose that file on this page.</p></li>
+  </ol></div>
+</div></section>
+
+<style>
+.deep{display:grid;gap:44px}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:36px clamp(24px,4vw,64px)}
+.bars{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.bars li{display:grid;grid-template-columns:var(--n,5.2em) minmax(0,1fr) 5em;gap:10px;align-items:center;font-size:15px;line-height:1.3}
+.bars i{display:block;height:20px;background:var(--ink);min-width:2px}.bars .top i{background:var(--hot)}.bars .top{font-weight:600}.bars span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+#aud .bars{--n:11em}#week{--n:6.4em}
+#cmp{margin:18px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px}#cmp div{border-top:2px solid var(--ink);padding-top:8px}#cmp dt{font-size:15px}#cmp dd{margin:0}#cmp b{display:block;font:800 clamp(26px,3vw,36px)/1.1 "Red Hat Display",system-ui,sans-serif}#cmp .down{color:var(--hotink);font-weight:600}
+table{border-collapse:collapse;width:100%;margin-top:16px;font-size:15px}th,td{text-align:right;padding:9px 0 9px 10px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left;padding-left:0}
+@media(max-width:600px){table{font-size:14px}#aud .bars{--n:8em}}
+</style>
+<section class="band" id="results"><div class="in deep">
+  <div class="cols">
+    <div><h2 id="mh">Month by month</h2><div class="row chips" id="metrics" role="group" aria-label="Number to show by month" style="margin-top:16px"></div><ul class="bars" id="months"></ul></div>
+    <div id="postbox"><h2>Top posts</h2><table><thead><tr><th>Published</th><th>Impressions</th><th>Engagements</th></tr></thead><tbody id="posts"></tbody></table><p class="note" id="postnote" style="margin-top:12px"></p></div>
+  </div>
+  <div class="cols">
+    <div id="cmpbox"><h2 id="ch"></h2><dl id="cmp"></dl></div>
+    <div id="weekbox"><h2 id="wh"></h2><ul class="bars" id="week"></ul><p class="note" style="margin-top:12px">Average impressions per day. This is when people saw your posts, not when you published them.</p></div>
+  </div>
+  <div id="audbox"><h2 id="ah">Your audience</h2><div class="cols" id="aud" style="margin-top:20px"></div></div>
+</div></section>
+</main>
+<footer class="band get" style="padding-block:28px"><div class="in"><p>Year Card is an independent tool. It is not made by, or linked to, LinkedIn. <a href="/year-card-privacy.html">Privacy</a>. Built by <a href="/">Saiful Rub</a>.</p></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id), DAY=864e5;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=new Intl.NumberFormat('en-US'), fmt=n=>nf.format(Math.round(n));
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MONTH=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const D=n=>new Date(n*DAY), ymd=n=>{const d=D(n);return[d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()]};
+const shortDay=n=>n===null?'':`${MON[ymd(n)[1]]} ${ymd(n)[2]}`;
+const dn=(y,m,d)=>Date.UTC(y,m,d)/DAY, say=n=>{const[y,m,d]=ymd(n);return`${MON[m]} ${d}, ${y}`};
+
+/* ---------- reading the LinkedIn file ---------- */
+const num=v=>{if(typeof v==='number')return isFinite(v)?v:null;const s=String(v??'').replace(/[\s,\u00a0\u202f]/g,'');return/^-?\d+(\.\d+)?$/.test(s)?+s:null};
+const parts=v=>{const s=String(v??'').trim();let m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return{iso:[+m[1],+m[2],+m[3]]};
+  m=s.match(/^(\d{4})[\/.](\d{1,2})[\/.](\d{1,2})/);if(m)return{iso:[+m[1],+m[2],+m[3]]};
+  m=s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4}|\d{2})(?=$|[\s,T])/);if(m)return{a:+m[1],b:+m[2],y:+m[3]+(m[3].length===2?2000:0)};
+  const mo=w=>MON.findIndex(q=>q.toLowerCase()===w.slice(0,3).toLowerCase())+1;
+  m=s.match(/^(?:[a-z]+,?\s+)??([a-z]{3,9})\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})/i);if(m&&mo(m[1]))return{iso:[+m[3],mo(m[1]),+m[2]]};
+  m=s.match(/^(\d{1,2})[\s-]+([a-z]{3,9})\.?,?[\s-]+(\d{4})/i);return m&&mo(m[2])?{iso:[+m[3],mo(m[2]),+m[1]]}:null};
+function toDay(v,dmy){
+  if(v instanceof Date)return dn(v.getFullYear(),v.getMonth(),v.getDate());
+  if(typeof v==='number')return v>36000&&v<62000?Math.floor(v)-25569:null;
+  const p=parts(v);if(!p)return null;
+  const[y,m,d]=p.iso||(dmy?[p.y,p.b,p.a]:[p.y,p.a,p.b]);
+  return m>=1&&m<=12&&d>=1&&d<=31?dn(y,m-1,d):null}
+/* day-first or month-first: whichever order makes the daily rows consecutive */
+function dayFirst(cells){const ps=cells.map(parts).filter(p=>p&&!p.iso);if(ps.some(p=>p.a>12))return true;if(ps.some(p=>p.b>12))return false;
+  const gap=f=>{const x=cells.map(c=>toDay(c,f)).filter(n=>n!==null).sort((a,b)=>a-b);return x.length?x.at(-1)-x[0]:0};return gap(true)<gap(false)}
+const isLink=v=>/^(https?:\/\/)?([a-z]+\.)?linkedin\.com\/\S/i.test(String(v??'').trim()),cleanLink=v=>'https://'+String(v).trim().replace(/^https?:\/\//i,'');
+/* every filled cell, even when the sheet states its own size wrongly. A link cell gives its address */
+function rowsOf(ws){let R=0,C=0;for(const k in ws)if(k[0]!=='!'){const a=XLSX.utils.decode_cell(k);R=Math.max(R,a.r);C=Math.max(C,a.c);const t=ws[k].l?.Target;if(t&&isLink(t)&&!isLink(ws[k].v)){ws[k].v=t;ws[k].t='s'}}
+  ws['!ref']=XLSX.utils.encode_range({s:{r:0,c:0},e:{r:R,c:C}});return XLSX.utils.sheet_to_json(ws,{header:1,raw:true,defval:''})}
+
+function readBook(sheets){
+  const out={days:[],followers:null,total:null,reached:null,posts:[],aud:null};let single=false;
+  const isDate=v=>toDay(v,false)!==null||toDay(v,true)!==null;
+  const found={};
+  for(const{name,rows}of sheets){
+    const posts=rows.some(r=>r.some(isLink)), three=rows.filter(r=>isDate(r[0])&&num(r[1])!==null&&num(r[2])!==null).length, two=rows.filter(r=>isDate(r[0])&&num(r[1])!==null&&num(r[2])===null).length;
+    if(posts&&(/top|post/i.test(name)&&!/single/i.test(name)&&rows.filter(r=>r.some(isLink)).length>1||rows.some(r=>r.some((c,i)=>isLink(c)&&isDate(r[i+1])))))found.posts??=rows;
+    else if(posts)single=true;
+    else if(three)found.days??=rows;
+    else if(two)found.fol??=rows;
+    else if(/demograph/i.test(name)||rows.filter(r=>r[0]&&r[1]&&/%|^</.test(String(r[2]??''))).length>2||(rows.length>5&&rows.filter(r=>r[0]&&r[1]&&num(r[1])===null&&num(r[2])!==null).length>4))(found.dem??=[]).push({name,rows});
+    else if(rows.some(r=>num(r[1])!==null))found.disc??=rows;
+  }
+  if(!found.days)throw Error(single||sheets.some(s=>s.rows.some(r=>/post url/i.test(String(r[0]))))?'This file covers a single post. Export from your content analytics page instead, with 365 days selected.':'No daily numbers found in this file. Use the .xlsx that Export gives you on your content analytics page.');
+  const dmy=dayFirst(found.days.map(r=>r[0]));
+  const map=new Map;
+  for(const r of found.days){const d=toDay(r[0],dmy),i=num(r[1]),e=num(r[2]);if(d!==null&&i!==null&&e!==null)map.set(d,{d,i,e,f:0})}
+  if(found.fol){let any=false;
+    for(const r of found.fol){const d=toDay(r[0],dmy),f=num(r[1]);if(d!==null&&f!==null){if(map.has(d)){map.get(d).f=f;any=true}}
+      else if(out.total===null&&typeof r[0]==='string'){const t=num(r[1])??num((r[0].match(/:\s*([\d,.\s]+)$/)||[])[1]);if(t!==null)out.total=t}}
+    out.followers=any}
+  out.days=[...map.values()].sort((a,b)=>a.d-b.d);
+  if(found.disc){const n=found.disc.filter(r=>num(r[1])!==null);const row=n.find(r=>/reach/i.test(String(r[0])))||n[1];if(row)out.reached=num(row[1])}
+  if(found.posts){const by=new Map,head={};let seen=[];
+    for(const r of found.posts){r.forEach((c,i)=>{if(/impress/i.test(String(c)))head[i]='i';else if(/engag/i.test(String(c)))head[i]='e'});
+      r.forEach((c,i)=>{if(!isLink(c))return;if(!seen.includes(i))seen.push(i);
+        /* the date and the number sit in the next few cells, before the second table starts */
+        let d=null,v=null,at=i+2;for(let j=i+1;j<Math.min(r.length,i+4)&&!isLink(r[j]);j++){if(r[j]===''||r[j]==null)continue;const q=d===null?toDay(r[j],dmy):null;if(q!==null&&(typeof r[j]!=='number'||j===i+1))d=q;else if(num(r[j])!==null&&v===null){v=num(r[j]);at=j}}
+        const url=cleanLink(c),kind=head[at]||(seen.indexOf(i)?'i':'e'),p=by.get(url)||{url,d:null,i:null,e:null};p.d??=d;if(v!==null)p[kind]=v;by.set(url,p)})}
+    out.posts=[...by.values()].filter(p=>p.i!==null||p.e!==null)}
+  if(found.dem){const pick=found.dem.find(s=>/content/i.test(s.name))||found.dem[0],g=new Map;
+    for(const r of pick.rows){const k=String(r[0]??'').trim(),v=String(r[1]??'').trim();let p=r[2],n=num(p),t;
+      if(!k||!v||p===''||p==null)continue;
+      if(n!==null){if(n<=1)n*=100;t=n<1?'under 1%':Math.round(n)+'%'}
+      else{const m=String(p).match(/(\d+(?:\.\d+)?)\s*%/);if(!m)continue;n=+m[1];const less=/<|less/i.test(p);t=less?'under '+n+'%':Math.round(n)+'%';if(less)n/=2}
+      if(!g.has(k))g.set(k,[]);g.get(k).push({v,n,t})}
+    if(g.size)out.aud={who:/content/i.test(pick.name)?'Who saw your posts':/audience/i.test(pick.name)?'Who follows you':'Your audience',groups:[...g].map(([k,l])=>({k,l:l.sort((a,b)=>b.n-a.n).slice(0,5)}))}}
+  return out}
+
+let lib;
+const loadLib=()=>window.XLSX?Promise.resolve():lib??=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';s.integrity='sha384-vtjasyidUo0kW94K5MXDXntzOJpQgBKXmE7e2Ga4LG0skTTLeBi97eFAXsqewJjw';s.crossOrigin='anonymous';s.onload=ok;s.onerror=()=>{lib=null;s.remove();no(Error('The spreadsheet reader did not load. Check your connection and choose the file again.'))};document.head.append(s)});
+
+/* ---------- numbers ---------- */
+const S={data:null,mine:['#10203a','#ffffff','#ff8a00'],period:'all',title:null,name:'',topic:'',rate:35,metric:'i',scheme:'Sun',shape:'Portrait',style:'Ring',video:'Story',snips:['posts','cmp','week','aud'],picks:['fol','eng','month','post'],views:'',v:2,post:null};
+function periods(){const d=S.data.days,a=d[0].d,b=d.at(-1).d,l=[{id:'all',t:'Whole file',a,b}],ys=new Set(d.map(x=>ymd(x.d)[0]));
+  if(ys.size>1)for(const y of ys){const n=d.filter(x=>ymd(x.d)[0]===y);if(n.length>=28)l.push({id:'y'+y,t:String(y),a:n[0].d,b:n.at(-1).d})}
+  for(const n of[90,30])if(d.length>n+10)l.push({id:'l'+n,t:`Last ${n} days`,a:b-n+1,b});return l}
+function compute(){
+  const ps=periods(),p=ps.find(x=>x.id===S.period)||ps[0],days=S.data.days.filter(x=>x.d>=p.a&&x.d<=p.b),sum=k=>days.reduce((t,x)=>t+x[k],0);
+  const r={p,days,imp:sum('i'),eng:sum('e'),fol:S.data.followers?sum('f'):null,months:[]};
+  for(const x of days){const[y,m]=ymd(x.d),k=y*12+m;let q=r.months.at(-1);if(!q||q.k!==k)r.months.push(q={k,y,m,i:0,e:0,f:0,n:0});q.i+=x.i;q.e+=x.e;q.f+=x.f;q.n++}
+  r.best=r.months.reduce((a,b)=>b.i>a.i?b:a);r.peak=days.reduce((a,b)=>b.i>a.i?b:a);
+  const inside=S.data.posts.filter(o=>o.d===null||o.d>=p.a&&o.d<=p.b);r.posts=(inside.length||p.id!=='all'?inside:[...S.data.posts]).sort((a,b)=>(b.i??-1)-(a.i??-1)||(b.e??0)-(a.e??0));
+  r.big=r.posts.filter(o=>o.i>=10000).length;const seen=r.posts.some(o=>o.i!==null);r.unit=seen?'views':'engagements';r.top=r.posts.map(o=>({...o,n:seen?o.i:o.e})).filter(o=>o.n!==null);
+  if(!r.top.length&&+S.views>0){r.top=[{url:'',d:null,n:+S.views}];r.unit='views'}
+  const tp=r.top[0],[py,pm,pd]=ymd(r.peak.d),n=days.length,main=ymd(p.b)[0],inY=days.filter(x=>ymd(x.d)[0]===main).length;
+  r.auto=n>=300?(inY/n>=.9?`My ${main} on LinkedIn`:'My year on LinkedIn'):p.id[0]==='y'?`My ${p.t} on LinkedIn`:`My last ${n} days on LinkedIn`;
+  const rate=+S.rate>0?+S.rate:35;
+  r.stats={fol:r.fol===null?null:{c:'New followers',v:fmt(r.fol),l:'new followers'},
+    eng:{c:'Engagements',v:fmt(r.eng),l:'engagements'},
+    month:{c:'Best month',v:MONTH[r.best.m],l:`best month, ${fmt(r.best.i)} views`,hot:1},
+    ad:{c:'Ad value',v:'$'+fmt(r.imp/1000*rate),l:'estimated ad value'},
+    er:r.imp?{c:'Engagement rate',v:(r.eng/r.imp*100).toFixed(1)+'%',l:'engagement rate'}:null,
+    reach:S.data.reached&&p.id==='all'?{c:'People reached',v:fmt(S.data.reached),l:'people reached'}:null,
+    day:{c:'Best day',v:`${MON[pm]} ${pd}`,l:`best day, ${fmt(r.peak.i)} views`},
+    post:tp?{c:'Top post',v:fmt(tp.n),l:S.topic.trim()?`${r.unit} on “${S.topic.trim()}”`:`${r.unit} on my top post`}:null,
+    big:r.big?{c:'Posts over 10,000 views',v:fmt(r.big),l:r.big===1?'post over 10,000 views':'posts over 10,000 views'}:null,
+    total:S.data.total?{c:'Total followers',v:fmt(S.data.total),l:'total followers'}:null};
+  r.picks=S.picks.filter(k=>r.stats[k]);
+  const lines={fol:`${fmt(r.fol||0)} new followers`,eng:`${fmt(r.eng)} engagements`,month:`Best month: ${MONTH[r.best.m]}`,er:`${r.stats.er?.v} engagement rate`,reach:`${r.stats.reach?.v} people reached`,day:`Best day: ${MONTH[pm]} ${pd}`,post:`${r.stats.post?.v} ${r.unit} on my top post${S.topic.trim()?`, about ${S.topic.trim()}`:''}`,total:`${r.stats.total?.v} followers in total`,big:`${r.stats.big?.v} ${r.stats.big?.l}`,ad:`About ${r.stats.ad.v} in estimated ad value`};
+  r.post=`${S.title??r.auto}, in numbers.\n\n${[`${fmt(r.imp)} impressions`,...r.picks.map(k=>lines[k])].join('\n')}\n\nThank you to everyone who read, commented or shared.\n\nWhat was your favourite post?`;
+  return r}
+
+const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+function weekdays(days){const w=DAYS.map(v=>({v,t:0,c:0}));for(const x of days){const q=w[D(x.d).getUTCDay()];q.t+=x.i;q.c++}return[1,2,3,4,5,6,0].map(i=>w[i]).filter(q=>q.c).map(q=>({v:q.v,n:q.t/q.c,t:fmt(q.t/q.c)}))}
+/* the latest n days in the file against the n days before them */
+function compare(){const all=S.data.days,end=all.at(-1).d,n=Math.min(90,Math.floor((end-all[0].d+1)/2));if(n<14)return null;
+  const tot=(a,b)=>all.filter(x=>x.d>=a&&x.d<=b).reduce((t,x)=>({i:t.i+x.i,e:t.e+x.e,f:t.f+x.f}),{i:0,e:0,f:0}),now=tot(end-n+1,end),was=tot(end-2*n+1,end-n);
+  const pct=(a,b)=>b?Math.round((a-b)/b*100):null,chg=c=>c===null?'nothing to compare with':c===0?'no change':`${c>0?'up':'down'} ${fmt(Math.abs(c))}%`;
+  const rows=[['Impressions',fmt(now.i),pct(now.i,was.i)],['Engagements',fmt(now.e),pct(now.e,was.e)]].map(([k,v,c])=>({k,v,t:chg(c),down:c<0}));
+  if(now.i&&was.i){const a=+(now.e/now.i*100).toFixed(1),b=+(was.e/was.i*100).toFixed(1);rows.push({k:'Engagement rate',v:a.toFixed(1)+'%',t:a===b?'no change':`${a>b?'up':'down'} from ${b.toFixed(1)}%`,down:a<b})}
+  if(S.data.followers){const c=pct(now.f,was.f);rows.push({k:'New followers',v:fmt(now.f),t:chg(c),down:c<0})}
+  return{n,rows}}
+
+/* ---------- the card ---------- */
+const SCHEMES={Sun:['#ffd02f','#1b1a3a','#e3175f','#ffffff'],Ice:['#dff1f7','#06222e','#ff2e7e','#06222e'],Night:['#06222e','#dff1f7','#ff5c9a','#06222e'],Coral:['#ff7a66','#2b0820','#fff6e0','#2b0820'],
+  Midnight:['#0c1526','#ffffff','#ff9d2e','#0c1526'],Sky:['#a9d8ff','#0b2447','#d9290b','#ffffff'],Forest:['#0f3d2e','#eef8e2','#ffc94d','#0f3d2e'],Plum:['#3b0f3f','#ffe9f5','#ffb03a','#3b0f3f'],
+  Mint:['#bdf0da','#08352a','#c2185b','#ffffff'],Teal:['#0a5c58','#ffffff','#ffd166','#06302e'],Lilac:['#d9ccff','#221047','#c93a00','#ffffff'],Paper:['#ffffff','#141a26','#1f5eff','#ffffff']};
+/* contrast between two colours, 1 to 21 */
+const lum=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((t,v,i)=>t+v*[.2126,.7152,.0722][i],0);
+const contrast=(a,b)=>{const p=lum(a),q=lum(b);return(Math.max(p,q)+.05)/(Math.min(p,q)+.05)};
+/* the visitor's own three colours. Text on the highlight picks whichever reads best */
+Object.defineProperty(SCHEMES,'Custom',{enumerable:true,get(){const[a,b,h]=S.mine;return[a,b,h,[a,b,'#000000','#ffffff'].sort((p,q)=>contrast(q,h)-contrast(p,h))[0]]}});
+/* the darker colour as ground, the lighter as text, for the screens that look like a display */
+const display=([a,b,h])=>{const[dark,lite]=lum(a)<lum(b)?[a,b]:[b,a];return{dark,lite,hot:contrast(h,dark)>=2.6?h:lite}};
+const SHAPES={Portrait:[1080,1350],Square:[1080,1080]};
+const STYLES=['Ring','Report'],IMG={photo:null,shot:null};
+const cv=document.createElement('canvas');let x=cv.getContext('2d');
+const face=(w,s)=>`${w} ${s}px "Red Hat Display", system-ui, sans-serif`;
+function fit(t,w,s,max,min=20){x.font=face(w,s);while(s>min&&x.measureText(t).width>max)x.font=face(w,--s);
+  if(x.measureText(t).width>max){while(t.length>1&&x.measureText(t+'…').width>max)t=t.slice(0,-1);t=t.trimEnd()+'…'}return[t,s]}
+function wrap(t,s,max){x.font=face(800,s);const out=[''];for(const w of t.split(/\s+/)){const n=(out.at(-1)+' '+w).trim();if(x.measureText(n).width<=max||!out.at(-1))out[out.length-1]=n;else out.push(w)}return out}
+/* round photo, cropped to fill */
+function disc(img,cx,cy,rad,ring){if(rad<=0)return;const k=Math.max(rad*2/img.width,rad*2/img.height),w=img.width*k,h=img.height*k;x.save();x.beginPath();x.arc(cx,cy,rad,0,7);x.fillStyle='#fff';x.fill();x.clip();x.drawImage(img,cx-w/2,cy-rad-(h-rad*2)*.2,w,h);x.restore();x.lineWidth=6;x.strokeStyle=ring;x.beginPath();x.arc(cx,cy,rad,0,7);x.stroke()}
+/* title, name, dates. Returns the baseline of the last line */
+function head(r,W,ink){
+  const M=72,room=W-2*M-(IMG.photo?170:0),title=S.title?.trim()||r.auto;x.fillStyle=ink;x.textAlign='left';
+  let ts=84,ls=wrap(title,ts,room);while((ls.length>1||x.measureText(ls[0]).width>room)&&ts>58)ls=wrap(title,ts-=2,room);
+  if(ls.length>2)ls=[ls[0],ls.slice(1).join(' ')];let y=M+ts*.78;for(const l of ls){const[t]=fit(l,800,ts,room);x.fillText(t,M,y);y+=ts*1.04}
+  y+=34-ts*.42;const sub=[S.name.trim(),`${say(r.p.a)} to ${say(r.p.b)}`].filter(Boolean).join(', ');x.fillText(fit(sub,600,33,room)[0],M,y);
+  if(IMG.photo)disc(IMG.photo,W-M-68,M+68,68,ink);x.textAlign='left';return y}
+const moKey=d=>{const[a,b]=ymd(d);return a*12+b};
+/* one line per day. upto: how many days to draw, count: the number in the middle */
+function ring(r,cx,cy,R1,R2,[bg,ink,hot],upto=r.days.length,count=r.imp){
+  const n=r.days.length,gap=.14,step=(Math.PI*2-gap)/n,max=Math.max(1,r.peak.i),ang=i=>-Math.PI/2+gap/2+step*(i+.5),bk=r.best.k,k=R1/160;
+  x.lineCap='butt';x.lineWidth=Math.min(16*k,step*(R1+14)*.74);
+  r.days.forEach((d,i)=>{const g=Math.min(1,Math.max(0,(upto-i)/8));if(!g)return;const a=ang(i),len=(3+(R2-R1-14)*Math.pow(d.i/max,.42))*g;x.strokeStyle=moKey(d.d)===bk?hot:ink;x.beginPath();x.moveTo(cx+Math.cos(a)*(R1+10),cy+Math.sin(a)*(R1+10));x.lineTo(cx+Math.cos(a)*(R1+10+len),cy+Math.sin(a)*(R1+10+len));x.stroke()});
+  x.fillStyle=ink;x.beginPath();x.arc(cx,cy,R1,0,7);x.fill();
+  x.textAlign='center';let pos=0;
+  for(const m of r.months){const a=ang(pos+(m.n-1)/2),from=pos;pos+=m.n;if(from>=upto||r.months.length>1&&m.n<10)continue;x.font=face(m.k===bk?800:600,26);x.fillStyle=ink;x.fillText(MON[m.m],cx+Math.cos(a)*(R2+24),cy+Math.sin(a)*(R2+24)+9)}
+  x.fillStyle=bg;const[,bs]=fit(fmt(r.imp),800,88*k,R1*1.72);x.font=face(800,bs);x.fillText(fmt(count),cx,cy+bs*.22);x.font=face(600,30*k);x.fillText('impressions',cx,cy+bs*.22+42*k);x.textAlign='left'}
+function cell(r,id,X,Y,w,[,ink,hot],vs=56,ls=28,short){const s={...r.stats[id]};if(short)s.l={month:'best month',day:'best day',post:`${r.unit} on top post`,ad:'est. ad value',big:'posts over 10k'}[id]||s.l;x.textAlign='left';x.fillStyle=ink;const[v]=fit(s.v,800,vs,w);x.fillText(v,X,Y);let lx=X;if(s.hot){x.fillStyle=hot;x.fillRect(X,Y+18,ls*.8,ls*.8);lx+=ls*.8+10;x.fillStyle=ink}x.fillText(fit(s.l,600,ls,w-(lx-X),17)[0],lx,Y+ls+11)}
+function ringCard(r,W,H,c){
+  const sq=H<=W,M=72,y=head(r,W,c[1]),R1=sq?142:160,R2=sq?322:372,cx=sq?W-M-R2+2:W/2,cy=sq?654:y+62+R2,k=r.picks;
+  ring(r,cx,cy,R1,R2,c);
+  if(sq){const top=654-(k.length-1)*76;k.forEach((id,i)=>cell(r,id,M,top+i*152,cx-R2-M-70,c,56,28,true))}
+  else{const base=cy+R2+(k.length>2?108:128),cw=(W-2*M-48)/2;k.forEach((id,i)=>cell(r,id,M+(i%2)*(cw+48),base+(i>>1)*122,k.length===1?W-2*M:cw,c))}}
+/* bars by month, or by day when the dates cover under three months */
+function columns(r,key,X,Y,w,h,[,ink,hot],fs,value){
+  const mo=r.months.length>2,l=mo?r.months.map(m=>({v:m[key],t:MON[m.m]})):r.days.map(d=>({v:d[key],t:''})),max=Math.max(1,...l.map(o=>o.v)),st=w/l.length,top=l.findIndex(o=>o.v===max);
+  l.forEach((o,i)=>{const bh=Math.max(2,o.v/max*h),bx=X+i*st;x.fillStyle=i===top?hot:ink;x.fillRect(bx,Y+h-bh,st*(mo?.76:.8),bh);if(mo){x.fillStyle=ink;x.textAlign='center';x.font=face(i===top?800:600,fs);x.fillText(st<46?o.t[0]:o.t,bx+st*.38,Y+h+fs+8);if(value&&i===top)x.fillText(fmt(o.v),Math.min(X+w-60,Math.max(X+50,bx+st*.38)),Y-12)}});
+  if(!mo){x.fillStyle=ink;x.font=face(600,fs);x.textAlign='left';x.fillText(`${MON[ymd(r.p.a)[1]]} ${ymd(r.p.a)[2]}`,X,Y+h+fs+8);x.textAlign='right';x.fillText(`${MON[ymd(r.p.b)[1]]} ${ymd(r.p.b)[2]}`,X+w,Y+h+fs+8)}x.textAlign='left'}
+function reportCard(r,W,H,c){
+  const sq=H<=W,[bg,ink,hot]=c,M=72,w=W-2*M;let y=head(r,W,ink);
+  const[big,bs]=fit(fmt(r.imp),800,sq?120:150,w*.72);x.fillStyle=ink;y+=bs*.74+(sq?44:62);x.fillText(big,M,y);const bw=x.measureText(big).width;x.font=face(600,36);x.fillText('impressions',M+bw+20,y);
+  y+=sq?68:74;const ch=sq?182:208;columns(r,'i',M,y,w,ch,c,24,true);y+=ch+62;
+  const k=r.picks,cw=(w-24*(k.length-1))/Math.max(1,k.length);
+  if(k.length){x.fillStyle=ink;x.fillRect(M,y,w,4);y+=62;k.forEach((id,i)=>cell(r,id,M+i*(cw+24),y,cw,c,46,24,true));y+=66}
+  const half=(w-48)/2,sub=(t,X,Y)=>{x.fillStyle=ink;x.fillText(fit(t,800,28,half)[0],X,Y)};
+  const minis=[...(S.data.followers?[['f',`${fmt(r.fol)} new followers`]]:[]),['e',`${fmt(r.eng)} engagements`]],mh=sq?Math.max(60,Math.min(130,H-y-150)):104;
+  x.fillStyle=ink;x.fillRect(M,y,w,4);y+=46;
+  minis.forEach(([key,t],i)=>{const X=M+i*(half+48);sub(t,X,y);columns(r,key,X,y+24,minis.length>1?half:w,mh,c,18)});y+=24+mh+54;
+  if(sq||H-y<150)return;
+  x.fillStyle=ink;x.fillRect(M,y,w,4);y+=44;const base=y,g=S.data.aud?.groups.find(o=>/job|title/i.test(o.k))||S.data.aud?.groups[0];
+  if(r.top.length){sub(S.topic.trim()?`Top post: ${S.topic.trim()}`:'Top posts',M,base);const pic=IMG.shot,px=pic?150:0;
+    if(pic){const h=Math.min(H-base-54,150),q=Math.max(130/pic.width,h/pic.height);x.save();x.beginPath();x.rect(M,base+20,130,h);x.clip();x.drawImage(pic,M+(130-pic.width*q)/2,base+20,pic.width*q,pic.height*q);x.restore()}
+    r.top.slice(0,3).forEach((o,i)=>{const Y=base+46+i*46;x.fillStyle=ink;const v=`${fmt(o.n)} ${r.unit}`;x.font=face(800,27);x.fillText(v,M+px,Y);const vw=x.measureText(v).width+12;x.fillText(fit(shortDay(o.d),600,24,half-px-vw,16)[0],M+px+vw,Y)})}
+  if(g){const X=M+half+48,l=g.l.slice(0,3),mx=Math.max(...l.map(o=>o.n),1e-9);sub(`${{'Who saw your posts':'Who saw my posts','Who follows you':'Who follows me'}[S.data.aud.who]||'My audience'}: ${g.k.toLowerCase()}`,X,base);
+    l.forEach((o,i)=>{const Y=base+46+i*46;x.fillStyle=ink;x.fillText(fit(o.v,600,24,half-110)[0],X,Y);x.textAlign='right';x.font=face(800,24);x.fillText(o.t,X+half,Y);x.textAlign='left';x.fillStyle=i?ink:hot;x.fillRect(X,Y+9,half*o.n/mx,6)})}
+}
+function paint(r,W,H){const c=SCHEMES[S.scheme];x.fillStyle=c[0];x.fillRect(0,0,W,H);x.textBaseline='alphabetic';(S.style==='Report'?reportCard:ringCard)(r,W,H,c)}
+/* before a file is added: the ring with every day the same, so it cannot be read as data */
+function blank(){const[W,H]=SHAPES.Portrait,[bg,ink]=SCHEMES[S.scheme],cx=W/2,cy=H/2+40,R1=190;cv.width=W;cv.height=H;x.fillStyle=bg;x.fillRect(0,0,W,H);x.textBaseline='alphabetic';x.fillStyle=ink;x.textAlign='left';x.font=face(800,76);x.fillText('Your card appears here',72,140);
+  x.strokeStyle=ink;x.lineWidth=2.4;const n=365,gap=.14,st=(Math.PI*2-gap)/n;for(let i=0;i<n;i++){const a=-Math.PI/2+gap/2+st*(i+.5);x.beginPath();x.moveTo(cx+Math.cos(a)*(R1+12),cy+Math.sin(a)*(R1+12));x.lineTo(cx+Math.cos(a)*(R1+100),cy+Math.sin(a)*(R1+100));x.stroke()}
+  x.beginPath();x.arc(cx,cy,R1,0,7);x.fill();x.textAlign='center';x.font=face(600,28);MON.forEach((m,i)=>{const a=-Math.PI/2+gap/2+(Math.PI*2-gap)*(i+.5)/12;x.fillText(m,cx+Math.cos(a)*(R1+150),cy+Math.sin(a)*(R1+150)+10)});
+  x.fillStyle=bg;x.font=face(800,72);x.fillText('Your year',cx,cy+24);x.textAlign='left'}
+function draw(r){[cv.width,cv.height]=SHAPES[S.shape];paint(r,cv.width,cv.height)}
+
+/* ---------- the video ---------- */
+const FPS=30,WIPE=.45,clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),out3=t=>1-(1-clamp(t))**3,inout=t=>{t=clamp(t);return t<.5?4*t**3:1-(-2*t+2)**3/2};
+const mono=(w,s)=>`${w} ${s}px "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace`;
+/* every video ends on the full card */
+/* the analytics from the page, as scenes. Kept in page order */
+const SNIPS={
+  months:{c:'By month',on:r=>r.months.length>2,make:r=>({title:`${MONTH[r.best.m]} brought the most impressions`,rows:r.months.map(m=>({a:MON[m.m],n:m.i,b:fmt(m.i),top:m===r.best}))})},
+  posts:{c:'Top posts',on:r=>views(r).length>0,make:r=>({title:'My top posts',note:`${r.unit==='views'?'Views':'Engagements'}, by the date I posted`,rows:views(r).map((o,i)=>({a:!i&&S.topic.trim()&&views(r).length<2?S.topic.trim():shortDay(o.d)||`Number ${i+1}`,n:o.n,b:fmt(o.n),top:!i}))})},
+  cmp:{c:'Last 90 days',on:()=>!!compare(),make:()=>{const q=compare();return{title:`Last ${q.n} days against the ${q.n} before`,grid:q.rows}}},
+  week:{c:'Days of the week',on:r=>r.days.length>=14,make:r=>{const l=weekdays(r.days),b=l.reduce((a,o)=>o.n>a.n?o:a);return{title:`${b.v} is my busiest day`,note:'Average impressions per day',rows:l.map(o=>({a:o.v,n:o.n,b:o.t,top:o===b}))}}},
+  aud:{c:'Audience',on:()=>!!S.data.aud,make:()=>{const g=S.data.aud,job=g.groups.find(o=>/job|title/i.test(o.k))||g.groups[0];return{title:{'Who saw your posts':'Who saw my posts','Who follows you':'Who follows me'}[g.who]||'My audience',note:job.k,stack:true,rows:job.l.map((o,i)=>({a:o.v,n:o.n,b:o.t,top:!i}))}}}};
+function snipScene(k,o,dark){const[bg,ink,hot]=SCHEMES[S.scheme];if(contrast(ink,hot)<2.4)dark=false;const g=dark?ink:bg,t=dark?bg:ink;
+  return{d:o.rows?.length>7?3.4:3,snip:k,f(u,W,H){
+    x.fillStyle=g;x.fillRect(0,0,W,H);x.textBaseline='alphabetic';x.textAlign='left';const M=80,w=W-2*M,sq=H<=W;
+    let ts=sq?72:88,ls=wrap(o.title,ts,w);while(ls.length>2&&ts>50)ls=wrap(o.title,ts-=2,w);let y=sq?120:170;
+    ls.forEach((l,i)=>{const e=out3((u-.1-i*.08)/.5);x.save();x.beginPath();x.rect(0,y-ts,W,ts*1.3);x.clip();x.fillStyle=t;x.fillText(fit(l,800,ts,w)[0],M,y+(1-e)*ts*1.3);x.restore();y+=ts*1.08});
+    if(o.note){x.globalAlpha=out3((u-.3)/.4);x.fillStyle=t;x.font=face(600,34);x.fillText(o.note,M,y-ts*.4+18);x.globalAlpha=1;y+=30}
+    const top=y+(sq?0:30),room=H-top-(sq?64:110);
+    if(o.grid){const n=Math.ceil(o.grid.length/2),gh=Math.min(room/n,sq?300:380),cw=(w-50)/2;o.grid.forEach((q,i)=>{const X=M+(i%2)*(cw+50),Y=top+(i>>1)*gh+Math.max(0,room-gh*n)/2,e=out3((u-.35-i*.14)/.6);x.fillStyle=t;x.fillRect(X,Y,cw*e,5);if(e<=0)return;x.globalAlpha=e;x.fillText(fit(q.k,600,36,cw)[0],X,Y+58);const[,fs]=fit(q.v,800,sq?92:112,cw);x.font=face(800,fs);x.fillText(counting(q.v,out3((u-.35-i*.14)/1)),X,Y+66+fs);x.font=face(800,38);const flat=q.down||/^no/.test(q.t),tw=Math.min(cw,x.measureText(q.t).width+(flat?0:36));if(!flat){x.fillStyle=hot;x.fillRect(X,Y+66+fs+26,tw,62)}x.fillStyle=flat?t:SCHEMES[S.scheme][3];x.fillText(fit(q.t,800,38,cw-(flat?0:36),20)[0],X+(flat?0:18),Y+66+fs+70);x.globalAlpha=1});return}
+    const n=o.rows.length,rh=Math.min(room/n,o.stack?170:130),mx=Math.max(...o.rows.map(q=>q.n),1e-9),fs=Math.min(o.stack?rh*.3:rh*.42,46),off=Math.max(0,room-rh*n)/(sq?2:3);
+    x.font=face(800,fs);const lw=Math.max(...o.rows.map(q=>x.measureText(q.a).width))+28,vw=Math.max(...o.rows.map(q=>x.measureText(q.b).width))+24;
+    o.rows.forEach((q,i)=>{const e=out3((u-.35-i*(1/n))/.7),Y=top+off+i*rh;if(e<=0)return;x.globalAlpha=Math.min(1,e*2);x.fillStyle=t;
+      if(o.stack){const[a]=fit(q.a,q.top?800:600,fs,w-vw);x.fillText(a,M,Y+fs);x.textAlign='right';x.font=face(800,fs);x.fillText(q.b,W-M,Y+fs);x.textAlign='left';x.fillStyle=q.top?hot:t;x.fillRect(M,Y+fs+rh*.1,Math.max(4,w*q.n/mx*e),rh*.3)}
+      else{x.font=face(q.top?800:600,fs);x.fillText(q.a,M,Y+rh*.5+fs*.34);x.textAlign='right';x.fillText(counting(q.b,e),W-M,Y+rh*.5+fs*.34);x.textAlign='left';x.fillStyle=q.top?hot:t;x.fillRect(M+lw,Y+rh*.16,Math.max(4,(w-lw-vw)*q.n/mx*e),rh*.68)}
+      x.globalAlpha=1})}}}
+function pack(list,r){const add=Object.keys(SNIPS).filter(k=>S.snips.includes(k)&&SNIPS[k].on(r)&&!(k==='posts'&&S.video==='Countdown'&&FILMS.Countdown.ok(r)));add.forEach((k,i)=>list.push(snipScene(k,SNIPS[k].make(r),(add.length-i)%2===1)));list.push({d:3.2,f(u,W,H){paint(r,W,H)}});let t=0;for(const s of list){s.at=t;t+=s.d}return{list,len:t}}
+const counting=(v,p)=>/^\D*[\d,]+$/.test(v)?v.replace(/[\d,]+/,q=>fmt(+q.replace(/,/g,'')*p)):v;
+const views=r=>r.top.slice(0,5);
+const FILMS={
+  Story:{ok:()=>true},
+  Months:{ok:r=>r.months.length>2,make(r,{c,fill,rise}){const[bg,ink,hot,on]=c,l=r.months,max=Math.max(1,r.best.i),each=Math.min(.5,5/l.length),d=each*l.length+1.5;
+    return[{d,f(u,W,H){fill(bg,W,H);const M=72,w=W-2*M,sq=H<=W,top=sq?400:520,base=H-(sq?100:130),h=base-top,st=w/l.length;let sum=0,cur=0;
+      rise(S.title?.trim()||r.auto,800,64,M,sq?110:140,w,u+.2,ink);
+      l.forEach((m,i)=>{const p=out3((u-.3-i*each)/(each*1.5));if(p>0){sum+=m.i*p;cur=i}const bh=Math.max(p>0?4:0,m.i/max*h*p),X=M+i*st;x.fillStyle=m===r.best&&p>.6?hot:ink;x.fillRect(X,base-bh,st*.8,bh);x.fillStyle=ink;x.globalAlpha=p>0?1:.35;x.textAlign='center';x.font=face(m===r.best&&p>.6?800:600,sq?24:28);x.fillText(MON[m.m],X+st*.4,base+44);x.globalAlpha=1;x.textAlign='left'});
+      const all=u>.3+each*(l.length+1),[,fs]=fit(fmt(r.imp),800,sq?150:180,w);x.font=face(800,fs);x.fillStyle=ink;x.fillText(fmt(all?r.imp:sum),M,(sq?110:140)+fs*.95);x.font=face(600,42);x.fillText(all?'impressions':`impressions by ${MONTH[l[cur].m]}`,M,(sq?110:140)+fs*.95+62)}},
+    {d:2.1,f(u,W,H){fill(hot,W,H);const M=90,w=W-2*M;rise('My best month',600,60,M,H/2-150,w,u-.1,on);rise(MONTH[r.best.m],800,210,M,H/2+60,w,u-.2,on);rise(`${fmt(r.best.i)} views`,600,60,M,H/2+160,w,u-.35,on)}}]}},
+  Terminal:{ok:()=>true,make(r,{c}){const{dark,lite,hot}=display(c),iso=n=>{const[y,m,d]=ymd(n);return`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`};
+    const L=[];let t=.4;const cmd=v=>{L.push({k:'cmd',v,t});t+=v.length/32+.3},out=(o,g=.13)=>{L.push({...o,t});t+=g},gap=()=>L.push({k:'gap',t});
+    cmd(`stats --from ${iso(r.p.a)} --to ${iso(r.p.b)}`);out({k:'kv',a:'impressions',b:fmt(r.imp)});for(const id of r.picks){const s=r.stats[id];out({k:'kv',a:{month:'best month',day:'best day',post:`top post ${r.unit}`}[id]||s.l,b:s.v})}t+=.3;gap();
+    if(r.months.length>2){cmd('stats --by-month');for(const m of r.months)out({k:'bar',a:`${MON[m.m]}`,n:m.i/Math.max(1,r.best.i),b:fmt(m.i),top:m===r.best},.12);t+=.3;gap()}
+    const tp=r.top[0];if(tp){cmd('stats --top-post');out({k:'kv',a:S.topic.trim()||(tp.d===null?'top post':`posted ${say(tp.d)}`),b:`${fmt(tp.n)} ${r.unit}`});t+=.3;gap()}
+    cmd('echo "Thank you for reading"');out({k:'txt',v:'Thank you for reading'});
+    const rows=L.reduce((n,o)=>n+(o.k==='gap'?.5:1),0);
+    return[{d:t+1.3,f(u,W,H){x.fillStyle=dark;x.fillRect(0,0,W,H);x.textBaseline='alphabetic';const M=64,bar=86,lh=Math.min(58,(H-bar-90)/rows),fs=Math.min(lh*.66,34),cw=fs*.6,R=W-M;
+      x.fillStyle=lite;x.fillRect(0,0,W,bar);x.fillStyle=dark;x.textAlign='left';x.font=mono(700,28);x.fillText(S.name.trim()||'year card',M,54);x.textAlign='right';x.fillText(String(ymd(r.p.b)[0]),R,54);x.textAlign='left';
+      let y=bar+36+fs;const shown=L.filter(o=>u>=o.t),lastCmd=shown.findLast(o=>o.k==='cmd');
+      for(const o of L){if(u<o.t)break;const e=u-o.t;if(o.k==='gap'){y+=lh*.5;continue}
+        if(o.k==='cmd'){const n=Math.min(o.v.length,Math.floor(e*32));x.font=mono(700,fs);x.fillStyle=hot;x.fillText('$',M,y);x.fillStyle=lite;const v=o.v.slice(0,n);x.fillText(v,M+cw*2,y);if(o===shown.at(-1)&&(n<o.v.length||e%.8<.5))x.fillRect(M+cw*2+x.measureText(v).width+4,y-fs*.8,cw,fs)}
+        else if(o.k==='txt'){x.font=mono(500,fs);x.fillStyle=lite;x.fillText(o.v,M,y)}
+        else if(o.k==='kv'){x.font=mono(700,fs);const bw=x.measureText(o.b).width;x.fillStyle=lite;x.fillText(o.b,R-bw,y);x.font=mono(500,fs);let a=o.a;while(a.length>1&&x.measureText(a).width>R-M-bw-cw*3)a=a.slice(0,-1);x.fillText(a,M,y);const aw=x.measureText(a).width;x.globalAlpha=.35;for(let X=M+aw+cw;X<R-bw-cw;X+=cw*1.5)x.fillRect(X,y-4,4,4);x.globalAlpha=1}
+        else{x.font=mono(500,fs);x.fillStyle=lite;x.fillText(o.a,M,y);const X=M+cw*5,mw=R-X-cw*9;x.fillStyle=o.top?hot:lite;x.fillRect(X,y-fs*.74,Math.max(3,mw*o.n*out3(e/.5)),fs*.84);x.fillStyle=lite;x.textAlign='right';x.font=mono(o.top?700:500,fs);x.fillText(o.b,R,y);x.textAlign='left'}
+        y+=lh}}}]}},
+  Numbers:{ok:()=>true,make(r,{c,fill,rise}){const[bg,ink,hot,on]=c,looks=[[ink,bg],[hot,on],[bg,ink]],all=[{v:fmt(r.imp),l:'impressions'},...r.picks.map(id=>({v:(id==='fol'&&r.fol>0?'+':'')+r.stats[id].v,l:r.stats[id].l}))];
+    return[{d:1.5,f(u,W,H){fill(bg,W,H);const M=80,w=W-2*M;x.font=face(800,150);wrap(S.title?.trim()||r.auto,150,w).slice(0,4).forEach((q,i)=>rise(q,800,150,M,H/2-120+i*150,w,u-i*.08,ink));if(IMG.photo)disc(IMG.photo,M+80,150,80*out3(u/.4),ink)}},
+      ...all.map((o,i)=>({d:1.35,up:true,f(u,W,H){const[g,t]=looks[i%3];fill(g,W,H);const M=80,w=W-2*M,[,fs]=fit(o.v,800,420,w,60);x.font=face(800,fs);x.fillStyle=t;x.fillText(counting(o.v,out3((u-.1)/.7)),M,H/2+fs*.3);rise(o.l,600,64,M,H/2+fs*.46+66,w,u-.3,t)}}))]}},
+  Countdown:{ok:r=>views(r).length>2,make(r,{c,fill,rise}){const[bg,ink,hot,on]=c,l=views(r),n=l.length,mx=l[0].n;
+    return[{d:1.7,f(u,W,H){fill(ink,W,H);const M=80,w=W-2*M;rise('My top',800,190,M,H/2-130,w,u-.05,bg);rise(`${n} posts`,800,190,M,H/2+60,w,u-.15,bg);rise(`${say(r.p.a)} to ${say(r.p.b)}`,600,40,M,H/2+150,w,u-.35,bg);}},
+      ...l.map((o,i)=>({o,k:i+1})).reverse().map(({o,k})=>{const one=k===1,g=one?hot:bg,t=one?on:ink;return{d:one?2.7:1.4,up:true,f(u,W,H){fill(g,W,H);const M=80,w=W-2*M,e=out3((u-.05)/.6),pic=one&&IMG.shot;
+        if(pic){const bh=H-560,q=Math.min((w-190)/pic.width,bh/pic.height),pw=pic.width*q,ph=pic.height*q;x.save();x.translate(W-M-pw/2,110+bh/2+(1-e)*H*.7);x.rotate(.03);x.fillStyle=t;x.fillRect(-pw/2+14,-ph/2+14,pw,ph);x.drawImage(pic,-pw/2,-ph/2,pw,ph);x.restore();x.fillStyle=t;x.font=face(800,240);x.fillText('1',M,300)}
+        else{x.fillStyle=t;x.textAlign='right';x.font=face(800,H*.62);x.fillText(String(k),W-M+30,H*.53+(1-e)*160);x.textAlign='left'}
+        const[,fs]=fit(`${fmt(o.n)} ${r.unit}`,800,130,w);x.font=face(800,fs);x.fillStyle=t;x.fillText(`${fmt(o.n*out3(u/.7))} ${r.unit}`,M,H-230);rise(one&&S.topic.trim()?S.topic.trim():o.d===null?'':`Posted ${say(o.d)}`,600,46,M,H-160,w,u-.2,t);x.fillStyle=t;x.fillRect(M,H-110,w*o.n/mx*e,26)}}})]}}};
+/* ad value stays out of every video, the last card included */
+/* four more videos */
+const allNumbers=r=>[{id:'imp',v:fmt(r.imp),l:'impressions'},...r.picks.map(id=>({id,v:r.stats[id].v,l:{month:'best month',day:'best day',post:`top post ${r.unit}`}[id]||r.stats[id].l}))];
+const tick=(X,Y,R,p,col)=>{const a=[X-R*.42,Y+R*.02],b=[X-R*.1,Y+R*.34],d=[X+R*.46,Y-R*.34];x.strokeStyle=col;x.lineWidth=R*.2;x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(...a);const q=Math.min(1,p*2.4),z=clamp(p*2.4-1);x.lineTo(a[0]+(b[0]-a[0])*q,a[1]+(b[1]-a[1])*q);if(z>0)x.lineTo(b[0]+(d[0]-b[0])*z,b[1]+(d[1]-b[1])*z);x.stroke();x.lineCap='butt';x.lineJoin='miter'};
+Object.assign(FILMS,{
+  /* every day is a square, filled in order. Darker means more views */
+  Calendar:{ok:r=>r.days.length>=14,make(r,{c,fill,rise}){const[bg,ink,hot,on]=c,l=r.months,n=r.days.length,max=Math.max(1,r.peak.i),[,pm,pd]=ymd(r.peak.d),run=Math.min(4.2,1.2+n/90);
+    return[{d:run+1.4,f(u,W,H){fill(bg,W,H);const M=72,w=W-2*M,sq=H<=W,cols=Math.min(4,l.length),rows=Math.ceil(l.length/cols),top=sq?300:380,gx=sq?36:44,bw=(w-gx*(cols-1))/cols,bh=(H-top-(sq?50:70))/rows,cs=Math.min(bw/7,(bh-58)/6),k=inout((u-.3)/run)*n;
+      rise('My year, day by day',800,sq?60:72,M,sq?104:130,w,u+.1,ink);let sum=0;for(let i=0;i<Math.min(n,Math.floor(k));i++)sum+=r.days[i].i;const fs=sq?110:130;x.font=face(800,fs);x.fillStyle=ink;const t=fmt(k>=n?r.imp:sum);x.fillText(t,M,(sq?104:130)+fs+14);const tw=x.measureText(t).width;x.font=face(600,36);x.fillText('impressions',M+tw+18,(sq?104:130)+fs+14);
+      const at=new Map(l.map((m,i)=>[m.k,i]));l.forEach((m,i)=>{x.fillStyle=ink;x.font=face(m===r.best&&k>=n?800:600,28);x.fillText(MON[m.m],M+(i%cols)*(bw+gx),top+Math.floor(i/cols)*bh+26)});
+      r.days.forEach((d,i)=>{const[Y0,Mo,Da]=ymd(d.d),b=at.get(Y0*12+Mo),wd=(D(d.d).getUTCDay()+6)%7,first=(D(dn(Y0,Mo,1)).getUTCDay()+6)%7,X=M+(b%cols)*(bw+gx)+wd*cs,Y=top+Math.floor(b/cols)*bh+42+Math.floor((Da-1+first)/7)*cs,g=cs*.86,e=clamp((k-i)/6);x.fillStyle=ink;x.globalAlpha=.1;x.fillRect(X,Y,g,g);if(e>0){const z=g*(.4+.6*out3(e));x.globalAlpha=.16+.84*Math.pow(d.i/max,.5);if(d===r.peak){x.globalAlpha=1;x.fillStyle=hot}x.fillRect(X+(g-z)/2,Y+(g-z)/2,z,z)}x.globalAlpha=1})}},
+    {d:2.1,f(u,W,H){fill(hot,W,H);const M=90,w=W-2*M;rise('My best day',600,60,M,H/2-150,w,u-.1,on);rise(`${MONTH[pm]} ${pd}`,800,200,M,H/2+50,w,u-.2,on);rise(`${fmt(r.peak.i)} views`,600,60,M,H/2+150,w,u-.35,on)}}]}},
+  /* the running total climbs across the year */
+  Climb:{ok:r=>r.days.length>=14&&r.imp>0,make(r,{c,fill,rise}){const[bg,ink,hot,on]=c,n=r.days.length;let t=0;const cum=[0,...r.days.map(d=>t+=d.i)],raw=r.imp/4,mag=10**Math.floor(Math.log10(Math.max(1,raw))),step=[1,2,2.5,5,10].map(q=>q*mag).find(q=>q>=raw)||raw,big=v=>v>=1e6?+(v/1e6).toFixed(1)+'M':v>=1000?+(v/1000).toFixed(1)+'k':fmt(v);
+    return[{d:5.4,f(u,W,H){fill(bg,W,H);const M=72,w=W-2*M,sq=H<=W,top=sq?380:480,base=H-(sq?110:140),h=base-top,k=inout((u-.3)/4)*n,i=Math.min(n,Math.floor(k)),fr=Math.min(1,k-i),val=i>=n?r.imp:cum[i]+(cum[i+1]-cum[i])*fr,px=q=>M+q/n*(w-30),py=v=>base-v/r.imp*h;
+      rise(S.title?.trim()||r.auto,800,64,M,sq?104:130,w,u+.1,ink);const[,fs]=fit(fmt(r.imp),800,sq?150:180,w);x.font=face(800,fs);x.fillStyle=ink;x.fillText(fmt(val),M,(sq?104:130)+fs*.95);x.font=face(600,42);x.fillText(i>=n?'impressions':`impressions by ${shortDay(r.days[Math.min(n-1,i)].d)}`,M,(sq?104:130)+fs*1.08+48);
+      for(let v=step;v<r.imp*.99;v+=step){const on2=val>=v;x.globalAlpha=on2?.55:.18;x.fillStyle=ink;x.fillRect(M,py(v),w,2);x.globalAlpha=on2?1:.45;x.font=face(on2?800:600,28);x.fillText(big(v),M,py(v)-10)}x.globalAlpha=1;
+      x.beginPath();x.moveTo(px(0),base);for(let q=0;q<=i;q++)x.lineTo(px(q),py(cum[q]));if(i<n)x.lineTo(px(k),py(val));x.lineTo(px(Math.min(k,n)),base);x.closePath();x.globalAlpha=.16;x.fillStyle=ink;x.fill();x.globalAlpha=1;
+      x.beginPath();for(let q=0;q<=i;q++)q?x.lineTo(px(q),py(cum[q])):x.moveTo(px(0),base);if(i<n)x.lineTo(px(k),py(val));x.strokeStyle=ink;x.lineWidth=11;x.lineJoin='round';x.lineCap='round';x.stroke();x.lineJoin='miter';x.lineCap='butt';
+      x.fillStyle=hot;x.beginPath();x.arc(px(Math.min(k,n)),py(val),20+(i>=n?8*Math.abs(Math.sin((u-4.3)*4)):0),0,7);x.fill();x.fillStyle=ink;x.fillRect(M,base,w,3);let pos=0;const lab=Math.ceil(r.months.length*70/w);r.months.forEach((m,j)=>{if(m.n>9&&j%lab===0){x.font=face(600,26);x.fillText(MON[m.m],px(pos),base+42)}pos+=m.n})}},
+    ...(r.fol>0?[{d:1.9,up:true,f(u,W,H){fill(hot,W,H);const M=90,w=W-2*M;const[,fs]=fit('+'+fmt(r.fol),800,300,w);x.font=face(800,fs);x.fillStyle=on;x.fillText('+'+fmt(r.fol*out3((u-.1)/.9)),M,H/2+fs*.2);rise('new followers',600,64,M,H/2+fs*.42+70,w,u-.3,on)}}]:[])]}},
+  /* each number is a stage that runs, then passes */
+  Pipeline:{ok:()=>true,make(r,{c}){const{dark,lite,hot}=display(c),l=allNumbers(r),each=.95,name={imp:'Reach',eng:'Engage',fol:'Grow',month:'Peak',post:'Top post',er:'Engage rate',reach:'People',day:'Best day',big:'Big posts',total:'Audience'},end=.5+l.length*each;
+    return[{d:end+1.6,f(u,W,H){x.fillStyle=dark;x.fillRect(0,0,W,H);x.textBaseline='alphabetic';x.textAlign='left';const M=80,w=W-2*M,sq=H<=W,top=sq?230:300,foot=sq?130:170,rh=(H-top-foot)/l.length,R=Math.min(46,rh*.27),cx=M+R,done=u>=end;
+      x.fillStyle=lite;x.font=mono(700,sq?40:46);x.fillText(`linkedin-${ymd(r.p.b)[0]}`,M,sq?100:130);x.font=mono(500,30);x.fillText(done?'All stages passed':`Running stage ${Math.min(l.length,Math.max(1,Math.floor((u-.5)/each)+1))} of ${l.length}`,M,sq?150:184);
+      l.forEach((o,i)=>{const cy=top+rh*(i+.5),e=(u-.5-i*each)/each,ok=clamp((e-.72)/.28);if(i<l.length-1){const X=cx-4,y1=cy+R+8,y2=cy+rh-R-8;x.fillStyle=lite;x.globalAlpha=.2;x.fillRect(X,y1,8,y2-y1);x.globalAlpha=1;x.fillStyle=hot;x.fillRect(X,y1,8,(y2-y1)*clamp((e-.8)/.3))}
+        x.lineWidth=7;x.strokeStyle=lite;x.globalAlpha=e<0?.3:.35;x.beginPath();x.arc(cx,cy,R,0,7);x.stroke();x.globalAlpha=1;
+        if(e>=0&&ok<=0){x.strokeStyle=hot;x.beginPath();x.arc(cx,cy,R,u*7,u*7+1.7);x.stroke()}
+        if(ok>0){x.fillStyle=hot;x.beginPath();x.arc(cx,cy,R*(.7+.3*out3(ok))+3,0,7);x.fill();tick(cx,cy,R,ok,contrast(dark,hot)>contrast(lite,hot)?dark:lite)}
+        x.globalAlpha=e<0?.35:1;x.fillStyle=lite;const tx=cx+R+36,right=W-M,[,vs]=fit(o.v,800,Math.min(88,rh*.52),w*.52);if(e>=0){x.font=face(800,vs);x.textAlign='right';x.fillText(counting(o.v,out3(e/.75)),right,cy+vs*.35);x.textAlign='left'}
+        const lw=w*.48-R*2-50;x.fillText(fit(name[o.id]||o.l,800,42,lw)[0],tx,cy-2);x.fillText(fit(o.l,600,27,lw,17)[0],tx,cy+36);x.globalAlpha=1});
+      const f=out3((u-end)/.5);if(f>0){const by=H-foot+(sq?20:30),bh=sq?70:84;x.fillStyle=lite;x.globalAlpha=.2;x.fillRect(M,by,w,bh);x.globalAlpha=1;x.fillStyle=hot;x.fillRect(M,by,w*f,bh);if(f>.6){x.fillStyle=contrast(dark,hot)>contrast(lite,hot)?dark:lite;x.fillText(fit(S.name.trim()?`Shipped by ${S.name.trim()}`:`Shipped my ${ymd(r.p.b)[0]}`,800,38,w-60)[0],M+30,by+bh/2+13)}}}}]}},
+  /* a station board: letters flip until they land */
+  Flip:{ok:()=>true,make(r,{c}){const{dark,lite,hot}=display(c),l=allNumbers(r).map(o=>({...o,v:o.v.toUpperCase()})),len=Math.max(8,...l.map(o=>o.v.length)),abc='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789',end=.4+(l.length-1)*.5+len*.09+.8;
+    return[{d:end+1.5,f(u,W,H){x.fillStyle=dark;x.fillRect(0,0,W,H);x.textBaseline='alphabetic';const M=72,w=W-2*M,sq=H<=W,top=sq?170:220,rh=(H-top-(sq?40:70))/l.length,gap=10,cw=(w-gap*(len-1))/len,ch=Math.min(cw*1.5,rh-66),fs=Math.min(ch*.74,cw*1.25);
+      x.textAlign='left';x.fillStyle=lite;x.fillText(fit(S.title?.trim()||r.auto,800,sq?56:68,w)[0],M,sq?100:130);
+      l.forEach((o,i)=>{const y=top+i*rh,txt=o.v.padEnd(len),t0=.4+i*.5;x.textAlign='left';x.fillStyle=lite;x.font=face(600,32);x.fillText(o.l,M,y+30);
+        for(let j=0;j<len;j++){const X=M+j*(cw+gap),Y=y+46,stop=t0+j*.09+.55,going=u>=t0&&u<stop&&txt[j]!==' ',step=Math.floor(u*20),ph=u*20%1,chr=u<t0?'':going?abc[(step*7+j*13+i*29)%36]:txt[j].trim(),land=clamp((u-stop)/.18);
+          x.fillStyle=lite;x.globalAlpha=.13;x.fillRect(X,Y,cw,ch);x.globalAlpha=1;if(chr){x.save();x.beginPath();x.rect(X,Y,cw,ch);x.clip();x.translate(X+cw/2,Y+ch/2);x.scale(1,going?.35+.65*Math.abs(Math.cos(ph*Math.PI)):.6+.4*out3(land));x.textAlign='center';x.font=mono(700,fs);x.fillStyle=!going&&i===0?hot:lite;x.fillText(chr,0,fs*.36);x.restore()}
+          x.fillStyle=dark;x.fillRect(X,Y+ch/2-2,cw,4)}});x.textAlign='left'}}]}}});
+function scenes(r){r={...r,picks:r.picks.filter(k=>k!=='ad')};
+  const c=SCHEMES[S.scheme],[bg,ink,hot,on]=c,tp=r.top[0]||null;
+  const fill=(k,W,H)=>{x.fillStyle=k;x.fillRect(0,0,W,H);x.textBaseline='alphabetic';x.textAlign='left'};
+  /* a line of text that rises out of its own baseline */
+  const rise=(t,w,size,X,Y,max,u,col)=>{const[v,fs]=fit(t,w,size,max,30),p=out3(u/.5);if(p<=0)return;x.save();x.beginPath();x.rect(0,Y-fs*1.02,1e4,fs*1.32);x.clip();x.fillStyle=col;x.fillText(v,X,Y+(1-p)*fs*1.3);x.restore()};
+  if(FILMS[S.video]?.make&&FILMS[S.video].ok(r))return pack(FILMS[S.video].make(r,{c,fill,rise,tp}),r);
+  const list=[
+    {d:2,f(u,W,H){fill(ink,W,H);const M=90,w=W-2*M,nm=S.name.trim(),title=S.title?.trim()||r.auto;let y=H*.5;
+      if(IMG.photo)disc(IMG.photo,M+110,y-(nm?270:300),110*out3(u/.5),bg);
+      if(nm){rise(nm,800,150,M,y,w,u-.1,bg);rise(title,600,64,M,y+100,w,u-.25,bg);y+=100}else{x.font=face(800,120);wrap(title,120,w).slice(0,3).forEach((l,i)=>{rise(l,800,120,M,y-60+i*126,w,u-.1-i*.1,bg);if(i)y+=126});y-=60}
+      rise(`${say(r.p.a)} to ${say(r.p.b)}`,600,38,M,y+86,w,u-.4,bg);}},
+    {d:3.6,f(u,W,H){fill(bg,W,H);const p=inout((u-.25)/2.6),n=r.days.length,k=p*(n+8),whole=Math.min(n,Math.floor(k));let sum=0;for(let i=0;i<whole;i++)sum+=r.days[i].i;const sq=H<=W,R2=sq?400:440;
+      ring(r,W/2,sq?H/2+34:H/2+30,sq?172:190,R2,c,k,whole>=n?r.imp:sum);rise('Every line is one day',800,sq?46:58,72,sq?84:150,W-144,u-.1,ink)}}];
+  const two=r.picks.slice(0,2);
+  if(two.length)list.push({d:2.1,f(u,W,H){fill(hot,W,H);const M=90,gap=330,y0=H/2-(two.length-1)*gap/2+30;two.forEach((id,i)=>{const s=r.stats[id],y=y0+i*gap;rise((id==='fol'&&r.fol>0?'+':'')+s.v,800,200,M,y,W-2*M,u-.15-i*.3,on);rise(s.l,600,52,M,y+76,W-2*M,u-.3-i*.3,on)})}});
+  if(tp)list.push({d:2.2,f(u,W,H){fill(bg,W,H);const M=90,w=W-2*M,pic=IMG.shot,tpc=S.topic.trim();
+      if(pic){const q=Math.min(w/pic.width,(H-520)/pic.height),pw=pic.width*q,ph=pic.height*q,e=out3((u-.1)/.6);rise('My top post',800,72,M,150,w,u,ink);x.save();x.translate(W/2,230+(H-520)/2+(1-e)*H*.8);x.rotate((1-e)*.12-.035);x.fillStyle=ink;x.fillRect(-pw/2+16,-ph/2+16,pw,ph);x.drawImage(pic,-pw/2,-ph/2,pw,ph);x.restore();
+        rise(`${fmt(tp.n)} ${r.unit}`,800,104,M,H-130,w,u-.45,ink);if(tpc)rise(tpc,600,42,M,H-66,w,u-.55,ink)}
+      else{rise('My top post',600,60,M,H/2-170,w,u,ink);rise(fmt(tp.n),800,220,M,H/2+40,w,u-.15,ink);rise(r.unit,600,60,M,H/2+130,w,u-.25,ink);if(tpc)rise(tpc,800,60,M,H/2+240,w,u-.4,ink)}}});
+  return pack(list,r)}
+/* each scene slides over the last one from the right */
+function frame(sc,t,W,H){const i=Math.max(0,sc.list.findLastIndex(s=>t>=s.at)),s=sc.list[i],u=t-s.at;
+  if(i&&u<WIPE){const q=sc.list[i-1],p=inout(u/WIPE);x.save();q.f(q.d+u,W,H);x.restore();x.save();x.beginPath();s.up?x.rect(0,H*(1-p),W,H):x.rect(W*(1-p),0,W,H);x.clip();s.f(u,W,H);x.restore()}else{x.save();s.f(u,W,H);x.restore()}}
+const onto=(ctx,fn)=>{const old=x;x=ctx;try{return fn()}finally{x=old}};
+
+/* ---------- page ---------- */
+let blob=null,now=null,raf=0,busy=false;
+const film=$('film');
+function stopFilm(){cancelAnimationFrame(raf);raf=0;film.hidden=true;$('pic').hidden=false;$('play').textContent='Play video'}
+function playFilm(from){const sc=scenes(now),skip=sc.list.find(q=>q.snip===from)?.at??0,[W,H]=SHAPES[S.shape];film.width=W;film.height=H;const c=film.getContext('2d');let t0=null;film.hidden=false;$('pic').hidden=true;$('play').textContent='Stop video';
+  const tick=ts=>{t0??=ts;const t=skip+(ts-t0)/1000;if(t>=sc.len)return stopFilm();onto(c,()=>frame(sc,t,W,H));raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick)}
+const wait=ms=>new Promise(k=>setTimeout(k,ms));
+/* H.264 MP4 where the browser can encode it, else a recording in the format it has */
+async function makeVideo(tell){
+  const sc=scenes(now),[W,H]=SHAPES[S.shape],c=document.createElement('canvas');c.width=W;c.height=H;const ctx=c.getContext('2d'),total=Math.round(sc.len*FPS);
+  let conf=null;if(window.VideoEncoder)for(const[codec,box]of[['avc1.640028','avc'],['avc1.4d0028','avc'],['avc1.42e028','avc']]){const o={codec,width:W,height:H,bitrate:8e6,framerate:FPS};try{if((await VideoEncoder.isConfigSupported(o)).supported){conf={o,box};break}}catch{}}
+  if(conf){await loadMux();const target=new Mp4Muxer.ArrayBufferTarget(),mux=new Mp4Muxer.Muxer({target,video:{codec:conf.box,width:W,height:H,frameRate:FPS},fastStart:'in-memory'});let bad=null;
+    const enc=new VideoEncoder({output:(k,m)=>mux.addVideoChunk(k,m),error:e=>bad=e});enc.configure(conf.o);
+    for(let i=0;i<total;i++){if(bad)throw bad;onto(ctx,()=>frame(sc,i/FPS,W,H));const f=new VideoFrame(c,{timestamp:Math.round(i*1e6/FPS),duration:Math.round(1e6/FPS)});enc.encode(f,{keyFrame:i%60===0});f.close();if(i%6===0){tell(i/total);await wait(0)}while(enc.encodeQueueSize>10)await wait(4)}
+    await enc.flush();enc.close();if(bad)throw bad;mux.finalize();return{blob:new Blob([target.buffer],{type:'video/mp4'}),ext:'mp4'}}
+  const type=window.MediaRecorder&&['video/mp4;codecs=avc1.640028','video/webm;codecs=vp9','video/webm'].find(t=>MediaRecorder.isTypeSupported(t));if(!type||!c.captureStream)throw Error('This browser cannot make videos. Try Chrome, Edge or Safari on a computer.');
+  onto(ctx,()=>frame(sc,0,W,H));const rec=new MediaRecorder(c.captureStream(FPS),{mimeType:type,videoBitsPerSecond:8e6}),bits=[];rec.ondataavailable=e=>bits.push(e.data);const done=new Promise(k=>rec.onstop=k);rec.start();const t0=performance.now();
+  for(let t=0;t<sc.len;t=(performance.now()-t0)/1000){onto(ctx,()=>frame(sc,t,W,H));tell(t/sc.len);await new Promise(requestAnimationFrame)}
+  rec.stop();await done;return{blob:new Blob(bits,{type:type.split(';')[0]}),ext:type.includes('mp4')?'mp4':'webm'}}
+let mux;const loadMux=()=>window.Mp4Muxer?Promise.resolve():mux??=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/mp4-muxer@5.2.1/build/mp4-muxer.js';s.integrity='sha384-wr0AQH9RBAKio/g7bHM5245MBCU5B/b0Y9u42cTxRYQQJXKEijZvWEJKL9JG26hs';s.crossOrigin='anonymous';s.onload=ok;s.onerror=()=>{mux=null;s.remove();no(Error('The video maker did not load. Check your connection and try again.'))};document.head.append(s)});
+const chip=(id,t,on,off,extra='')=>`<button type="button" data-id="${esc(id)}" aria-pressed="${on}"${off?' disabled':''}>${extra}${esc(t)}</button>`;
+function bars(l){const m=Math.max(...l.map(o=>o.n),1e-9);return l.map(o=>`<li${o.top?' class="top"':''}><span>${esc(o.v)}</span><i style="width:${(o.n/m*100).toFixed(1)}%"></i><span>${esc(o.t)}</span></li>`).join('')}
+function show(all=true){
+  stopFilm();const none=!S.data;document.body.classList.toggle('empty',none);(none?document.querySelector('.intro'):$('gethome')).append($('steps'));
+  if(none){blank();$('pic').src=cv.toDataURL('image/png');$('pic').alt='Blank card. Add your LinkedIn file to fill it.';return}
+  const r=now=compute();draw(r);
+  const d=cv.toDataURL('image/png');blob=new Blob([Uint8Array.from(atob(d.slice(d.indexOf(',')+1)),q=>q.charCodeAt(0))],{type:'image/png'});$('pic').src=d;
+  $('pic').width=cv.width;$('pic').height=cv.height;
+  $('pic').alt=`Card: ${S.title??r.auto}. ${fmt(r.imp)} impressions. ${r.picks.map(k=>r.stats[k].v+' '+r.stats[k].l).join('. ')}`;
+  $('title').placeholder=r.auto;if(document.activeElement!==$('title'))$('title').value=S.title??r.auto;
+  if(S.post===null)$('post').value=r.post;$('reset').hidden=S.post===null;
+  if(!all)return;
+  const keep=document.activeElement?.closest?.('.chips'),kid=document.activeElement?.dataset?.id;
+  $('periods').innerHTML=periods().map(p=>chip(p.id,p.t,p.id===r.p.id)).join('');
+  $('stats').innerHTML=Object.entries(r.stats).filter(e=>e[1]).map(([k,s])=>chip(k,s.c,r.picks.includes(k),!r.picks.includes(k)&&r.picks.length>=4)).join('');
+  $('schemes').innerHTML=Object.entries(SCHEMES).map(([k,c])=>chip(k,k==='Custom'?'My own':k,k===S.scheme,false,`<span class="sw" style="background:linear-gradient(90deg,${c[0]} 45%,${c[1]} 45% 72%,${c[2]} 72%)"></span>`)).join('');
+  $('minebox').hidden=S.scheme!=='Custom';$('minenote').textContent=contrast(S.mine[0],S.mine[1])<4.5?'The text is hard to read on this background. Pick a darker or lighter text colour.':contrast(S.mine[2],S.mine[0])<1.6?'The highlight is hard to see on this background. Pick a stronger highlight.':'Your colours are used on the card and in every video.';
+  $('videos').innerHTML=Object.entries(FILMS).map(([k,f])=>chip(k,{Numbers:'Big numbers',Flip:'Flip board'}[k]||k,k===(FILMS[S.video].ok(r)?S.video:'Story'),!f.ok(r))).join('');
+  $('snips').innerHTML=Object.entries(SNIPS).map(([k,q])=>[k,q.c.replace('90',k==='cmp'?compare()?.n??90:90),q.on(r)]).map(([k,t,on])=>chip(k,t,on&&S.snips.includes(k),!on)).join('');$('vlen').textContent=`Video length: about ${Math.round(scenes(r).len)} seconds`;
+  $('styles').innerHTML=STYLES.map(k=>chip(k,k,k===S.style)).join('');
+  $('shapes').innerHTML=Object.keys(SHAPES).map(k=>chip(k,k,k===S.shape)).join('');
+  if(keep&&kid)keep.querySelector(`[data-id="${kid}"]`)?.focus();
+  const M={i:'impressions',e:'engagements',...(S.data.followers?{f:'new followers'}:{})},mk=M[S.metric]?S.metric:'i',mb=r.months.reduce((a,b)=>b[mk]>a[mk]?b:a);
+  $('mh').textContent=r.months.length>1?`${MONTH[mb.m]} brought the most ${M[mk]}`:`Your ${M[mk]}`;
+  $('metrics').innerHTML=Object.entries(M).map(([k,t])=>chip(k,t[0].toUpperCase()+t.slice(1),k===mk)).join('');
+  $('months').innerHTML=bars(r.months.map(m=>({v:`${MON[m.m]} ${m.y}`,n:m[mk],t:fmt(m[mk]),top:m===mb})));
+  const wk=weekdays(r.days),wb=wk.reduce((a,b)=>b.n>a.n?b:a);wb.top=true;$('weekbox').hidden=r.days.length<14;$('wh').textContent=`${wb.v} is your busiest day`;$('week').innerHTML=bars(wk);
+  const cp=compare();$('cmpbox').hidden=!cp;if(cp){$('ch').textContent=`Last ${cp.n} days against the ${cp.n} before`;$('cmp').innerHTML=cp.rows.map(o=>`<div><dt>${o.k}</dt><dd><b>${esc(o.v)}</b><span${o.down?' class="down"':''}>${esc(o.t)}</span></dd></div>`).join('')}
+  $('viewbox').hidden=r.posts.length>0;$('adbox').hidden=$('adnote').hidden=!r.picks.includes('ad');$('postbox').querySelector('table').hidden=!r.posts.length;
+  $('posts').innerHTML=r.posts.slice(0,10).map(p=>`<tr><td>${`<a href="${esc(p.url)}" target="_blank" rel="noopener">${p.d===null?'Open post':say(p.d)}</a>`}</td><td>${p.i===null?'n/a':fmt(p.i)}</td><td>${p.e===null?'n/a':fmt(p.e)}</td></tr>`).join('');
+  $('postnote').textContent=!r.posts.length?(S.data.posts.length?'No top posts were published in these dates. Choose Whole file to see them.':'Your file has no top posts in it. Export again from your content analytics page, or type the views on your top post in the settings above.'):'Posts published in the dates you picked. Their numbers cover the whole file. LinkedIn does not include the post text.';
+  $('audbox').hidden=!S.data.aud;
+  if(S.data.aud){$('ah').textContent=S.data.aud.who;$('aud').innerHTML=S.data.aud.groups.map(g=>`<div><h3>${esc(g.k)}</h3><ul class="bars">${bars(g.l)}</ul></div>`).join('')}
+}
+const store={get(){try{return JSON.parse(localStorage.getItem('year-card')||'{}')}catch{return{}}},set(){try{localStorage.setItem('year-card',JSON.stringify({v:2,name:S.name,rate:S.rate,scheme:S.scheme,mine:S.mine,shape:S.shape,style:S.style,video:S.video,snips:S.snips,picks:S.picks}))}catch{}}};
+const say2=(t,bad)=>{$('msg').textContent=t;$('msg').classList.toggle('bad',!!bad)};
+async function open(f){
+  if(!f)return;
+  if(f.size>20e6)return say2('This file is over 20 MB, which is too large for a LinkedIn export. Check that you chose the right one.',true);
+  say2('Reading your file…');$('savemsg').textContent='';
+  try{await loadLib();let wb;try{wb=XLSX.read(await f.arrayBuffer(),{type:'array'})}catch{throw Error('This file could not be opened as a spreadsheet. Choose the .xlsx file that LinkedIn saved.')}
+    const data=readBook(wb.SheetNames.map(name=>({name,rows:rowsOf(wb.Sheets[name])})));
+    Object.assign(S,{data,period:'all',title:null,topic:'',views:'',post:null});$('topic').value='';$('views').value='';show();
+    const np=data.posts.length;say2(`Your card is ready: ${fmt(data.days.length)} days and ${np?`${np} top post${np>1?'s':''}`:'no top posts'}, ${say(data.days[0].d)} to ${say(data.days.at(-1).d)}.`)
+  }catch(e){say2(e.message,true)}
+  $('file').value=''}
+
+const tap=(id,fn)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled){fn(b.dataset.id);store.set();show()}});
+[0,1,2].forEach(i=>$('mine'+i).addEventListener('input',e=>{S.mine=S.mine.map((c,k)=>k===i?e.target.value:c);store.set();show()}));
+tap('periods',v=>S.period=v);tap('schemes',v=>S.scheme=v);tap('shapes',v=>S.shape=v);tap('styles',v=>S.style=v);tap('videos',v=>S.video=v);$('videos').addEventListener('click',e=>{if(e.target.closest('button'))playFilm()});tap('metrics',v=>S.metric=v);
+tap('stats',v=>{const on=now.picks;S.picks=on.includes(v)?on.filter(k=>k!==v):[...on,v]});
+$('title').addEventListener('input',e=>{S.title=e.target.value.trim()?e.target.value:null;show(false)});
+$('title').addEventListener('blur',()=>show(false));
+for(const k of['name','topic','rate','views'])$(k).addEventListener('input',e=>{S[k]=e.target.value;store.set();show(false)});
+$('post').addEventListener('input',e=>{S.post=e.target.value;$('reset').hidden=false});
+$('reset').addEventListener('click',()=>{S.post=null;show(false)});
+$('file').addEventListener('change',e=>open(e.target.files[0]));
+addEventListener('dragover',e=>{e.preventDefault();$('drop').classList.add('over')});
+addEventListener('dragleave',e=>{if(!e.relatedTarget)$('drop').classList.remove('over')});
+addEventListener('drop',e=>{e.preventDefault();$('drop').classList.remove('over');open(e.dataTransfer.files[0])});
+
+for(const k of['photo','shot'])$(k).addEventListener('change',async e=>{const f=e.target.files[0];IMG[k]=null;if(f)try{IMG[k]=await createImageBitmap(f)}catch{e.target.value='';$('savemsg').textContent='That picture could not be opened. Use a JPG or PNG.'}show(false)});
+$('play').addEventListener('click',()=>raf?stopFilm():playFilm());
+/* adding a scene plays the video from that scene */
+tap('snips',v=>{S.snips=S.snips.includes(v)?S.snips.filter(k=>k!==v):[...S.snips,v]});$('snips').addEventListener('click',e=>{const v=e.target.closest('button')?.dataset.id||document.activeElement?.dataset?.id;if(S.snips.includes(v))playFilm(v)});
+let dl=null;const hosted=!!window.claude?.use;if(hosted)window.claude.use('downloads').then(d=>dl=d).catch(()=>{});
+async function give(data,filename,what,hold){const m=$('savemsg');
+  if(!hosted){const a=document.createElement('a'),u=URL.createObjectURL(data);a.href=u;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(u),6e4);m.textContent=`${what} saved.`;return}
+  if(!dl){m.textContent=hold;return}
+  try{await dl.save({filename,data});m.textContent=`${what} saved. Now copy your post text.`}catch(e){m.textContent=e?.code==='declined'?'Not saved.':e?.code==='rate_limited'?'A save is already open. Finish that one, then try again.':hold}}
+$('save').addEventListener('click',()=>{if(blob)give(blob,'my-linkedin-year.png','Picture','To save it, right-click the picture (or press and hold on a phone) and choose Save image.')});
+$('savevid').addEventListener('click',async()=>{if(busy)return;busy=true;const b=$('savevid'),m=$('savemsg');b.disabled=true;
+  try{const v=await makeVideo(p=>m.textContent=`Making your video, ${Math.round(p*100)}%`);await give(v.blob,`my-linkedin-year-${S.video.toLowerCase()}.${v.ext}`,'Video','Videos cannot be saved in this view.');if(v.ext==='webm')m.textContent+=' It is a WebM file, which LinkedIn may not accept. Chrome or Edge makes an MP4.'}
+  catch(e){m.textContent=e?.message||'The video could not be made.'}busy=false;b.disabled=false});
+$('copy').addEventListener('click',async()=>{const m=$('copymsg');try{await navigator.clipboard.writeText($('post').value);m.textContent='Post text copied.'}catch{$('post').focus();$('post').select();m.textContent='Text selected. Press Ctrl+C or Cmd+C to copy it.'}});
+
+function start(saved){const s=saved?.data&&!saved.sample?saved:store.get();for(const k in s)if(k in S)S[k]=s[k];
+  if(!Array.isArray(S.mine)||S.mine.length!==3||!S.mine.every(c=>/^#[0-9a-f]{6}$/i.test(c)))S.mine=['#10203a','#ffffff','#ff8a00'];S.mine.forEach((c,i)=>$('mine'+i).value=c);
+  if(!Object.hasOwn(SCHEMES,S.scheme))S.scheme='Sun';if(!SHAPES[S.shape])S.shape='Portrait';if(!STYLES.includes(S.style))S.style='Ring';if(!FILMS[S.video])S.video='Story';if(!Array.isArray(S.snips))S.snips=['posts','cmp','week','aud'];if(!Array.isArray(S.picks))S.picks=['fol','eng','month','post'];
+  /* choices saved before ad value left the defaults */
+  if(s.v!==2){if(s.picks)S.picks=[...new Set(S.picks.map(k=>k==='ad'?'post':k))];if(s.snips)S.snips=[...new Set([...S.snips,'posts'])];S.v=2}
+  for(const k of['name','topic','rate','views'])$(k).value=S[k];if(S.post!==null)$('post').value=S.post;
+  if(S.data)say2('Your card is ready.');show();
+  Promise.all([...[600,800].map(w=>document.fonts.load(face(w,40))),...[500,700].map(w=>document.fonts.load(mono(w,40)))]).then(()=>show(false)).catch(()=>{})}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+</body>
+</html>
