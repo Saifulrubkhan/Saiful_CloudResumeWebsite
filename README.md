@@ -112,7 +112,7 @@ The deploy script runs the build again, syncs `dist/` with `--delete`, and creat
 
 Shared header, nav, and footer live in `src/partials/`. Page content lives in `src/pages/`. Styles live in `src/styles/`: colours and fonts in `_tokens.scss`, shared elements in `_base.scss`, header and footer in `_chrome.scss`, then one file each for the homepage, articles and resume. Architecture diagrams are SVG partials (`src/partials/diagram-*.hbs`) that follow light and dark mode. Motion lives in `src/js/motion.js` and `_motion.scss`: each diagram's `data-flow` attribute lists the routes its packets travel, a `.story` block pins one picture while its text scrolls past, content on every page rises into place as it is reached, and visitors who ask for reduced motion get the still page.
 
-The visitor count lives in `src/js/visitor-counter.js`: one `?increment=1` request per tab session, then a read-only request every 30 seconds while the page is on screen. The contact form is in `src/js/contact-form.js`.
+The visitor count lives in `src/js/visitor-counter.js`: one `?increment=1` request for each page opened in a tab (a refresh adds nothing), then a read-only request every 30 seconds while the page is on screen. Standalone pages in `public/`, such as the LinkedIn Year Card, use `public/count-page.js` with the same rule. The contact form is in `src/js/contact-form.js`.
 
 `main` is the live site. Work happens on `feature/*` branches and is published by merging.
 

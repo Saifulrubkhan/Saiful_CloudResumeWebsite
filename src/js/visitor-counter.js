@@ -1,11 +1,13 @@
 /**
- * Live visit counter. Each browser tab session is counted once, then the
- * number is re-read while the page is on screen, so new visits roll in.
+ * Live page view counter. Each page counts once per browser tab, so a refresh
+ * adds nothing. The number is then re-read while the page is on screen, so new
+ * views roll in. Pages in public/ use public/count-page.js, with the same rule.
  * If the API gives no number, the counter stays hidden.
  */
 import { API_URLS } from '../config.js';
 
 const CACHE_KEY = 'crc_visitor_views';
+const COUNTED_KEY = 'crc_counted_pages';
 const REFRESH_MS = 30_000;
 const MAX_REFRESHES = 40; // a tab left open for hours stops asking after 20 minutes
 
@@ -19,6 +21,17 @@ async function requestViews({ countVisit = false } = {}) {
   const views = Number((await response.json()).views);
   if (!Number.isFinite(views) || views <= 0) throw new Error('Visitor API returned no count');
   return views;
+}
+
+/** Pages this tab has already counted. "/" and "/index.html" are the same page. */
+const thisPage = window.location.pathname.replace(/\/(index\.html)?$/, '/');
+
+function countedPages() {
+  try {
+    return JSON.parse(sessionStorage.getItem(COUNTED_KEY)) || [];
+  } catch {
+    return [];
+  }
 }
 
 /** Each digit is a 0-9 strip (see .odometer in _chrome.scss) that rolls to its value. */
@@ -91,7 +104,10 @@ async function initVisitorCounter() {
   const cached = Number(sessionStorage.getItem(CACHE_KEY));
   if (cached > 0) show(cached, { roll: false }); // already seen on an earlier page
   try {
-    show(await requestViews({ countVisit: !cached }));
+    const counted = countedPages();
+    const countVisit = !counted.includes(thisPage);
+    show(await requestViews({ countVisit }));
+    if (countVisit) sessionStorage.setItem(COUNTED_KEY, JSON.stringify([...counted, thisPage]));
   } catch (error) {
     console.error('Error updating visitor counter:', error);
   }

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/xlsx@0.18.5/ https://cdn.jsdelivr.net/npm/mp4-muxer@5.2.1/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/xlsx@0.18.5/ https://cdn.jsdelivr.net/npm/mp4-muxer@5.2.1/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data:; connect-src https://lqwo3tc3q5.execute-api.us-east-1.amazonaws.com/prod/api/visitor; form-action 'none'; base-uri 'none'">
 <title>Year Card: your LinkedIn analytics on one card</title>
 <meta name="description" content="Turn your LinkedIn analytics export into clear charts and a picture or video you can post. Free, no sign-in. Your file stays on your device.">
 <meta property="og:title" content="Your LinkedIn year on one card">
@@ -565,5 +565,6 @@ const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
 hot?.ready?hot.ready(start):start(hot?.data??{});
 }
 </script>
+<script src="/count-page.js" defer></script>
 </body>
 </html>
