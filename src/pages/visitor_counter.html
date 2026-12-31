@@ -36,7 +36,7 @@ flowchart TD
   lambda --> apigw
   apigw --> browser
 				</pre>
-				<p>Each new browser session triggers a request that increments the visitor count stored in DynamoDB (page navigations within the same session do not).</p>
+				<p>Each page a visitor opens triggers a request that increments the count stored in DynamoDB. A page counts once per browser tab, so refreshing it does not add to the number.</p>
 
 				<h2>Step 1 - Setting Up the Database (DynamoDB)</h2>
 				<p>The first step was creating a place to store the visitor count. For this I used Amazon DynamoDB, AWS's fully managed NoSQL database service.</p>
@@ -111,7 +111,7 @@ flowchart TD
   lambda --> apigw
   apigw --> ui[Updated visitor count on page]
 				</pre>
-				<p>Each time a new browser session loads the site, the counter increments automatically.</p>
+				<p>Each time a visitor opens a page, the counter increments automatically.</p>
 
 				<h2>What Is Next</h2>
 				<p>Up to this point most of the infrastructure for this project was created manually through the AWS console. This approach is often referred to as ClickOps.</p>
